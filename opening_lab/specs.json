@@ -1,0 +1,35 @@
+[
+ {"name": "P1_herd_pure",
+  "P": {"cap_goose": 0, "goose_shop_mode": 0, "herd_shop_mode": 0, "opp_herd_k": 0.0, "cows_first": 8}},
+
+ {"name": "P2_sched",
+  "P": {"cap_goose": 0, "goose_shop_mode": 0, "herd_shop_mode": 0, "opp_herd_k": 0.0, "cows_first": 8,
+        "cap_cow": 8, "cap_sheep": 2},
+  "HERD_TOT": {"0": 4, "3": 6, "4": 8, "7": 10, "9": 12, "10": 13, "11": 16, "12": 17},
+  "PD": {"7": {"cap_sheep": 3}, "8": {"cap_sheep": 5}, "9": {"cap_sheep": 6},
+         "10": {"cap_sheep": 8}, "11": {"cap_sheep": 9}}},
+
+ {"name": "P3_sched_cash",
+  "P": {"cap_goose": 0, "goose_shop_mode": 0, "herd_shop_mode": 0, "opp_herd_k": 0.0, "cows_first": 8,
+        "cap_cow": 8, "cap_sheep": 2,
+        "d0_cows": 3, "d0_melons": 6, "land_day1": 8, "straw_start": 6, "straw_full_day": 14,
+        "hands_early": 5, "hands_mid": 7},
+  "HERD_TOT": {"0": 5, "3": 6, "4": 8, "7": 10, "9": 12, "10": 13, "11": 16, "12": 17},
+  "PD": {"7": {"cap_sheep": 3}, "8": {"cap_sheep": 5}, "9": {"cap_sheep": 6},
+         "10": {"cap_sheep": 8}, "11": {"cap_sheep": 9}}},
+
+ {"name": "P4_fert_sell",
+  "P": {"fert_keep_last": 7, "fert_buy_mode": 0, "tk_fert": 0.0, "straw_fert_val_k": 0.0,
+        "wheat_fert_k": 0.0, "wheat_fert_from": 99, "fert_melon_from": 99}},
+
+ {"name": "P5_full",
+  "P": {"cap_goose": 0, "goose_shop_mode": 0, "herd_shop_mode": 0, "opp_herd_k": 0.0, "cows_first": 8,
+        "cap_cow": 8, "cap_sheep": 2,
+        "d0_cows": 3, "d0_melons": 6, "land_day1": 8, "straw_start": 6, "straw_full_day": 14,
+        "hands_early": 5, "hands_mid": 7,
+        "fert_keep_last": 7, "fert_buy_mode": 0, "tk_fert": 0.0, "straw_fert_val_k": 0.0,
+        "wheat_fert_k": 0.0, "wheat_fert_from": 99, "fert_melon_from": 99},
+  "HERD_TOT": {"0": 5, "3": 6, "4": 8, "7": 10, "9": 12, "10": 13, "11": 16, "12": 17},
+  "PD": {"7": {"cap_sheep": 3}, "8": {"cap_sheep": 5}, "9": {"cap_sheep": 6},
+         "10": {"cap_sheep": 8}, "11": {"cap_sheep": 9}}}
+]

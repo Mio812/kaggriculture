@@ -1,0 +1,10 @@
+- 1st Place - $5,000
+- 2nd Place - $5,000
+- 3rd Place - $5,000
+- 4th Place - $5,000
+- 5th Place - $5,000
+- 6th Place - $5,000
+- 7th Place - $5,000
+- 8th Place - $5,000
+- 9th Place - $5,000
+- 10th Place - $5,000

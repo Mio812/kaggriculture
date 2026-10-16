@@ -1,0 +1,454 @@
+# vN12f_f = vN12a + F1 目标 {'feed_buf_k': 1.5} {}
+# vN12a: vN11p 派工/几何不动, 市场一节 = 现金优先队列 + 到手即卖(tools/make_vN12a.py 生成; 见 STRATEGY.md 六)
+# 由 tools/param_search.py(CEM, 大竞技场同尺配对钱差)搜出的参数, 来源 /mnt/d/kaggle/data/search/cem_0903_best.json; gen=8 train_delta=7798.231707317074 valid=[[1400074, -14820.80081300813, -23454.357723577235], [1400111, -17615.434959349594, -24922.72357723577]]
+# vN1 底座: 定役分区执行器(照 tetsuya 轨迹解剖的蓝图原生重建)
+# 架构: 饲养员(每人~4只动物,贴仓) + 分区浇水员(承包固定区域) + 无搬运役(收获揣兜夜里自动入库)
+# 经济: 参照时刻表(d0全押/莓滴灌d7大浪/工6-8-12/CARE全员/莓瓜施肥) + 价格阀出货
+import math
+
+SHED = {(4, 4), (5, 4), (4, 5), (5, 5)}
+_PRODUCTS = ('WHEAT', 'CARROT', 'TOMATO', 'STRAWBERRY', 'MELON', 'EGG', 'MILK', 'WOOL', 'FERTILIZER')
+_MKT = {
+    'WHEAT': (25, 400, 'sqrt', 0.80, 'log', 0.20), 'CARROT': (35, 450, 'hinge', 1.00, 'sqrt', 0.70),
+    'TOMATO': (60, 200, 'hinge', 0.40, 'sqrt', 0.60), 'STRAWBERRY': (120, 100, 'sqrt', 0.70, 'linear', 1.60),
+    'MELON': (250, 300, 'log', 0.20, 'sq', 3.60), 'EGG': (50, 332, 'hinge', 0.40, 'log', 0.20),
+    'MILK': (160, 122, 'sqrt', 0.60, 'linear', 1.60), 'WOOL': (200, 105, 'log', 0.20, 'sq', 3.20),
+    'FERTILIZER': (100, 200, 'linear', 0.40, 'linear', 0.40),
+}
+_FLOOR = {'MELON': 100, 'MILK': 100, 'WOOL': 110, 'EGG': 28, 'WHEAT': 14, 'FERTILIZER': 42, 'STRAWBERRY': 55, 'CARROT': 18, 'TOMATO': 30}
+# 参照畜群累计目标 {day: (牛,羊,鹅)}
+_HERD = {0: (2, 3, 0), 3: (3, 3, 0), 4: (5, 3, 0), 7: (6, 3, 0), 9: (6, 4, 0), 10: (6, 6, 0), 11: (6, 6, 2), 12: (7, 6, 2)}
+# 畜群总数时刻表(参照累计: 种类由流量平衡+市场选, 不再写死牛羊鹅配比)
+_HERD_TOT = {0: 4, 3: 6, 4: 8, 7: 9, 9: 10, 10: 12, 11: 14, 12: 15}
+# 共享价格日历史(模块态, d0 h0 重置; 竞技场每局新鲜加载模块, 天梯每局独立进程)
+_PX = {'hist': {}}
+# 统一价值派工的估值参数(vN10; 旧 if-链规则全部折成这些数, 单位 $)
+_V = {'water': 44.05252368165509, 'feed': 164.41899613465503, 'care_k': 0.8299923159395344, 'collect_min': 28.772386290140844, 'fert_k': 0.617897182848416, 'dig': 8.242579212163555, 'build': 330.2247068833102, 'place': 308.08735725863835, 'fetch': 139.30605247908005, 'wheat_k': 6, 'fert_take': 7, 'drop_k': 0.13607365122153142, 'plant_straw': 350.0, 'plant_melon': 450.0, 'plant_wheat': 150.0, 'walk': 21.542905791746396, 'stick': 28.84722465893215}
+_LAST = {}
+# 搜索旋钮(L1 层 6 个; 与 _V 一起由 tools/param_search.py 注入)
+_P = {'herd_scale': 1.0, 'straw_cap': 34, 'melon_cap': 12, 'floor_scale': 0.3, 'fert_res': 0, 'hands_late': 12, 'melon_day_end': 6, 'vol_k': 99.0, 'wheat_cap': 40, 'd0_cows': 2, 'd0_sheep': 2, 'd0_melons': 12, 'd0_wheat': 7, 'd0_straw': 0, 'hands_early': 5, 'hands_mid': 10, 'melon_wave2_day': 7, 'melon_wave2': 8, 'straw_start': 5, 'straw_wave': 7, 'cap_cow': 10, 'cap_sheep': 4, 'cap_goose': 0, 'land_day1': 6, 'land_day2': 11, 'hands_mid_day': 5, 'wheat_cut_early': 3, 'wheat_cut_late': 4, 'herd_end_day': 16, 'herd_ratio_min': 0.0, 'herd_slope_min': -9.0, 'straw_daily': 40, 'hands_late_k': 5, 'press_half': 0.99, 'press_zero': 1.0, 'endgame_day': 24, 'sell_cap_k': 1.0, 'floor_milk': 1.0, 'floor_wool': 1.0, 'floor_straw': 1.0, 'floor_egg': 1.0, 'floor_melon': 1.0, 'floor_fert': 1.0, 'feed_buf_k': 1.5, 'reserve_days': 1, 'plant_labor_k': 6.0, 'late_k': 2.0, 'water_dying_k': 6.0, 'harv_full_k': 0.9, 'harv_part_k': 0.5, 'straw_s0': 4, 'straw_full_day': 12, 'rich_cash': 5000, 'cows_first': 4, 'fert_melon_from': 0, 'wheat_cap_early': 5, 'melon_harvest_age': 10, 'water_idle_k': 0.1, 'wheat_fert_k': 1.0, 'drop_full_n': 10, 'drop_eve_h': 18, 'straw_end_day': 20, 'straw_fert_mode': 0, 'wheat_harvest_mode': 0}
+
+def _shape(func, x, T=None):
+    x = max(0.0, x)
+    if func == 'linear': return x
+    if func == 'sq': return x * x
+    if func == 'sqrt': return math.sqrt(x)
+    if func == 'log': return math.log(1.0 + x)
+    if func == 'hinge':
+        if not T or T <= 0: return x
+        u = x / T
+        return u + 8.0 * max(0.0, u - 1.0) ** 2
+    return x
+
+def _price(item, inv):
+    base, T, bf, bt, af, at = _MKT[item]
+    if inv >= 10000:
+        v = base - at * base / _shape(af, T, T) * _shape(af, inv - 10000, T)
+    else:
+        v = base + bt * base / _shape(bf, T, T) * _shape(bf, 10000 - inv, T)
+    return max(1.0, v)
+
+def _mv(fx, fy, tx, ty):
+    if fx < tx: return 'EAST'
+    if fx > tx: return 'WEST'
+    if fy < ty: return 'SOUTH'
+    if fy > ty: return 'NORTH'
+    return None
+
+def agent(obs):
+    p = obs['player']
+    me = obs['farms'][p]
+    priv = obs['private']
+    day, hour = obs['day'], obs['hour']
+    tiles = me['tiles']
+    money = me['money']
+    uq = me.get('unlocked_quadrants', ['NW'])
+    shed = priv.get('shed') or {}
+    seeds = priv.get('seeds') or {}
+    invs = priv.get('inventories') or [{}]
+    mkinv = (obs.get('market') or {}).get('inventory') or {}
+    mkpx = (obs.get('market') or {}).get('prices') or {}
+    if day == 0 and hour == 0: _PX['hist'] = {}
+    for it, pp in mkpx.items():
+        h_ = _PX['hist'].setdefault(it, [])
+        if not h_ or h_[-1][0] != day: h_.append((day, float(pp)))
+    # 对手畜群(L3: 对手农场在 obs 里可见)
+    opp_cnt = {'COW': 0, 'SHEEP': 0, 'GOOSE': 0}
+    if len(obs['farms']) > 1:
+        for row in obs['farms'][1 - p]['tiles']:
+            for t in row:
+                if isinstance(t, dict) and t.get('animal') in opp_cnt: opp_cnt[t['animal']] += 1
+
+    # ---- 扫描 ----
+    animals = []          # (x,y,species,fed,cared,fert,yield)
+    crops_unwatered, crops_harvest, crops_fert, weeds, frees = [], [], [], [], []
+    wheat_fert = []   # 麦施肥候选: 不进 crops_fert(那个数决定肥料留仓), 只用手上的肥顺手施
+    critical = []
+    n_straw = n_wheat = n_melon = 0
+    pastures_empty, coops_empty = [], []
+    zones = [(0, 0)]
+    if 'NE' in uq: zones.append((5, 0))
+    if 'SW' in uq: zones.append((0, 5))
+    if 'SE' in uq: zones.append((5, 5))
+    for zx, zy in zones:
+        for dy in range(5):
+            for dx in range(5):
+                x, y = zx + dx, zy + dy
+                t = tiles[y][x]
+                if t is None:
+                    frees.append((x, y)); continue
+                if not isinstance(t, dict): continue
+                k = t.get('kind')
+                if k == 'PLANT':
+                    crop = t.get('crop', '')
+                    age = day - t.get('planted_day', day)
+                    fu = t.get('fertilized_until_day', -1)
+                    if crop == 'STRAWBERRY':
+                        n_straw += 1
+                        if t.get('yield_units', 0) > 0: crops_harvest.append((x, y))
+                        if not t.get('watered_today', False):
+                            (critical if age <= 0 else crops_unwatered).append((x, y))
+                        if fu < day and ((8 <= age <= 15) if _P['straw_fert_mode'] == 0 else (9 <= age <= 10 or 13 <= age <= 14)): crops_fert.append((x, y))
+                    elif crop == 'MELON':
+                        n_melon += 1
+                        if age >= _P['melon_harvest_age']: crops_harvest.append((x, y))
+                        elif not t.get('watered_today', False):
+                            (critical if age <= 0 else crops_unwatered).append((x, y))
+                        if 5 <= age <= 9 and fu < day and t.get('yield_units', 0) + (10 - age) < 6 and day >= _P['fert_melon_from']: crops_fert.append((x, y))
+                    else:
+                        if crop == 'WHEAT': n_wheat += 1
+                        # 麦早收换现金(参照d3收age3): 前8天age>=3收, 之后age>=4攒满
+                        wh_cut = _P['wheat_cut_early'] if (crop == 'WHEAT' and day < 8) else _P['wheat_cut_late']
+                        if crop == 'WHEAT' and 1 <= age <= 3 and fu < day and _P['wheat_fert_k'] > 0: wheat_fert.append((x, y))
+                        if age >= wh_cut + 1 or (age >= wh_cut and (t.get('watered_today', False) or _P['wheat_harvest_mode'] == 1)): crops_harvest.append((x, y))
+                        elif not t.get('watered_today', False):
+                            (critical if age <= 0 else crops_unwatered).append((x, y))
+                elif k == 'WEED':
+                    weeds.append((x, y))
+                elif k in ('PASTURE', 'COOP'):
+                    if t.get('animal'):
+                        animals.append((x, y, t['animal'], t.get('fed_today', False),
+                                        t.get('cared_today', False), t.get('fertilizer_available', False),
+                                        t.get('yield_units', 0)))
+                    else:
+                        (pastures_empty if k == 'PASTURE' else coops_empty).append((x, y))
+
+    n_cow = sum(1 for a in animals if a[2] == 'COW')
+    n_sheep = sum(1 for a in animals if a[2] == 'SHEEP')
+    n_goose = sum(1 for a in animals if a[2] == 'GOOSE')
+    n_anim = len(animals)
+
+    # ---- 市场: 现金优先队列 + 到手即卖(vN12, STRATEGY.md 六.1) ----
+    # F1 霸权家族(65% 席位, 银行中位 $90k)的可复现做法: 优先级清单固定, 现金一到就按清单买, 产品一到就全卖;
+    # 不看价、不设地板、不留仓、不算城镇消费. 旧「日程+闸门」执行器装 F1 目标只拿 $32-77k(state_trace 1510000 对照).
+    # 引擎: 单步只结算前 10 条; 同步内按下标顺序结算(SELL 先到账后面 BUY 可用); 买单逐件成交钱尽即止.
+    sells, buys = [], []
+    est = [0.0]
+    def sell_all(item, keep=0):
+        have = shed.get(item, 0) - keep
+        if have > 0:
+            inv0 = mkinv.get(item, 10000)
+            sells.append(['SELL', item, have]); est[0] += sum(_price(item, inv0 + q) for q in range(have))
+    own = {'COW': n_cow + shed.get('COW', 0), 'SHEEP': n_sheep + shed.get('SHEEP', 0), 'GOOSE': n_goose + shed.get('GOOSE', 0)}
+    for iv in invs:
+        for sp in own: own[sp] += iv.get(sp, 0)
+    n_owned = own['COW'] + own['SHEEP'] + own['GOOSE']
+    wheat_have = shed.get('WHEAT', 0) + sum(iv.get('WHEAT', 0) for iv in invs)
+    unfed_now = 0 if day == 0 else sum(1 for a in animals if not a[3])
+    _bufk = _P['feed_buf_k'] if money >= _P['rich_cash'] else 1.0       # 口粮留仓: 穷时 1 天, 富时 feed_buf_k 天(F1 磁带: d6-8 麦 12-13, 瓜钱到账后 40-55)
+    feed_keep = unfed_now + int(round(n_owned * _bufk))
+    # 1. 卖出: 除口粮麦与待施肥外全卖; 收官 d29 h20 清仓
+    fert_keep = (len(crops_fert) + _P['fert_res']) if 8 <= day <= 26 else 0
+    if day >= 29 and hour >= 20:
+        for it in ('MILK', 'WOOL', 'EGG', 'MELON', 'STRAWBERRY', 'FERTILIZER', 'WHEAT'): sell_all(it)
+    else:
+        for it in ('STRAWBERRY', 'MILK', 'WOOL', 'EGG', 'MELON'): sell_all(it)
+        sell_all('FERTILIZER', fert_keep)
+        sw = shed.get('WHEAT', 0) - feed_keep - 2                            # 滞回 +2(无滞回实测 d0 买4卖4震荡 [feed_trace])
+        if sw > 0 and hour in (6, 18): sell_all('WHEAT', shed.get('WHEAT', 0) - sw)
+    sells.sort(key=lambda o: -o[2])
+    cash = money + est[0]
+    n_plots_m = n_straw + n_melon + n_wheat + sum(seeds.values())
+    # 2. 开局(d0 h0): 参数化, 不走队列
+    if day == 0 and hour == 0:
+        _o = [['BUY_ANIMAL', 'COW', _P['d0_cows']], ['BUY_ANIMAL', 'SHEEP', _P['d0_sheep']], ['BUY_SEED', 'MELON', _P['d0_melons']],
+              ['BUY_SEED', 'WHEAT', _P['d0_wheat']], ['BUY_SEED', 'STRAWBERRY', _P['d0_straw']]]
+        buys += [o for o in _o if o[2] > 0]
+        cash -= 400 * _P['d0_cows'] + 500 * _P['d0_sheep'] + 80 * _P['d0_melons'] + 10 * _P['d0_wheat'] + 100 * _P['d0_straw']
+        n_owned += _P['d0_cows'] + _P['d0_sheep']; own['COW'] += _P['d0_cows']; own['SHEEP'] += _P['d0_sheep']
+    # 3. 优先队列(顺序即优先级; 每项 (单, 单价)): 今日饲料 → 雇工 → 地 → 牲畜(参照坡) → 莓(坡) → 瓜(波) → 麦(填空) → 明日口粮
+    Q = []
+    p_wheat_buy = float(mkpx.get('WHEAT', 25)) * 1.1 + 1.0
+    # 今日饲料只认仓内麦: 远处收麦单位手上的麦当天到不了畜栏, 算进供给会让喂食停摆(op_trace d18 未喂 6/14 ⇒ 当夜不产奶且照料奖励作废)
+    feed_today = max(0, unfed_now - shed.get('WHEAT', 0))
+    if feed_today > 0: Q.append((['BUY_PRODUCT', 'WHEAT', feed_today], p_wheat_buy))
+    # 雇工按劳需(F1 磁带: d0 5, d6 8, d8 10, d16+ 12): 动物/3 + 格/hands_late_k + 2, 前 hands_mid_day 天以 hands_early 为顶
+    fib = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]
+    hired = me.get('hires_today', 0)
+    need = -(-n_owned // 3) + -(-n_plots_m // _P['hands_late_k']) + 2
+    top = _P['hands_early'] if day < _P['hands_mid_day'] else (_P['hands_mid'] if day < 10 else _P['hands_late'])
+    want = int(max(min(top, need), 3 if day < 10 else 4))
+    if day == 0 and hour == 0: want = int(_P['hands_early'])
+    hires = [(['HIRE'], float(fib[min(k, 19)])) for k in range(hired, want)]
+    reserve = (20 if hour >= 18 else 0) + 30                                   # 明日首 6 工 $20 + 零头
+    # 地: F1 d6 NE(毛钱到账当天), d11 SW
+    if day >= _P['land_day1'] and 'NE' not in uq: Q.append((['BUY_LAND', 'NE'], 1000.0))
+    elif day >= _P['land_day2'] and 'NE' in uq and 'SW' not in uq: Q.append((['BUY_LAND', 'SW'], 2000.0))
+    # 莓优先于牲畜的条件: 牛已够 cows_first 只(F1 磁带: d5 牛 4 后莓与牛交替, d8 莓 16 牛 8)
+    _straw_first = own['COW'] >= _P['cows_first']
+    _Qs = []
+    # 牲畜: 牛 → 羊 → 鹅 到各自目标, 总数受参照坡 _HERD_TOT×herd_scale(F1 中位 4/6/8/9/10/12/14/15)约束; 不看店不看价
+    tot_now = int(round(_P['herd_scale'] * _HERD_TOT[max(k for k in _HERD_TOT if k <= day)]))
+    if 1 <= day <= _P['herd_end_day'] and 5 <= hour <= 21:
+        slots = max(0, tot_now - n_owned)
+        for sp, cost in (('COW', 400.0), ('SHEEP', 500.0), ('GOOSE', 300.0)):
+            k = min(slots, max(0, int(_P['cap_' + sp.lower()]) - own[sp]))
+            if k > 0: Q.append((['BUY_ANIMAL', sp, k], cost)); slots -= k
+    # 莓: 线性坡 (straw_start, straw_s0) → (straw_full_day, straw_cap); F1 中位 d5 4 / d8 16 / d11 30 / d12 34
+    straw_have = n_straw + seeds.get('STRAWBERRY', 0)
+    # 空地预算 = 空格 − 派工要预留给棚位的格(与派工同一算式) − 已买未种的种子. 早期 NW 只有 24 格可用: 12 瓜+7 麦+4 畜=23,
+    # 牛/莓/麦在抢同一批格 ⇒ 不按格预算买种子 = 种子压在包里(econ_trace 1510000 d3-5 麦种 4-5 袋没地种)
+    _n_struct_m = len(animals) + len(pastures_empty) + len(coops_empty)
+    _tgt3_m = int(round(_P['herd_scale'] * _HERD_TOT[max(k for k in _HERD_TOT if k <= day + _P['reserve_days'])]))
+    _R_m = max(0, min(int(round(_P['herd_scale'] * max(_HERD_TOT.values()))), _tgt3_m) - _n_struct_m)
+    room = max(0, len([c for c in frees if c not in SHED]) - _R_m - sum(seeds.values()))
+    if _P['straw_start'] <= day <= _P['straw_end_day']:
+        fd = max(_P['straw_start'] + 1, _P['straw_full_day'])
+        tgt = _P['straw_s0'] + (_P['straw_cap'] - _P['straw_s0']) * min(1.0, (day - _P['straw_start']) / float(fd - _P['straw_start']))
+        k = min(int(round(tgt)) - straw_have, int(_P['straw_daily']), room)
+        if k > 0: (_Qs if _straw_first else Q).append((['BUY_SEED', 'STRAWBERRY', k], 100.0)); room -= k
+    if _Qs:   # 莓插到牲畜之前(地/雇工/饲料之后)
+        _i = next((i for i, (o, c) in enumerate(Q) if o[0] == 'BUY_ANIMAL'), len(Q)); Q[_i:_i] = _Qs
+    # 瓜: d0 一波(开局) + 第二波 melon_wave2_day(F1 d7 +8); d3..melon_day_end 补齐到 melon_cap
+    mel_have = n_melon + seeds.get('MELON', 0)
+    if day == _P['melon_wave2_day'] and _P['melon_wave2'] > 0:
+        k = min(int(_P['melon_cap'] + _P['melon_wave2']) - mel_have, room)
+        if k > 0: Q.append((['BUY_SEED', 'MELON', k], 80.0)); room -= k
+    elif 3 <= day <= _P['melon_day_end'] and mel_have < _P['melon_cap']:
+        k = min(int(_P['melon_cap']) - mel_have, room)
+        if k > 0: Q.append((['BUY_SEED', 'MELON', k], 80.0)); room -= k
+    # 麦: 填空地到 wheat_cap(F1 d11+ 13-37 格, 麦 $25 硬地板 = 劳动保底转换器)
+    _wcap = _P['wheat_cap_early'] if day < _P['land_day2'] else _P['wheat_cap']   # F1: 麦 7→3(d5) 4-5(d8-10), SW 地后 13-37
+    if 1 <= day <= 27 and n_wheat + seeds.get('WHEAT', 0) < _wcap:
+        k = min(int(_wcap) - n_wheat - seeds.get('WHEAT', 0), room)
+        if k > 0: Q.append((['BUY_SEED', 'WHEAT', k], 10.0)); room -= k
+    # 明日口粮(排最后: 种子之后; 夜里背上麦入仓)
+    feed_tmrw = max(0, feed_keep - wheat_have - feed_today)
+    if feed_tmrw > 0 and hour >= 12: Q.append((['BUY_PRODUCT', 'WHEAT', feed_tmrw], p_wheat_buy))
+    # 4. 现金贪心: 按顺序尽量成交(整单买不起就买得起的件数; 地/雇工整笔)
+    hire_o = []
+    for j, (o, c) in enumerate(hires):
+        # 前 3 个工($1/$1/$2)不受圈存约束: 零雇工日 = 全场无人浇水, 作物连续未浇即死(vN12f 1600000 d8 实测 h0 → 终局 $13k)
+        if cash - c >= (0 if hired + j < 3 else reserve): hire_o.append(o); cash -= c
+        else: break
+    feed_o, rest_o = [], []
+    for o, c in Q:
+        if o[0] == 'BUY_LAND':
+            if cash - c >= reserve: rest_o.append(o); cash -= c
+            continue
+        qty = min(o[2], int(max(0.0, cash - reserve) // c))
+        if qty <= 0: continue
+        o = [o[0], o[1], int(qty)]; cash -= qty * c
+        (feed_o if o[0] == 'BUY_PRODUCT' else rest_o).append(o)
+    if day == 0 and hour == 0:
+        market = (buys + hire_o)[:10]
+    else:
+        market = (sells + feed_o + hire_o + rest_o)[:10]
+
+    # ==== 单位: 统一价值派工(vN10) ====
+    # 原则(USER 0902 夜):不再堆 if-链——代码位置即优先级, 34 条规则互斥 9 处且逐条消解在配对钱差上中性/为负。
+    # 现在: 每小时列出全部待办任务, 每项带 $ 估值(来自当前共享市场价与引擎机制), 每个单位对每项算 效用 = 估值 − 走路成本;
+    # 全局贪心拍卖: 反复取效用最高的 (单位,任务) 对, 直到无正效用. 旧规则里的知识全部变成估值参数(见 _V), 不再有分支次序.
+    units = [tuple(me['farmer'])] + [tuple(h) for h in me['hands']]
+    n_units = len(units)
+    if day == 0 and hour == 0: _LAST.clear()
+    def px(it, d):
+        now = float(mkpx.get(it, d)); h_ = _PX['hist'].get(it)
+        return max(now, float(h_[-1][1])) if h_ else now   # hist[-1] = 今日首小时价(对手倾销前)
+    p_straw, p_melon, p_wheat = px('STRAWBERRY', 120), px('MELON', 250), px('WHEAT', 25)
+    p_prod = {'COW': px('MILK', 160), 'SHEEP': px('WOOL', 200), 'GOOSE': px('EGG', 50)}
+    p_fert = px('FERTILIZER', 100)
+    _MAXH = {'COW': 6, 'SHEEP': 6, 'GOOSE': 4}
+    shed_left = dict(shed)
+    n_struct = len(animals) + len(pastures_empty) + len(coops_empty)
+    _tgt3 = int(round(_P['herd_scale'] * _HERD_TOT[max(k for k in _HERD_TOT if k <= day + _P['reserve_days'])]))  # 棚位只预留未来 3 天要建的(F1-set 实测: 预留 11 格把麦/瓜种压到 d8 才种, 瓜二批 room<=0 买不到)
+    R = max(0, min(int(round(_P['herd_scale'] * max(_HERD_TOT.values()))), _tgt3) - n_struct)
+    near_free = sorted([c for c in frees if c not in SHED], key=lambda c: (abs(c[0] - 4) + abs(c[1] - 4), c[1], c[0]))
+    crop_free = near_free[R:]
+    n_plots = n_straw + n_melon + n_wheat
+    labor_fac = 1.0 if n_plots < _P['plant_labor_k'] * max(1, n_units - 1) else 0.35   # 作物数逼近浇水劳力上限时压低种植估值(vN9g 教训)
+
+    tasks = []   # dict: kind, tile, act, val, need(None/'WHEAT'/'FERT'/('CARRY',sp)), pool(None/名字)
+    def T(kind, tile, act, val, need=None, pool=None):
+        tasks.append({'kind': kind, 'tile': tile, 'act': act, 'val': float(val), 'need': need, 'pool': pool})
+    late = _P['late_k'] if hour >= 18 else 1.0
+    for zx, zy in zones:
+        for dy in range(5):
+            for dx in range(5):
+                x, y = zx + dx, zy + dy
+                t = tiles[y][x]
+                if not isinstance(t, dict): continue
+                k = t.get('kind')
+                if k == 'PLANT':
+                    crop = t.get('crop', ''); age = day - t.get('planted_day', day)
+                    yu = t.get('yield_units', 0); cu = t.get('consecutive_unwatered', 0)
+                    pv = {'STRAWBERRY': p_straw, 'MELON': p_melon, 'WHEAT': p_wheat}.get(crop, 20)
+                    fu = t.get('fertilized_until_day', -1)
+                    if not t.get('watered_today', False) and not (crop == 'MELON' and age >= _P['melon_harvest_age']) and not (crop == 'WHEAT' and age >= 5):
+                        dying = (age <= 0) or (cu >= 1)          # 新种当日/已欠一日: 今晚不浇成草 [引擎 cu 初值 1, >=2 成草]
+                        if dying: wv = (_V['water'] + 0.3 * pv) * _P['water_dying_k']
+                        elif crop == 'STRAWBERRY': wv = (p_straw if (age >= 9 and (age - 9) % 2 == 0 and fu >= day) else 0.0) + _V['water'] * _P['water_idle_k']   # 只有施肥产出夜浇水才 +1
+                        elif crop == 'WHEAT': wv = ((2.0 if fu >= day else 1.0) * p_wheat if 2 <= age <= 4 else 0.0) + _V['water'] * _P['water_idle_k']
+                        elif crop == 'MELON': wv = ((2.0 if fu >= day else 1.0) * p_melon if 6 <= age <= 12 and yu < 6 else 0.0) + _V['water'] * _P['water_idle_k']
+                        else: wv = _V['water']
+                        T('WATER', (x, y), ['WATER'], wv * late)
+                    if crop == 'STRAWBERRY' and yu > 0:
+                        T('HARVEST', (x, y), ['HARVEST'], yu * p_straw * (_P['harv_full_k'] if yu >= 4 else _P['harv_part_k']))
+                    elif crop == 'MELON' and age >= _P['melon_harvest_age']:
+                        T('HARVEST', (x, y), ['HARVEST'], max(1, yu) * p_melon * 0.9)
+                    elif crop == 'WHEAT' and (age >= 5 or (age >= 4 and (t.get('watered_today', False) or _P['wheat_harvest_mode'] == 1))):
+                        T('HARVEST', (x, y), ['HARVEST'], max(1, yu) * p_wheat * 0.8)
+                    if crop == 'STRAWBERRY' and fu < day and ((8 <= age <= 15) if _P['straw_fert_mode'] == 0 else (9 <= age <= 10 or 13 <= age <= 14)):
+                        T('FERTILIZE', (x, y), ['FERTILIZE'], _V['fert_k'] * p_straw * 2.0 - p_fert, need='FERT')
+                    elif crop == 'WHEAT' and 1 <= age <= 3 and fu < day and 3.0 * p_wheat - p_fert > 0:
+                        T('FERTILIZE', (x, y), ['FERTILIZE'], (3.0 * p_wheat - p_fert) * _P['wheat_fert_k'], need='FERT')
+                    elif crop == 'MELON' and 5 <= age <= 9 and fu < day and yu < 6:
+                        T('FERTILIZE', (x, y), ['FERTILIZE'], _V['fert_k'] * p_melon * 0.6 - p_fert, need='FERT')
+                elif k == 'WEED':
+                    T('DIG', (x, y), ['DIG'], _V['dig'])
+                elif k in ('PASTURE', 'COOP') and t.get('animal'):
+                    sp = t['animal']
+                    if day > 0 and not t.get('fed_today', False):
+                        # 喂 = 保畜(连续 2 个未喂日逃跑, 畜值 $300-500 + 余期产出) + 当日照料奖励条件
+                        T('FEED', (x, y), ['FEED'], (_V['feed'] + (450.0 if t.get('consecutive_unfed', 0) >= 1 else 0.0)) * late, need='WHEAT')
+                    if not t.get('cared_today', False):
+                        T('CARE', (x, y), ['CARE'], _V['care_k'] * p_prod[sp] * late)
+                    if t.get('fertilizer_available', False):
+                        T('COLLECT_FERTILIZER', (x, y), ['COLLECT_FERTILIZER'], max(p_fert, _V['collect_min']))
+                    yu = t.get('yield_units', 0)
+                    if yu > 0:
+                        T('HARVEST', (x, y), ['HARVEST'], yu * p_prod[sp] * (_P['harv_full_k'] if yu >= _MAXH[sp] - 1 else _P['harv_part_k'] * 0.8))
+    # 物流/放置(仓位任务; tile 取最近仓格由单位决定)
+    unfed_total = sum(1 for a in animals if not a[3]) if day > 0 else 0
+    due_total = sum(1 for x in tasks if x['kind'] == 'FERTILIZE')
+    wait_p = shed.get('COW', 0) + shed.get('SHEEP', 0) + sum(iv.get('COW', 0) + iv.get('SHEEP', 0) for iv in invs)
+    wait_c = shed.get('GOOSE', 0) + sum(iv.get('GOOSE', 0) for iv in invs)
+    for _ in range(max(0, wait_p - len(pastures_empty))):
+        T('BUILD', None, ['BUILD_PASTURE'], _V['build'], pool='build_p')
+    for _ in range(max(0, wait_c - len(coops_empty))):
+        T('BUILD', None, ['BUILD_COOP'], _V['build'], pool='build_c')
+    pools = {'WHEAT': shed.get('WHEAT', 0), 'FERT': shed.get('FERTILIZER', 0), 'ANIMAL_P': shed.get('COW', 0) + shed.get('SHEEP', 0),
+             'ANIMAL_C': shed.get('GOOSE', 0), 'PLANT_STRAWBERRY': seeds.get('STRAWBERRY', 0) if day <= 13 else 0,
+             'PLANT_MELON': seeds.get('MELON', 0) if day <= 17 else 0, 'PLANT_WHEAT': seeds.get('WHEAT', 0) if day <= 24 else 0}
+    free_slots = {'build_p': sorted(frees, key=lambda c: (abs(c[0] - 4) + abs(c[1] - 4), c[1], c[0])),
+                  'build_c': sorted(frees, key=lambda c: (abs(c[0] - 4) + abs(c[1] - 4), c[1], c[0]))}
+
+    def dist(a, b): return abs(a[0] - b[0]) + abs(a[1] - b[1])
+    def shed_near(u): return min(SHED, key=lambda c: dist(u, c))
+    def carried_value(inv_):
+        # 麦/肥只在「已无喂食/施肥需求」时算可交付(否则取来的投入品会被当成该放回的货, 仓边取放死循环)
+        pv_ = {'MILK': p_prod['COW'], 'WOOL': p_prod['SHEEP'], 'EGG': p_prod['GOOSE'], 'STRAWBERRY': p_straw, 'MELON': p_melon}
+        if unfed_total == 0: pv_['WHEAT'] = p_wheat
+        if due_total == 0: pv_['FERTILIZER'] = p_fert
+        return sum(inv_.get(k, 0) * pv_.get(k, 0) for k in _PRODUCTS), sum(inv_.get(k, 0) for k in pv_)   # 麦/肥是投入品: 取来是为了喂/施, 不计入「该放回仓」的价值(否则仓边 取→放→取 死循环)
+
+    def unit_options(ui, inv_):
+        u = units[ui]; opts = []
+        cw = _V['walk']; cwk = _V['walk'] / 20.0   # 每步折价系数(1 步 ≈ 一个动作机会)
+        for ti, x in enumerate(tasks):
+            if x.get('taken'): continue
+            if x['need'] == 'WHEAT' and inv_.get('WHEAT', 0) <= 0: continue
+            if x['need'] == 'FERT' and inv_.get('FERTILIZER', 0) <= 0: continue
+            if x['kind'] == 'BUILD':
+                cands = [c for c in free_slots[x['pool']] if c not in claimed]
+                if not cands: continue
+                tile = cands[0]
+            else:
+                tile = x['tile']
+            d = dist(u, tile)
+            bonus = _V['stick'] if (_LAST.get(ui) and _LAST[ui][1] == tile) else 0.0   # 同一格连做(喂→照料→收肥), 不限种类
+            opts.append(((x['val'] + bonus) / (1.0 + cwk * d), d, ('task', ti, tile)))
+        sh = shed_near(u); ds = dist(u, sh)
+        # 仓位任务(单位专属)
+        for sp, kd, emp in (('COW', 'PASTURE', pastures_empty), ('SHEEP', 'PASTURE', pastures_empty), ('GOOSE', 'COOP', coops_empty)):
+            if inv_.get(sp, 0) > 0:
+                targs = [c for c in emp if c not in claimed]
+                if targs:
+                    tt = min(targs, key=lambda c: dist(u, c))
+                    opts.append((_V['place'] / (1.0 + cwk * dist(u, tt)), dist(u, tt), ('place', sp, tt)))
+        if pools['ANIMAL_P'] > 0 and len([c for c in pastures_empty if c not in claimed]) > 0 and not any(inv_.get(s, 0) for s in ('COW', 'SHEEP', 'GOOSE')):
+            opts.append((_V['fetch'] / (1.0 + cwk * ds), ds, ('pickup_animal', 'P', sh)))
+        if pools['ANIMAL_C'] > 0 and len([c for c in coops_empty if c not in claimed]) > 0 and not any(inv_.get(s, 0) for s in ('COW', 'SHEEP', 'GOOSE')):
+            opts.append((_V['fetch'] / (1.0 + cwk * ds), ds, ('pickup_animal', 'C', sh)))
+        _carried_wheat = sum(x.get('WHEAT', 0) for x in inv_of); _carried_fert = sum(x.get('FERTILIZER', 0) for x in inv_of)
+        if day > 0 and pools['WHEAT'] > 0 and unfed_total - _carried_wheat > 0 and inv_.get('WHEAT', 0) == 0:
+            k = min(_V['wheat_k'], unfed_total - _carried_wheat, pools['WHEAT'])
+            opts.append((_V['feed'] * k * 0.9 / (1.0 + cwk * ds), ds, ('pickup', 'WHEAT', k, sh)))
+        if pools['FERT'] > 0 and due_total - _carried_fert > 0 and inv_.get('FERTILIZER', 0) == 0:
+            k = min(_V['fert_take'], due_total - _carried_fert, pools['FERT'])
+            # 每件肥的净值 = 施肥收益(莓 +1 件/产出夜) − 肥本身卖价; 旧值 fert_k×莓价×k 把取肥抬到 00+ ⇒ 单位在仓边反复取/放(op_trace 取 19-39/日)
+            opts.append((max(0.0, _V['fert_k'] * p_straw * 2.0 - p_fert) * k * 0.7 / (1.0 + cwk * ds), ds, ('pickup', 'FERTILIZER', k, sh)))
+        cv, n_car = carried_value(inv_)
+        if cv > 0:
+            # 放回系数: 平时 drop_k; 背上 ≥ drop_full_n 件或傍晚 ≥ drop_eve_h 时升到 1.0(夜里进仓超 100 即丢, 白天不送到仓 = 白干)
+            liq = max(_V['drop_k'] * (6.0 if (day >= 29 and hour >= 15) else 1.0), min(1.0, n_car / float(_P['drop_full_n'])), 1.0 if hour >= _P['drop_eve_h'] else 0.0)
+            opts.append((cv * liq / (1.0 + cwk * ds), ds, ('drop', sh)))
+        for crop, base in (('STRAWBERRY', _V['plant_straw']), ('MELON', _V['plant_melon']), ('WHEAT', _V['plant_wheat'])):
+            if hour <= 20 and pools['PLANT_' + crop] > 0:
+                cf = [c for c in crop_free if c not in claimed]
+                if cf:
+                    tt = min(cf, key=lambda c: dist(u, c))
+                    opts.append((base * labor_fac / (1.0 + cwk * dist(u, tt)), dist(u, tt), ('plant', crop, tt)))
+        return opts
+
+    claimed = set()
+    ops = [None] * n_units
+    inv_of = [dict(invs[ui]) if ui < len(invs) else {} for ui in range(n_units)]
+    free_units = set(range(n_units))
+    for _round in range(n_units):
+        best = None
+        for ui in free_units:
+            for o in unit_options(ui, inv_of[ui]):
+                if o[0] <= 0: continue
+                if best is None or o[0] > best[0]: best = (o[0], ui, o[2])
+        if best is None: break
+        _, ui, sel = best
+        u = units[ui]
+        kind = sel[0]
+        if kind == 'task':
+            ti, tile = sel[1], sel[2]; x = tasks[ti]; x['taken'] = True; claimed.add(tile)
+            m = _mv(u[0], u[1], tile[0], tile[1])
+            ops[ui] = [m] if m else x['act']
+            _LAST[ui] = (x['kind'], tile)
+        elif kind == 'place':
+            sp, tt = sel[1], sel[2]; claimed.add(tt)
+            m = _mv(u[0], u[1], tt[0], tt[1]); ops[ui] = [m] if m else ['PLACE', sp]
+        elif kind == 'pickup_animal':
+            grp, sh = sel[1], sel[2]
+            m = _mv(u[0], u[1], sh[0], sh[1])
+            if m: ops[ui] = [m]
+            else:
+                if grp == 'P':
+                    sp = 'COW' if shed_left.get('COW', 0) > 0 else 'SHEEP'
+                else: sp = 'GOOSE'
+                shed_left[sp] = shed_left.get(sp, 0) - 1
+                pools['ANIMAL_' + grp] -= 1
+                ops[ui] = ['PICKUP', sp, 1]
+            if grp == 'P': pools['ANIMAL_P'] -= 0   # 走路中的不扣池, 到仓才扣
+        elif kind == 'pickup':
+            item, k, sh = sel[1], sel[2], sel[3]
+            m = _mv(u[0], u[1], sh[0], sh[1])
+            if m: ops[ui] = [m]
+            else:
+                pools['WHEAT' if item == 'WHEAT' else 'FERT'] -= k
+                ops[ui] = ['PICKUP', item, k]
+        elif kind == 'drop':
+            sh = sel[1]; m = _mv(u[0], u[1], sh[0], sh[1]); ops[ui] = [m] if m else ['DROP']
+        elif kind == 'plant':
+            crop, tt = sel[1], sel[2]; claimed.add(tt); pools['PLANT_' + crop] -= 1
+            m = _mv(u[0], u[1], tt[0], tt[1]); ops[ui] = [m] if m else ['PLANT', crop]
+        free_units.discard(ui)
+    for ui in range(n_units):
+        if ops[ui] is None: ops[ui] = ['PASS']
+
+    return {'farmer': ops[0], 'hands': ops[1:], 'market': market}

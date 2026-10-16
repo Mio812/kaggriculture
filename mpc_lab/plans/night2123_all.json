@@ -1,0 +1,1991 @@
+{
+ "schema": "mpc_plan_v1",
+ "meta": {
+  "source": "synthetic",
+  "granularity": "day",
+  "note": "每天 h21/22/23 各清一次仓(全品类), 只动时点不动组成",
+  "generated": "2026-09-06T04:22:00"
+ },
+ "days": [
+  {
+   "day": 0,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 1,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 2,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 3,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 4,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 5,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 6,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 7,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 8,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 9,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 10,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 11,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 12,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 13,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 14,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 15,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 16,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 17,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 18,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 19,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 20,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 21,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 22,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 23,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 24,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 25,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 26,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 27,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 28,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 29,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "TOMATO": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      23,
+      "all"
+     ]
+    ]
+   },
+   "plant": {},
+   "herd": {},
+   "hands": 0,
+   "buy": {},
+   "land": null
+  }
+ ]
+}

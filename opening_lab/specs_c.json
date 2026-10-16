@@ -1,0 +1,14 @@
+[
+ {
+  "name": "C1_plantwheat150",
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "C2_plantwheat300",
+  "V": {
+   "plant_wheat": 300.0
+  }
+ }
+]

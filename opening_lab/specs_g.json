@@ -1,0 +1,19 @@
+[
+ {
+  "name": "G1_evm_pw150",
+  "P": {
+   "drop_eve_mode": 1
+  },
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "G2_evm_sa",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_eve_mode": 1,
+   "sell_ahead": 1
+  }
+ }
+]

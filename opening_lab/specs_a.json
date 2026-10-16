@@ -1,0 +1,35 @@
+[
+ {
+  "name": "A0_equiv",
+  "agent": "vN21_drop.py",
+  "P": {}
+ },
+ {
+  "name": "A1_dropfull4",
+  "P": {
+   "drop_full_n": 4
+  }
+ },
+ {
+  "name": "A2_sellahead",
+  "agent": "vN21_drop.py",
+  "P": {
+   "sell_ahead": 1
+  }
+ },
+ {
+  "name": "A3_hvdrop6",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_hv_n": 6
+  }
+ },
+ {
+  "name": "A4_both",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_full_n": 4,
+   "sell_ahead": 1
+  }
+ }
+]

@@ -1,0 +1,2 @@
+d9f5cad settle telemetry docs (README section, ROADMAP entry), known-truth test suite; rebuild ritual note
+https://github.com/destbreso/kaggriculture-cppsim.git

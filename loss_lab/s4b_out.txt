@@ -1,0 +1,192 @@
+================================================================================================================
+EP 105870797 | OURS $101495 | THEM "Scuba Cat" $131574 | delta -30079
+  OURS  spend $31385 = BUY_WHEAT $8987 (230u)  ANIMAL $6500  SEED $6430  HIRE $5156  LAND $3000  BUY_FERTILIZER $1224 (27u)  AMBIG $88
+        AMBIG hours: [(552, 88)]
+  THEM  spend $32620 = SEED $7740  ANIMAL $7700  HIRE $5947  BUY_WHEAT $5395 (155u)  LAND $3000  BUY_FERTILIZER $2714 (61u)  AMBIG $124
+        AMBIG hours: [(337, 124)]
+  -- 逐品: 产/买/卖/自用 | 售入$ / 采购$ / 净$ --
+  item        | OURS                                     | THEM                                     | net delta
+  WHEAT       |  331/ 230/ 224/ 332     9044/   8987/     +57 |  577/ 155/ 371/ 361    14753/   5395/   +9358 |     -9301
+  CARROT      |    0/   0/   0/   0        0/      0/      +0 |   10/   0/  10/   0      472/      0/    +472 |      -472
+  TOMATO      |   48/   0/  48/   0     4015/      0/   +4015 |    0/   0/   0/   0        0/      0/      +0 |     +4015
+  STRAWBERRY  |  185/   0/ 184/   0    16810/      0/  +16810 |  262/   0/ 262/   0    18357/      0/  +18357 |     -1547
+  MELON       |   89/   0/  89/   0    14513/      0/  +14513 |   72/   0/  72/   0    15401/      0/  +15401 |      -888
+  EGG         |   40/   0/  40/   0     2075/      0/   +2075 |    0/   0/   0/   0        0/      0/      +0 |     +2075
+  MILK        |  203/   0/ 203/   0    45304/      0/  +45304 |  240/   0/ 240/   0    54753/      0/  +54753 |     -9449
+  WOOL        |  148/   0/ 148/   0    26319/      0/  +26319 |  217/   0/ 217/   0    40033/      0/  +40033 |    -13714
+  FERTILIZER  |  335/  27/ 244/ 117    11800/   1224/  +10576 |  380/  61/ 359/  82    17416/   2714/  +14702 |     -4126
+  -- 逐日采购件数 --
+    d0   {'WHEAT': 3}                           | {'WHEAT': 30}
+    d1   {'WHEAT': 2}                           | {'WHEAT': 8}
+    d2   {'WHEAT': 9}                           | {}
+    d3   {'WHEAT': 2}                           | {}
+    d4   {}                                     | {'WHEAT': 6}
+    d5   {'WHEAT': 6}                           | {}
+    d6   {'WHEAT': 4}                           | {'WHEAT': 8, 'FERTILIZER': 1}
+    d7   {'WHEAT': 7}                           | {'FERTILIZER': 1}
+    d8   {'WHEAT': 7}                           | {'WHEAT': 21, 'FERTILIZER': 1}
+    d9   {'WHEAT': 21}                          | {'FERTILIZER': 1, 'WHEAT': 21}
+    d10  {'WHEAT': 12}                          | {'FERTILIZER': 8, 'WHEAT': 40}
+    d11  {'WHEAT': 12}                          | {'FERTILIZER': 1, 'WHEAT': 21}
+    d12  {'WHEAT': 14}                          | {}
+    d13  {'WHEAT': 15}                          | {}
+    d14  {'WHEAT': 5}                           | {}
+    d15  {'FERTILIZER': 8}                      | {'FERTILIZER': 4}
+    d16  {}                                     | {'FERTILIZER': 1}
+    d17  {'WHEAT': 14}                          | {'FERTILIZER': 4}
+    d18  {'WHEAT': 15}                          | {'FERTILIZER': 4}
+    d19  {'FERTILIZER': 12}                     | {'FERTILIZER': 4}
+    d20  {'WHEAT': 15}                          | {'FERTILIZER': 4}
+    d21  {'WHEAT': 15}                          | {'FERTILIZER': 1}
+    d22  {'WHEAT': 12}                          | {'FERTILIZER': 4}
+    d23  {'WHEAT': 15}                          | {'FERTILIZER': 4}
+    d24  {'FERTILIZER': 7, 'WHEAT': 14}         | {'FERTILIZER': 4}
+    d25  {'WHEAT': 1}                           | {'FERTILIZER': 2}
+    d26  {'WHEAT': 9}                           | {'FERTILIZER': 4}
+    d27  {}                                     | {'FERTILIZER': 2}
+    d28  {}                                     | {'FERTILIZER': 4}
+    d29  {'WHEAT': 1}                           | {'FERTILIZER': 2}
+
+================================================================================================================
+EP 105828238 | OURS $80815 | THEM "Harris Bashir" $102024 | delta -21209
+  OURS  spend $28551 = BUY_WHEAT $7465 (180u)  SEED $6830  ANIMAL $5800  HIRE $5101  LAND $3000  BUY_FERTILIZER $243 (10u)  AMBIG $112
+        AMBIG hours: [(50, 60), (552, 52)]
+  THEM  spend $30831 = ANIMAL $7600  SEED $6340  HIRE $6010  BUY_WHEAT $5323 (148u)  LAND $3000  BUY_FERTILIZER $2437 (59u)  AMBIG $121
+        AMBIG hours: [(337, 121)]
+  -- 逐品: 产/买/卖/自用 | 售入$ / 采购$ / 净$ --
+  item        | OURS                                     | THEM                                     | net delta
+  WHEAT       |  342/ 180/ 171/ 343     8079/   7465/    +614 |  577/ 148/ 364/ 361    17063/   5323/  +11740 |    -11126
+  CARROT      |    0/   0/   0/   0        0/      0/      +0 |    9/   0/   9/   0      333/      0/    +333 |      -333
+  TOMATO      |   43/   0/  42/   0     4878/      0/   +4878 |    0/   0/   0/   0        0/      0/      +0 |     +4878
+  STRAWBERRY  |  189/   0/ 184/   0    15506/      0/  +15506 |  260/   0/ 260/   0    18505/      0/  +18505 |     -2999
+  MELON       |   80/   0/  80/   0    13765/      0/  +13765 |   72/   0/  72/   0    15538/      0/  +15538 |     -1773
+  EGG         |  166/   0/ 166/   0     9351/      0/   +9351 |    0/   0/   0/   0        0/      0/      +0 |     +9351
+  MILK        |  187/   0/ 187/   0    38267/      0/  +38267 |  261/   0/ 261/   0    53719/      0/  +53719 |    -15452
+  WOOL        |   73/   0/  73/   0     5640/      0/   +5640 |  195/   0/ 195/   0     7657/      0/   +7657 |     -2017
+  FERTILIZER  |  336/  10/ 237/ 109    10917/    243/  +10674 |  380/  59/ 361/  78    16915/   2437/  +14478 |     -3804
+  -- 逐日采购件数 --
+    d0   {'WHEAT': 3}                           | {'WHEAT': 22}
+    d1   {'WHEAT': 2}                           | {'WHEAT': 9}
+    d2   {'WHEAT': 7}                           | {}
+    d3   {'WHEAT': 2}                           | {}
+    d4   {}                                     | {'WHEAT': 6}
+    d5   {'WHEAT': 5}                           | {}
+    d6   {'WHEAT': 6}                           | {'WHEAT': 8, 'FERTILIZER': 0}
+    d7   {'WHEAT': 6}                           | {'FERTILIZER': 1}
+    d8   {'WHEAT': 18}                          | {'WHEAT': 21}
+    d9   {'WHEAT': 13}                          | {'FERTILIZER': 1, 'WHEAT': 21}
+    d10  {'WHEAT': 5}                           | {'FERTILIZER': 8, 'WHEAT': 40}
+    d11  {'WHEAT': 14}                          | {'FERTILIZER': 1, 'WHEAT': 21}
+    d12  {'WHEAT': 13}                          | {}
+    d13  {'WHEAT': 15}                          | {}
+    d15  {}                                     | {'FERTILIZER': 4}
+    d16  {'WHEAT': 6}                           | {'FERTILIZER': 1}
+    d17  {}                                     | {'FERTILIZER': 4}
+    d18  {}                                     | {'FERTILIZER': 4}
+    d19  {}                                     | {'FERTILIZER': 4}
+    d20  {'WHEAT': 4}                           | {'FERTILIZER': 4}
+    d21  {'WHEAT': 13}                          | {'FERTILIZER': 1}
+    d22  {'WHEAT': 12}                          | {'FERTILIZER': 4}
+    d23  {'WHEAT': 5}                           | {'FERTILIZER': 4}
+    d24  {'FERTILIZER': 10, 'WHEAT': 6}         | {'FERTILIZER': 4}
+    d25  {}                                     | {'FERTILIZER': 2}
+    d26  {}                                     | {'FERTILIZER': 4}
+    d27  {'WHEAT': 9}                           | {'FERTILIZER': 2}
+    d28  {}                                     | {'FERTILIZER': 4}
+    d29  {'WHEAT': 16}                          | {'FERTILIZER': 2}
+
+================================================================================================================
+EP 105827275 | OURS $130752 | THEM "CuddleYokai" $139691 | delta -8939
+  OURS  spend $31787 = BUY_WHEAT $9775 (239u)  SEED $6570  ANIMAL $6100  HIRE $5156  LAND $3000  AMBIG $1186
+        AMBIG hours: [(120, 150), (216, 376), (456, 517), (552, 143)]
+  THEM  spend $45298 = BUY_WHEAT $22663 (522u)  SEED $6700  ANIMAL $6000  HIRE $5977  LAND $3000  AMBIG $958
+        AMBIG hours: [(254, 369), (534, 589)]
+  -- 逐品: 产/买/卖/自用 | 售入$ / 采购$ / 净$ --
+  item        | OURS                                     | THEM                                     | net delta
+  WHEAT       |  227/ 239/ 156/ 303     6898/   9775/   -2877 |  391/ 522/ 615/ 298    27792/  22663/   +5129 |     -8006
+  CARROT      |    0/   0/   0/   0        0/      0/      +0 |   17/   0/  17/   0      813/      0/    +813 |      -813
+  TOMATO      |   49/   0/  49/   0     3205/      0/   +3205 |    0/   0/   0/   0        0/      0/      +0 |     +3205
+  STRAWBERRY  |  291/   0/ 289/   2    68650/      0/  +68650 |  252/   0/ 251/   0    58571/      0/  +58571 |    +10079
+  MELON       |   76/   0/  76/   0    13695/      0/  +13695 |  120/   0/ 120/   0    16525/      0/  +16525 |     -2830
+  EGG         |   60/   0/  59/   0     3234/      0/   +3234 |    0/   0/   0/   0        0/      0/      +0 |     +3234
+  MILK        |  222/   0/ 220/   2    46259/      0/  +46259 |  278/   0/ 278/   0    55869/      0/  +55869 |     -9610
+  WOOL        |   67/   0/  67/   0     5884/      0/   +5884 |  120/   0/ 120/   0     8788/      0/   +8788 |     -2904
+  FERTILIZER  |  314/   0/ 216/  98    11789/      0/  +11789 |  306/   0/ 241/  63    13587/      0/  +13587 |     -1798
+  -- 逐日采购件数 --
+    d0   {'WHEAT': 3}                           | {'WHEAT': 8}
+    d1   {'WHEAT': 2}                           | {'WHEAT': 5}
+    d2   {'WHEAT': 9}                           | {'WHEAT': 4}
+    d3   {'WHEAT': 2}                           | {}
+    d4   {}                                     | {'WHEAT': 6}
+    d5   {}                                     | {'WHEAT': 2}
+    d6   {'WHEAT': 6}                           | {'WHEAT': 6}
+    d7   {'WHEAT': 9}                           | {'WHEAT': 2}
+    d8   {'WHEAT': 8}                           | {'WHEAT': 14}
+    d9   {'WHEAT': 9}                           | {'WHEAT': 12}
+    d10  {'WHEAT': 6}                           | {'WHEAT': 22}
+    d11  {'WHEAT': 12}                          | {'WHEAT': 17}
+    d12  {'WHEAT': 19}                          | {'WHEAT': 8}
+    d13  {'WHEAT': 15}                          | {'WHEAT': 9}
+    d14  {'WHEAT': 15}                          | {'WHEAT': 10}
+    d16  {}                                     | {'WHEAT': 9}
+    d17  {'WHEAT': 13}                          | {'WHEAT': 35}
+    d18  {}                                     | {'WHEAT': 8}
+    d19  {'WHEAT': 1}                           | {'WHEAT': 17}
+    d20  {'WHEAT': 13}                          | {'WHEAT': 10}
+    d21  {'WHEAT': 15}                          | {'WHEAT': 35}
+    d22  {'WHEAT': 14}                          | {'WHEAT': 10}
+    d23  {'WHEAT': 13}                          | {'WHEAT': 97}
+    d24  {'WHEAT': 15}                          | {'WHEAT': 73}
+    d25  {'WHEAT': 11}                          | {'WHEAT': 26}
+    d26  {}                                     | {'WHEAT': 29}
+    d27  {'WHEAT': 14}                          | {'WHEAT': 41}
+    d28  {'WHEAT': 1}                           | {'WHEAT': 7}
+    d29  {'WHEAT': 14}                          | {}
+
+================================================================================================================
+EP 105820809 | OURS $138685 | THEM "jingyang tu" $138736 | delta -51
+  OURS  spend $30876 = BUY_WHEAT $9491 (236u)  ANIMAL $6600  SEED $6540  HIRE $5245  LAND $3000
+  THEM  spend $70611 = BUY_WHEAT $35851 (814u)  ANIMAL $8400  AMBIG $7103  LAND $7000  SEED $6280  HIRE $5977
+        AMBIG hours: [(442, 424), (446, 470), (450, 510), (465, 483), (467, 483), (561, 500), (565, 596), (586, 468)]
+  -- 逐品: 产/买/卖/自用 | 售入$ / 采购$ / 净$ --
+  item        | OURS                                     | THEM                                     | net delta
+  WHEAT       |  301/ 236/ 190/ 343     8417/   9491/   -1074 |  416/ 814/1003/ 217    45471/  35851/   +9620 |    -10694
+  CARROT      |    0/   0/   0/   0        0/      0/      +0 |    4/   0/   2/   0       87/      0/     +87 |       -87
+  TOMATO      |   24/   0/  24/   0     1759/      0/   +1759 |    0/   0/   0/   0        0/      0/      +0 |     +1759
+  STRAWBERRY  |  273/   0/ 273/   0    61397/      0/  +61397 |  216/   0/ 216/   0    48044/      0/  +48044 |    +13353
+  MELON       |   75/   0/  75/   0    14832/      0/  +14832 |  102/   0/ 102/   0    15355/      0/  +15355 |      -523
+  EGG         |   42/   0/  42/   0     2018/      0/   +2018 |    0/   0/   0/   0        0/      0/      +0 |     +2018
+  MILK        |  179/   0/ 179/   0    42614/      0/  +42614 |  189/   0/ 189/   0    45195/      0/  +45195 |     -2581
+  WOOL        |  159/   0/ 159/   0    25198/      0/  +25198 |  270/   0/ 270/   0    37522/      0/  +37522 |    -12324
+  FERTILIZER  |  324/   0/ 200/ 121    10529/      0/  +10529 |  346/   0/ 295/  49    14526/      0/  +14526 |     -3997
+  -- 逐日采购件数 --
+    d0   {'WHEAT': 3}                           | {'WHEAT': 8}
+    d1   {'WHEAT': 2}                           | {'WHEAT': 5}
+    d2   {'WHEAT': 9}                           | {'WHEAT': 4}
+    d3   {'WHEAT': 2}                           | {}
+    d4   {}                                     | {'WHEAT': 6}
+    d5   {'WHEAT': 5}                           | {'WHEAT': 2}
+    d6   {'WHEAT': 6}                           | {'WHEAT': 6}
+    d7   {'WHEAT': 7}                           | {'WHEAT': 2}
+    d8   {'WHEAT': 14}                          | {'WHEAT': 14}
+    d9   {'WHEAT': 17}                          | {'WHEAT': 14}
+    d10  {'WHEAT': 11}                          | {'WHEAT': 34}
+    d11  {'WHEAT': 12}                          | {'WHEAT': 17}
+    d12  {'WHEAT': 14}                          | {'WHEAT': 8}
+    d13  {'WHEAT': 15}                          | {'WHEAT': 10}
+    d14  {'WHEAT': 4}                           | {'WHEAT': 10}
+    d15  {}                                     | {'WHEAT': 9}
+    d17  {'WHEAT': 12}                          | {'WHEAT': 11}
+    d18  {'WHEAT': 15}                          | {'WHEAT': 46}
+    d19  {'WHEAT': 5}                           | {'WHEAT': 78}
+    d20  {'WHEAT': 15}                          | {'WHEAT': 66}
+    d21  {'WHEAT': 2}                           | {'WHEAT': 69}
+    d22  {'WHEAT': 11}                          | {'WHEAT': 46}
+    d23  {'WHEAT': 7}                           | {'WHEAT': 94}
+    d24  {'WHEAT': 15}                          | {'WHEAT': 88}
+    d25  {'WHEAT': 13}                          | {'WHEAT': 79}
+    d26  {'WHEAT': 5}                           | {'WHEAT': 48}
+    d27  {}                                     | {'WHEAT': 36}
+    d28  {}                                     | {'WHEAT': 4}
+    d29  {'WHEAT': 15}                          | {}
+

@@ -1,0 +1,37 @@
+[
+ {
+  "name": "C1_plantwheat150",
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "A4_both",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_full_n": 4,
+   "sell_ahead": 1
+  }
+ },
+ {
+  "name": "D1_lat_all",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_full_n": 4,
+   "sell_ahead": 1
+  },
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "D2_lat_sa",
+  "agent": "vN21_drop.py",
+  "P": {
+   "sell_ahead": 1
+  },
+  "V": {
+   "plant_wheat": 150.0
+  }
+ }
+]

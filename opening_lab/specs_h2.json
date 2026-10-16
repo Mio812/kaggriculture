@@ -1,0 +1,5 @@
+[
+ {"name": "H0_mode1", "agent": "vN22a.py", "P": {"drop_eve_mode": 1}},
+ {"name": "H1_mode1_harv065", "agent": "vN22a.py", "P": {"drop_eve_mode": 1, "harv_part_k": 0.65}},
+ {"name": "H2_mode1_harv080", "agent": "vN22a.py", "P": {"drop_eve_mode": 1, "harv_part_k": 0.8}}
+]

@@ -1,0 +1,2195 @@
+{
+ "parent_vN22a": [
+  {
+   "tape": "105465257_48b2bc.json",
+   "me": 77291.0,
+   "opp": 92421.0,
+   "sold": {
+    "STRAWBERRY": 153,
+    "MILK": 140,
+    "WOOL": 171,
+    "EGG": 117,
+    "MELON": 77,
+    "TOMATO": 37,
+    "FERTILIZER": 241,
+    "WHEAT": 193,
+    "CARROT": 0
+   },
+   "sold_units": 1129,
+   "rev": 101635.0,
+   "disc": 13,
+   "disc_by": {
+    "WHEAT": 12,
+    "FERTILIZER": 1
+   },
+   "sell_dead": 41,
+   "shed_disc": 13,
+   "spend": 27344.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105468805_35d567.json",
+   "me": 96100.0,
+   "opp": 96376.0,
+   "sold": {
+    "STRAWBERRY": 147,
+    "MILK": 206,
+    "WOOL": 144,
+    "EGG": 38,
+    "MELON": 89,
+    "TOMATO": 73,
+    "FERTILIZER": 243,
+    "WHEAT": 218,
+    "CARROT": 0
+   },
+   "sold_units": 1158,
+   "rev": 124078.0,
+   "disc": 6,
+   "disc_by": {
+    "WHEAT": 6
+   },
+   "sell_dead": 18,
+   "shed_disc": 6,
+   "spend": 30978.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105472346_58cdd9.json",
+   "me": 63953.0,
+   "opp": 73398.0,
+   "sold": {
+    "STRAWBERRY": 170,
+    "MILK": 185,
+    "WOOL": 62,
+    "EGG": 143,
+    "MELON": 70,
+    "TOMATO": 76,
+    "FERTILIZER": 223,
+    "WHEAT": 184,
+    "CARROT": 0
+   },
+   "sold_units": 1113,
+   "rev": 88369.0,
+   "disc": 32,
+   "disc_by": {
+    "WHEAT": 13,
+    "TOMATO": 2,
+    "STRAWBERRY": 4,
+    "EGG": 7,
+    "MILK": 2,
+    "FERTILIZER": 4
+   },
+   "sell_dead": 41,
+   "shed_disc": 32,
+   "spend": 27416.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105473254_ac7f11.json",
+   "me": 94751.0,
+   "opp": 93509.0,
+   "sold": {
+    "STRAWBERRY": 175,
+    "MILK": 99,
+    "WOOL": 220,
+    "EGG": 97,
+    "MELON": 78,
+    "TOMATO": 53,
+    "FERTILIZER": 218,
+    "WHEAT": 210,
+    "CARROT": 0
+   },
+   "sold_units": 1150,
+   "rev": 120320.0,
+   "disc": 4,
+   "disc_by": {
+    "WHEAT": 4
+   },
+   "sell_dead": 14,
+   "shed_disc": 4,
+   "spend": 28569.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105474753_1b546e.json",
+   "me": 54636.0,
+   "opp": 64938.0,
+   "sold": {
+    "STRAWBERRY": 128,
+    "MILK": 96,
+    "WOOL": 64,
+    "EGG": 235,
+    "MELON": 70,
+    "TOMATO": 33,
+    "FERTILIZER": 209,
+    "WHEAT": 259,
+    "CARROT": 0
+   },
+   "sold_units": 1094,
+   "rev": 77546.0,
+   "disc": 37,
+   "disc_by": {
+    "WHEAT": 22,
+    "TOMATO": 2,
+    "STRAWBERRY": 11,
+    "EGG": 2
+   },
+   "sell_dead": 26,
+   "shed_disc": 37,
+   "spend": 25910.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105475038_cea3ce.json",
+   "me": 70604.0,
+   "opp": 89818.0,
+   "sold": {
+    "STRAWBERRY": 279,
+    "MILK": 163,
+    "WOOL": 59,
+    "EGG": 147,
+    "MELON": 70,
+    "TOMATO": 32,
+    "FERTILIZER": 192,
+    "WHEAT": 149,
+    "CARROT": 0
+   },
+   "sold_units": 1091,
+   "rev": 95056.0,
+   "disc": 27,
+   "disc_by": {
+    "WHEAT": 11,
+    "STRAWBERRY": 9,
+    "MILK": 5,
+    "FERTILIZER": 2
+   },
+   "sell_dead": 84,
+   "shed_disc": 27,
+   "spend": 27452.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105476827_6ec749.json",
+   "me": 127651.0,
+   "opp": 145033.0,
+   "sold": {
+    "STRAWBERRY": 299,
+    "MILK": 209,
+    "WOOL": 63,
+    "EGG": 106,
+    "MELON": 76,
+    "TOMATO": 21,
+    "FERTILIZER": 210,
+    "WHEAT": 158,
+    "CARROT": 0
+   },
+   "sold_units": 1142,
+   "rev": 154042.0,
+   "disc": 0,
+   "disc_by": {},
+   "sell_dead": 92,
+   "shed_disc": 0,
+   "spend": 29391.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105477720_a4c8d0.json",
+   "me": 71158.0,
+   "opp": 90514.0,
+   "sold": {
+    "STRAWBERRY": 221,
+    "MILK": 90,
+    "WOOL": 188,
+    "EGG": 116,
+    "MELON": 79,
+    "TOMATO": 31,
+    "FERTILIZER": 212,
+    "WHEAT": 189,
+    "CARROT": 0
+   },
+   "sold_units": 1126,
+   "rev": 97077.0,
+   "disc": 0,
+   "disc_by": {},
+   "sell_dead": 35,
+   "shed_disc": 0,
+   "spend": 28919.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105478600_03efce.json",
+   "me": 63561.0,
+   "opp": 69061.0,
+   "sold": {
+    "STRAWBERRY": 240,
+    "MILK": 77,
+    "WOOL": 59,
+    "EGG": 241,
+    "MELON": 75,
+    "TOMATO": 61,
+    "FERTILIZER": 178,
+    "WHEAT": 127,
+    "CARROT": 0
+   },
+   "sold_units": 1058,
+   "rev": 86210.0,
+   "disc": 12,
+   "disc_by": {
+    "WHEAT": 10,
+    "STRAWBERRY": 2
+   },
+   "sell_dead": 42,
+   "shed_disc": 12,
+   "spend": 25649.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105479475_6109c5.json",
+   "me": 71307.0,
+   "opp": 88204.0,
+   "sold": {
+    "STRAWBERRY": 269,
+    "MILK": 127,
+    "WOOL": 75,
+    "EGG": 109,
+    "MELON": 85,
+    "TOMATO": 17,
+    "FERTILIZER": 154,
+    "WHEAT": 178,
+    "CARROT": 0
+   },
+   "sold_units": 1014,
+   "rev": 92573.0,
+   "disc": 19,
+   "disc_by": {
+    "WHEAT": 16,
+    "STRAWBERRY": 3
+   },
+   "sell_dead": 47,
+   "shed_disc": 19,
+   "spend": 24266.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105480369_b8d6b5.json",
+   "me": 99082.0,
+   "opp": 131318.0,
+   "sold": {
+    "STRAWBERRY": 228,
+    "MILK": 152,
+    "WOOL": 205,
+    "EGG": 46,
+    "MELON": 79,
+    "TOMATO": 51,
+    "FERTILIZER": 219,
+    "WHEAT": 155,
+    "CARROT": 0
+   },
+   "sold_units": 1135,
+   "rev": 128234.0,
+   "disc": 0,
+   "disc_by": {},
+   "sell_dead": 28,
+   "shed_disc": 0,
+   "spend": 32152.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  },
+  {
+   "tape": "105481234_63651d.json",
+   "me": 91150.0,
+   "opp": 122252.0,
+   "sold": {
+    "STRAWBERRY": 200,
+    "MILK": 102,
+    "WOOL": 216,
+    "EGG": 107,
+    "MELON": 84,
+    "TOMATO": 40,
+    "FERTILIZER": 224,
+    "WHEAT": 211,
+    "CARROT": 0
+   },
+   "sold_units": 1184,
+   "rev": 118859.0,
+   "disc": 8,
+   "disc_by": {
+    "STRAWBERRY": 3,
+    "FERTILIZER": 5
+   },
+   "sell_dead": 19,
+   "shed_disc": 8,
+   "spend": 30709.0,
+   "ps": {
+    "ask": 0,
+    "got": 0,
+    "hours": 0,
+    "short_hours": 0,
+    "short_units": 0,
+    "by_item": {}
+   }
+  }
+ ],
+ "T7_example_m0": [
+  {
+   "tape": "105465257_48b2bc.json",
+   "me": 93710.0,
+   "opp": 148060.0,
+   "sold": {
+    "STRAWBERRY": 197,
+    "MILK": 240,
+    "WOOL": 35,
+    "EGG": 33,
+    "MELON": 61,
+    "TOMATO": 22,
+    "FERTILIZER": 150,
+    "WHEAT": 65,
+    "CARROT": 0
+   },
+   "sold_units": 803,
+   "rev": 119593.0,
+   "disc": 258,
+   "disc_by": {
+    "WHEAT": 139,
+    "STRAWBERRY": 72,
+    "EGG": 7,
+    "MILK": 3,
+    "WOOL": 17,
+    "FERTILIZER": 20
+   },
+   "sell_dead": 15,
+   "shed_disc": 258,
+   "spend": 28883.0,
+   "ps": {
+    "ask": 2008,
+    "got": 704,
+    "hours": 126,
+    "short_hours": 55,
+    "short_units": 1304,
+    "by_item": {
+     "MELON": [
+      360,
+      61,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      195,
+      30
+     ],
+     "FERTILIZER": [
+      140,
+      140,
+      0
+     ],
+     "WOOL": [
+      35,
+      35,
+      0
+     ],
+     "EGG": [
+      31,
+      31,
+      0
+     ],
+     "MILK": [
+      228,
+      228,
+      0
+     ],
+     "TOMATO": [
+      14,
+      14,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105468805_35d567.json",
+   "me": 57549.0,
+   "opp": 103131.0,
+   "sold": {
+    "STRAWBERRY": 184,
+    "MILK": 183,
+    "WOOL": 67,
+    "EGG": 120,
+    "MELON": 61,
+    "TOMATO": 27,
+    "FERTILIZER": 150,
+    "WHEAT": 61,
+    "CARROT": 0
+   },
+   "sold_units": 853,
+   "rev": 86720.0,
+   "disc": 291,
+   "disc_by": {
+    "WHEAT": 170,
+    "TOMATO": 17,
+    "STRAWBERRY": 51,
+    "EGG": 22,
+    "MILK": 11,
+    "FERTILIZER": 20
+   },
+   "sell_dead": 6,
+   "shed_disc": 291,
+   "spend": 32171.0,
+   "ps": {
+    "ask": 2067,
+    "got": 748,
+    "hours": 139,
+    "short_hours": 55,
+    "short_units": 1319,
+    "by_item": {
+     "MELON": [
+      360,
+      61,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      180,
+      30
+     ],
+     "FERTILIZER": [
+      139,
+      139,
+      0
+     ],
+     "WOOL": [
+      67,
+      67,
+      0
+     ],
+     "EGG": [
+      108,
+      108,
+      0
+     ],
+     "MILK": [
+      171,
+      171,
+      0
+     ],
+     "TOMATO": [
+      22,
+      22,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105472346_58cdd9.json",
+   "me": 54974.0,
+   "opp": 104991.0,
+   "sold": {
+    "STRAWBERRY": 226,
+    "MILK": 79,
+    "WOOL": 131,
+    "EGG": 140,
+    "MELON": 60,
+    "TOMATO": 26,
+    "FERTILIZER": 154,
+    "WHEAT": 53,
+    "CARROT": 0
+   },
+   "sold_units": 869,
+   "rev": 83425.0,
+   "disc": 265,
+   "disc_by": {
+    "WHEAT": 150,
+    "TOMATO": 8,
+    "STRAWBERRY": 38,
+    "EGG": 30,
+    "MILK": 6,
+    "WOOL": 8,
+    "FERTILIZER": 25
+   },
+   "sell_dead": 4,
+   "shed_disc": 265,
+   "spend": 31451.0,
+   "ps": {
+    "ask": 2062,
+    "got": 783,
+    "hours": 134,
+    "short_hours": 55,
+    "short_units": 1279,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      221,
+      30
+     ],
+     "FERTILIZER": [
+      147,
+      147,
+      0
+     ],
+     "WOOL": [
+      127,
+      127,
+      0
+     ],
+     "EGG": [
+      130,
+      130,
+      0
+     ],
+     "MILK": [
+      79,
+      79,
+      0
+     ],
+     "TOMATO": [
+      19,
+      19,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105473254_ac7f11.json",
+   "me": 57340.0,
+   "opp": 73051.0,
+   "sold": {
+    "STRAWBERRY": 118,
+    "MILK": 70,
+    "WOOL": 175,
+    "EGG": 81,
+    "MELON": 60,
+    "TOMATO": 34,
+    "FERTILIZER": 188,
+    "WHEAT": 61,
+    "CARROT": 0
+   },
+   "sold_units": 787,
+   "rev": 82056.0,
+   "disc": 299,
+   "disc_by": {
+    "WHEAT": 206,
+    "TOMATO": 9,
+    "STRAWBERRY": 25,
+    "EGG": 30,
+    "MILK": 6,
+    "FERTILIZER": 23
+   },
+   "sell_dead": 6,
+   "shed_disc": 299,
+   "spend": 27716.0,
+   "ps": {
+    "ask": 2075,
+    "got": 693,
+    "hours": 138,
+    "short_hours": 55,
+    "short_units": 1382,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      118,
+      30
+     ],
+     "FERTILIZER": [
+      178,
+      178,
+      0
+     ],
+     "WOOL": [
+      171,
+      171,
+      0
+     ],
+     "EGG": [
+      78,
+      78,
+      0
+     ],
+     "MILK": [
+      64,
+      64,
+      0
+     ],
+     "TOMATO": [
+      24,
+      24,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105474753_1b546e.json",
+   "me": 64902.0,
+   "opp": 115679.0,
+   "sold": {
+    "STRAWBERRY": 109,
+    "MILK": 63,
+    "WOOL": 196,
+    "EGG": 83,
+    "MELON": 60,
+    "TOMATO": 61,
+    "FERTILIZER": 152,
+    "WHEAT": 59,
+    "CARROT": 0
+   },
+   "sold_units": 783,
+   "rev": 90593.0,
+   "disc": 296,
+   "disc_by": {
+    "WHEAT": 157,
+    "TOMATO": 17,
+    "STRAWBERRY": 53,
+    "EGG": 25,
+    "MILK": 10,
+    "FERTILIZER": 34
+   },
+   "sell_dead": 0,
+   "shed_disc": 296,
+   "spend": 28691.0,
+   "ps": {
+    "ask": 2065,
+    "got": 674,
+    "hours": 137,
+    "short_hours": 55,
+    "short_units": 1391,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      109,
+      30
+     ],
+     "FERTILIZER": [
+      137,
+      137,
+      0
+     ],
+     "WOOL": [
+      184,
+      184,
+      0
+     ],
+     "EGG": [
+      75,
+      75,
+      0
+     ],
+     "MILK": [
+      63,
+      63,
+      0
+     ],
+     "TOMATO": [
+      46,
+      46,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105475038_cea3ce.json",
+   "me": 96711.0,
+   "opp": 143469.0,
+   "sold": {
+    "STRAWBERRY": 191,
+    "MILK": 229,
+    "WOOL": 70,
+    "EGG": 34,
+    "MELON": 65,
+    "TOMATO": 45,
+    "FERTILIZER": 134,
+    "WHEAT": 64,
+    "CARROT": 0
+   },
+   "sold_units": 832,
+   "rev": 124477.0,
+   "disc": 250,
+   "disc_by": {
+    "WHEAT": 123,
+    "TOMATO": 16,
+    "STRAWBERRY": 51,
+    "EGG": 3,
+    "MILK": 24,
+    "FERTILIZER": 33
+   },
+   "sell_dead": 6,
+   "shed_disc": 250,
+   "spend": 30766.0,
+   "ps": {
+    "ask": 2046,
+    "got": 738,
+    "hours": 133,
+    "short_hours": 55,
+    "short_units": 1308,
+    "by_item": {
+     "MELON": [
+      360,
+      65,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      187,
+      30
+     ],
+     "FERTILIZER": [
+      133,
+      133,
+      0
+     ],
+     "WOOL": [
+      66,
+      66,
+      0
+     ],
+     "EGG": [
+      32,
+      32,
+      0
+     ],
+     "MILK": [
+      220,
+      220,
+      0
+     ],
+     "TOMATO": [
+      35,
+      35,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105476827_6ec749.json",
+   "me": 83880.0,
+   "opp": 138351.0,
+   "sold": {
+    "STRAWBERRY": 146,
+    "MILK": 238,
+    "WOOL": 31,
+    "EGG": 45,
+    "MELON": 60,
+    "TOMATO": 38,
+    "FERTILIZER": 141,
+    "WHEAT": 60,
+    "CARROT": 0
+   },
+   "sold_units": 759,
+   "rev": 109558.0,
+   "disc": 379,
+   "disc_by": {
+    "WHEAT": 214,
+    "TOMATO": 17,
+    "STRAWBERRY": 72,
+    "EGG": 19,
+    "MILK": 11,
+    "WOOL": 16,
+    "FERTILIZER": 30
+   },
+   "sell_dead": 20,
+   "shed_disc": 379,
+   "spend": 28678.0,
+   "ps": {
+    "ask": 2023,
+    "got": 669,
+    "hours": 126,
+    "short_hours": 55,
+    "short_units": 1354,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      146,
+      30
+     ],
+     "FERTILIZER": [
+      148,
+      148,
+      0
+     ],
+     "WOOL": [
+      28,
+      28,
+      0
+     ],
+     "EGG": [
+      43,
+      43,
+      0
+     ],
+     "MILK": [
+      217,
+      217,
+      0
+     ],
+     "TOMATO": [
+      27,
+      27,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105477720_a4c8d0.json",
+   "me": 51960.0,
+   "opp": 99513.0,
+   "sold": {
+    "STRAWBERRY": 93,
+    "MILK": 93,
+    "WOOL": 151,
+    "EGG": 104,
+    "MELON": 60,
+    "TOMATO": 29,
+    "FERTILIZER": 211,
+    "WHEAT": 78,
+    "CARROT": 0
+   },
+   "sold_units": 819,
+   "rev": 78383.0,
+   "disc": 324,
+   "disc_by": {
+    "WHEAT": 220,
+    "TOMATO": 6,
+    "STRAWBERRY": 33,
+    "EGG": 9,
+    "MILK": 3,
+    "WOOL": 32,
+    "FERTILIZER": 21
+   },
+   "sell_dead": 0,
+   "shed_disc": 324,
+   "spend": 29423.0,
+   "ps": {
+    "ask": 2114,
+    "got": 707,
+    "hours": 141,
+    "short_hours": 55,
+    "short_units": 1407,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      93,
+      30
+     ],
+     "FERTILIZER": [
+      193,
+      193,
+      0
+     ],
+     "WOOL": [
+      151,
+      151,
+      0
+     ],
+     "EGG": [
+      97,
+      97,
+      0
+     ],
+     "MILK": [
+      90,
+      90,
+      0
+     ],
+     "TOMATO": [
+      23,
+      23,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105478600_03efce.json",
+   "me": 45665.0,
+   "opp": 77803.0,
+   "sold": {
+    "STRAWBERRY": 186,
+    "MILK": 64,
+    "WOOL": 35,
+    "EGG": 235,
+    "MELON": 60,
+    "TOMATO": 39,
+    "FERTILIZER": 149,
+    "WHEAT": 53,
+    "CARROT": 0
+   },
+   "sold_units": 821,
+   "rev": 72877.0,
+   "disc": 317,
+   "disc_by": {
+    "WHEAT": 172,
+    "TOMATO": 2,
+    "STRAWBERRY": 39,
+    "EGG": 50,
+    "MILK": 8,
+    "WOOL": 13,
+    "FERTILIZER": 33
+   },
+   "sell_dead": 21,
+   "shed_disc": 317,
+   "spend": 30212.0,
+   "ps": {
+    "ask": 2056,
+    "got": 742,
+    "hours": 128,
+    "short_hours": 55,
+    "short_units": 1314,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      186,
+      30
+     ],
+     "FERTILIZER": [
+      152,
+      152,
+      0
+     ],
+     "WOOL": [
+      31,
+      31,
+      0
+     ],
+     "EGG": [
+      217,
+      217,
+      0
+     ],
+     "MILK": [
+      59,
+      59,
+      0
+     ],
+     "TOMATO": [
+      37,
+      37,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105479475_6109c5.json",
+   "me": 78732.0,
+   "opp": 132925.0,
+   "sold": {
+    "STRAWBERRY": 195,
+    "MILK": 183,
+    "WOOL": 42,
+    "EGG": 135,
+    "MELON": 60,
+    "TOMATO": 30,
+    "FERTILIZER": 136,
+    "WHEAT": 62,
+    "CARROT": 0
+   },
+   "sold_units": 843,
+   "rev": 104594.0,
+   "disc": 273,
+   "disc_by": {
+    "WHEAT": 153,
+    "TOMATO": 6,
+    "STRAWBERRY": 40,
+    "EGG": 29,
+    "WOOL": 8,
+    "FERTILIZER": 37
+   },
+   "sell_dead": 9,
+   "shed_disc": 273,
+   "spend": 28862.0,
+   "ps": {
+    "ask": 2055,
+    "got": 750,
+    "hours": 134,
+    "short_hours": 55,
+    "short_units": 1305,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      195,
+      30
+     ],
+     "FERTILIZER": [
+      134,
+      134,
+      0
+     ],
+     "WOOL": [
+      36,
+      36,
+      0
+     ],
+     "EGG": [
+      123,
+      123,
+      0
+     ],
+     "MILK": [
+      174,
+      174,
+      0
+     ],
+     "TOMATO": [
+      28,
+      28,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105480369_b8d6b5.json",
+   "me": 72123.0,
+   "opp": 118307.0,
+   "sold": {
+    "STRAWBERRY": 163,
+    "MILK": 92,
+    "WOOL": 194,
+    "EGG": 82,
+    "MELON": 60,
+    "TOMATO": 41,
+    "FERTILIZER": 163,
+    "WHEAT": 59,
+    "CARROT": 0
+   },
+   "sold_units": 854,
+   "rev": 99117.0,
+   "disc": 212,
+   "disc_by": {
+    "WHEAT": 130,
+    "TOMATO": 7,
+    "STRAWBERRY": 42,
+    "EGG": 19,
+    "MILK": 3,
+    "FERTILIZER": 11
+   },
+   "sell_dead": 3,
+   "shed_disc": 212,
+   "spend": 29994.0,
+   "ps": {
+    "ask": 2097,
+    "got": 759,
+    "hours": 138,
+    "short_hours": 55,
+    "short_units": 1338,
+    "by_item": {
+     "MELON": [
+      360,
+      60,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      162,
+      30
+     ],
+     "FERTILIZER": [
+      152,
+      152,
+      0
+     ],
+     "WOOL": [
+      190,
+      190,
+      0
+     ],
+     "EGG": [
+      72,
+      72,
+      0
+     ],
+     "MILK": [
+      89,
+      89,
+      0
+     ],
+     "TOMATO": [
+      34,
+      34,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105481234_63651d.json",
+   "me": 69479.0,
+   "opp": 125864.0,
+   "sold": {
+    "STRAWBERRY": 132,
+    "MILK": 75,
+    "WOOL": 188,
+    "EGG": 97,
+    "MELON": 65,
+    "TOMATO": 77,
+    "FERTILIZER": 169,
+    "WHEAT": 49,
+    "CARROT": 0
+   },
+   "sold_units": 852,
+   "rev": 96672.0,
+   "disc": 275,
+   "disc_by": {
+    "WHEAT": 180,
+    "TOMATO": 9,
+    "STRAWBERRY": 48,
+    "EGG": 12,
+    "MILK": 9,
+    "FERTILIZER": 17
+   },
+   "sell_dead": 13,
+   "shed_disc": 275,
+   "spend": 30193.0,
+   "ps": {
+    "ask": 2120,
+    "got": 757,
+    "hours": 143,
+    "short_hours": 55,
+    "short_units": 1363,
+    "by_item": {
+     "MELON": [
+      360,
+      65,
+      25
+     ],
+     "STRAWBERRY": [
+      1200,
+      132,
+      30
+     ],
+     "FERTILIZER": [
+      162,
+      162,
+      0
+     ],
+     "WOOL": [
+      176,
+      176,
+      0
+     ],
+     "EGG": [
+      91,
+      91,
+      0
+     ],
+     "MILK": [
+      72,
+      72,
+      0
+     ],
+     "TOMATO": [
+      59,
+      59,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "T7_example_m1": [
+  {
+   "tape": "105465257_48b2bc.json",
+   "me": 100877.0,
+   "opp": 148656.0,
+   "sold": {
+    "STRAWBERRY": 243,
+    "MILK": 234,
+    "WOOL": 48,
+    "EGG": 48,
+    "MELON": 61,
+    "TOMATO": 13,
+    "FERTILIZER": 168,
+    "WHEAT": 67,
+    "CARROT": 0
+   },
+   "sold_units": 882,
+   "rev": 128349.0,
+   "disc": 209,
+   "disc_by": {
+    "WHEAT": 100,
+    "TOMATO": 6,
+    "STRAWBERRY": 51,
+    "EGG": 6,
+    "MILK": 13,
+    "WOOL": 8,
+    "FERTILIZER": 25
+   },
+   "sell_dead": 13,
+   "shed_disc": 209,
+   "spend": 30472.0,
+   "ps": {
+    "ask": 2045,
+    "got": 789,
+    "hours": 372,
+    "short_hours": 253,
+    "short_units": 1256,
+    "by_item": {
+     "MELON": [
+      358,
+      61,
+      223
+     ],
+     "STRAWBERRY": [
+      1200,
+      241,
+      30
+     ],
+     "FERTILIZER": [
+      162,
+      162,
+      0
+     ],
+     "WOOL": [
+      45,
+      45,
+      0
+     ],
+     "EGG": [
+      44,
+      44,
+      0
+     ],
+     "MILK": [
+      225,
+      225,
+      0
+     ],
+     "TOMATO": [
+      11,
+      11,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105468805_35d567.json",
+   "me": 71020.0,
+   "opp": 110119.0,
+   "sold": {
+    "STRAWBERRY": 176,
+    "MILK": 208,
+    "WOOL": 48,
+    "EGG": 79,
+    "MELON": 61,
+    "TOMATO": 40,
+    "FERTILIZER": 138,
+    "WHEAT": 47,
+    "CARROT": 0
+   },
+   "sold_units": 797,
+   "rev": 98098.0,
+   "disc": 293,
+   "disc_by": {
+    "WHEAT": 138,
+    "TOMATO": 10,
+    "STRAWBERRY": 56,
+    "EGG": 38,
+    "MILK": 4,
+    "WOOL": 7,
+    "FERTILIZER": 40
+   },
+   "sell_dead": 8,
+   "shed_disc": 293,
+   "spend": 30078.0,
+   "ps": {
+    "ask": 2041,
+    "got": 719,
+    "hours": 373,
+    "short_hours": 253,
+    "short_units": 1322,
+    "by_item": {
+     "MELON": [
+      358,
+      61,
+      223
+     ],
+     "STRAWBERRY": [
+      1200,
+      175,
+      30
+     ],
+     "FERTILIZER": [
+      133,
+      133,
+      0
+     ],
+     "WOOL": [
+      48,
+      48,
+      0
+     ],
+     "EGG": [
+      75,
+      75,
+      0
+     ],
+     "MILK": [
+      199,
+      199,
+      0
+     ],
+     "TOMATO": [
+      28,
+      28,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105472346_58cdd9.json",
+   "me": 72289.0,
+   "opp": 125905.0,
+   "sold": {
+    "STRAWBERRY": 202,
+    "MILK": 158,
+    "WOOL": 28,
+    "EGG": 119,
+    "MELON": 60,
+    "TOMATO": 22,
+    "FERTILIZER": 112,
+    "WHEAT": 48,
+    "CARROT": 0
+   },
+   "sold_units": 749,
+   "rev": 100466.0,
+   "disc": 361,
+   "disc_by": {
+    "WHEAT": 178,
+    "TOMATO": 8,
+    "STRAWBERRY": 65,
+    "EGG": 49,
+    "MILK": 3,
+    "WOOL": 16,
+    "FERTILIZER": 42
+   },
+   "sell_dead": 0,
+   "shed_disc": 361,
+   "spend": 31177.0,
+   "ps": {
+    "ask": 1960,
+    "got": 664,
+    "hours": 370,
+    "short_hours": 254,
+    "short_units": 1296,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      202,
+      30
+     ],
+     "FERTILIZER": [
+      99,
+      99,
+      0
+     ],
+     "WOOL": [
+      28,
+      28,
+      0
+     ],
+     "EGG": [
+      107,
+      107,
+      0
+     ],
+     "MILK": [
+      152,
+      152,
+      0
+     ],
+     "TOMATO": [
+      16,
+      16,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105473254_ac7f11.json",
+   "me": 60243.0,
+   "opp": 68101.0,
+   "sold": {
+    "STRAWBERRY": 124,
+    "MILK": 88,
+    "WOOL": 190,
+    "EGG": 102,
+    "MELON": 60,
+    "TOMATO": 53,
+    "FERTILIZER": 252,
+    "WHEAT": 71,
+    "CARROT": 0
+   },
+   "sold_units": 940,
+   "rev": 87091.0,
+   "disc": 132,
+   "disc_by": {
+    "WHEAT": 74,
+    "TOMATO": 10,
+    "STRAWBERRY": 10,
+    "EGG": 10,
+    "MILK": 2,
+    "FERTILIZER": 26
+   },
+   "sell_dead": 1,
+   "shed_disc": 132,
+   "spend": 29848.0,
+   "ps": {
+    "ask": 2200,
+    "got": 826,
+    "hours": 384,
+    "short_hours": 254,
+    "short_units": 1374,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      124,
+      30
+     ],
+     "FERTILIZER": [
+      234,
+      234,
+      0
+     ],
+     "WOOL": [
+      186,
+      186,
+      0
+     ],
+     "EGG": [
+      98,
+      98,
+      0
+     ],
+     "MILK": [
+      86,
+      86,
+      0
+     ],
+     "TOMATO": [
+      38,
+      38,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105474753_1b546e.json",
+   "me": 38781.0,
+   "opp": 90214.0,
+   "sold": {
+    "STRAWBERRY": 127,
+    "MILK": 79,
+    "WOOL": 159,
+    "EGG": 113,
+    "MELON": 60,
+    "TOMATO": 33,
+    "FERTILIZER": 173,
+    "WHEAT": 63,
+    "CARROT": 0
+   },
+   "sold_units": 807,
+   "rev": 65401.0,
+   "disc": 265,
+   "disc_by": {
+    "WHEAT": 120,
+    "TOMATO": 7,
+    "STRAWBERRY": 55,
+    "EGG": 26,
+    "MILK": 3,
+    "WOOL": 16,
+    "FERTILIZER": 38
+   },
+   "sell_dead": 31,
+   "shed_disc": 265,
+   "spend": 29620.0,
+   "ps": {
+    "ask": 2088,
+    "got": 714,
+    "hours": 375,
+    "short_hours": 254,
+    "short_units": 1374,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      124,
+      30
+     ],
+     "FERTILIZER": [
+      173,
+      173,
+      0
+     ],
+     "WOOL": [
+      152,
+      152,
+      0
+     ],
+     "EGG": [
+      102,
+      102,
+      0
+     ],
+     "MILK": [
+      79,
+      79,
+      0
+     ],
+     "TOMATO": [
+      24,
+      24,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105475038_cea3ce.json",
+   "me": 58951.0,
+   "opp": 114472.0,
+   "sold": {
+    "STRAWBERRY": 212,
+    "MILK": 172,
+    "WOOL": 43,
+    "EGG": 76,
+    "MELON": 65,
+    "TOMATO": 8,
+    "FERTILIZER": 123,
+    "WHEAT": 47,
+    "CARROT": 0
+   },
+   "sold_units": 746,
+   "rev": 83929.0,
+   "disc": 234,
+   "disc_by": {
+    "WHEAT": 138,
+    "STRAWBERRY": 43,
+    "EGG": 4,
+    "MILK": 12,
+    "WOOL": 15,
+    "FERTILIZER": 22
+   },
+   "sell_dead": 0,
+   "shed_disc": 234,
+   "spend": 27978.0,
+   "ps": {
+    "ask": 1951,
+    "got": 668,
+    "hours": 371,
+    "short_hours": 250,
+    "short_units": 1283,
+    "by_item": {
+     "MELON": [
+      358,
+      65,
+      220
+     ],
+     "STRAWBERRY": [
+      1200,
+      210,
+      30
+     ],
+     "FERTILIZER": [
+      115,
+      115,
+      0
+     ],
+     "WOOL": [
+      43,
+      43,
+      0
+     ],
+     "EGG": [
+      66,
+      66,
+      0
+     ],
+     "MILK": [
+      163,
+      163,
+      0
+     ],
+     "TOMATO": [
+      6,
+      6,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105476827_6ec749.json",
+   "me": 106809.0,
+   "opp": 152187.0,
+   "sold": {
+    "STRAWBERRY": 238,
+    "MILK": 240,
+    "WOOL": 51,
+    "EGG": 28,
+    "MELON": 60,
+    "TOMATO": 35,
+    "FERTILIZER": 148,
+    "WHEAT": 55,
+    "CARROT": 0
+   },
+   "sold_units": 855,
+   "rev": 134355.0,
+   "disc": 239,
+   "disc_by": {
+    "WHEAT": 136,
+    "TOMATO": 6,
+    "STRAWBERRY": 46,
+    "EGG": 8,
+    "MILK": 9,
+    "WOOL": 2,
+    "FERTILIZER": 32
+   },
+   "sell_dead": 7,
+   "shed_disc": 239,
+   "spend": 30546.0,
+   "ps": {
+    "ask": 2015,
+    "got": 755,
+    "hours": 369,
+    "short_hours": 254,
+    "short_units": 1260,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      238,
+      30
+     ],
+     "FERTILIZER": [
+      136,
+      136,
+      0
+     ],
+     "WOOL": [
+      51,
+      51,
+      0
+     ],
+     "EGG": [
+      26,
+      26,
+      0
+     ],
+     "MILK": [
+      219,
+      219,
+      0
+     ],
+     "TOMATO": [
+      25,
+      25,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105477720_a4c8d0.json",
+   "me": 52484.0,
+   "opp": 93341.0,
+   "sold": {
+    "STRAWBERRY": 100,
+    "MILK": 185,
+    "WOOL": 62,
+    "EGG": 102,
+    "MELON": 60,
+    "TOMATO": 44,
+    "FERTILIZER": 199,
+    "WHEAT": 83,
+    "CARROT": 0
+   },
+   "sold_units": 835,
+   "rev": 78531.0,
+   "disc": 287,
+   "disc_by": {
+    "WHEAT": 194,
+    "TOMATO": 11,
+    "STRAWBERRY": 31,
+    "EGG": 15,
+    "MILK": 10,
+    "WOOL": 1,
+    "FERTILIZER": 25
+   },
+   "sell_dead": 0,
+   "shed_disc": 288,
+   "spend": 29047.0,
+   "ps": {
+    "ask": 2111,
+    "got": 713,
+    "hours": 381,
+    "short_hours": 254,
+    "short_units": 1398,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      100,
+      30
+     ],
+     "FERTILIZER": [
+      185,
+      185,
+      0
+     ],
+     "WOOL": [
+      62,
+      62,
+      0
+     ],
+     "EGG": [
+      94,
+      94,
+      0
+     ],
+     "MILK": [
+      176,
+      176,
+      0
+     ],
+     "TOMATO": [
+      36,
+      36,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105478600_03efce.json",
+   "me": 67189.0,
+   "opp": 109179.0,
+   "sold": {
+    "STRAWBERRY": 244,
+    "MILK": 66,
+    "WOOL": 43,
+    "EGG": 225,
+    "MELON": 60,
+    "TOMATO": 0,
+    "FERTILIZER": 131,
+    "WHEAT": 67,
+    "CARROT": 0
+   },
+   "sold_units": 836,
+   "rev": 96049.0,
+   "disc": 360,
+   "disc_by": {
+    "WHEAT": 174,
+    "STRAWBERRY": 57,
+    "EGG": 54,
+    "MILK": 18,
+    "WOOL": 7,
+    "FERTILIZER": 50
+   },
+   "sell_dead": 11,
+   "shed_disc": 360,
+   "spend": 31860.0,
+   "ps": {
+    "ask": 1992,
+    "got": 734,
+    "hours": 360,
+    "short_hours": 254,
+    "short_units": 1258,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      240,
+      30
+     ],
+     "FERTILIZER": [
+      125,
+      125,
+      0
+     ],
+     "WOOL": [
+      40,
+      40,
+      0
+     ],
+     "EGG": [
+      203,
+      203,
+      0
+     ],
+     "MILK": [
+      66,
+      66,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105479475_6109c5.json",
+   "me": 93889.0,
+   "opp": 153558.0,
+   "sold": {
+    "STRAWBERRY": 182,
+    "MILK": 211,
+    "WOOL": 43,
+    "EGG": 78,
+    "MELON": 60,
+    "TOMATO": 18,
+    "FERTILIZER": 147,
+    "WHEAT": 68,
+    "CARROT": 0
+   },
+   "sold_units": 807,
+   "rev": 120727.0,
+   "disc": 300,
+   "disc_by": {
+    "WHEAT": 152,
+    "STRAWBERRY": 89,
+    "EGG": 15,
+    "MILK": 6,
+    "WOOL": 8,
+    "FERTILIZER": 30
+   },
+   "sell_dead": 16,
+   "shed_disc": 300,
+   "spend": 29838.0,
+   "ps": {
+    "ask": 2023,
+    "got": 704,
+    "hours": 374,
+    "short_hours": 254,
+    "short_units": 1319,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      179,
+      30
+     ],
+     "FERTILIZER": [
+      136,
+      136,
+      0
+     ],
+     "WOOL": [
+      40,
+      40,
+      0
+     ],
+     "EGG": [
+      69,
+      69,
+      0
+     ],
+     "MILK": [
+      205,
+      205,
+      0
+     ],
+     "TOMATO": [
+      15,
+      15,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105480369_b8d6b5.json",
+   "me": 77166.0,
+   "opp": 132048.0,
+   "sold": {
+    "STRAWBERRY": 127,
+    "MILK": 113,
+    "WOOL": 173,
+    "EGG": 96,
+    "MELON": 60,
+    "TOMATO": 35,
+    "FERTILIZER": 176,
+    "WHEAT": 71,
+    "CARROT": 0
+   },
+   "sold_units": 851,
+   "rev": 102307.0,
+   "disc": 224,
+   "disc_by": {
+    "WHEAT": 116,
+    "TOMATO": 9,
+    "STRAWBERRY": 59,
+    "EGG": 14,
+    "MILK": 3,
+    "WOOL": 5,
+    "FERTILIZER": 18
+   },
+   "sell_dead": 4,
+   "shed_disc": 224,
+   "spend": 28141.0,
+   "ps": {
+    "ask": 2120,
+    "got": 749,
+    "hours": 373,
+    "short_hours": 254,
+    "short_units": 1371,
+    "by_item": {
+     "MELON": [
+      358,
+      60,
+      224
+     ],
+     "STRAWBERRY": [
+      1200,
+      127,
+      30
+     ],
+     "FERTILIZER": [
+      170,
+      170,
+      0
+     ],
+     "WOOL": [
+      165,
+      165,
+      0
+     ],
+     "EGG": [
+      88,
+      88,
+      0
+     ],
+     "MILK": [
+      113,
+      113,
+      0
+     ],
+     "TOMATO": [
+      26,
+      26,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tape": "105481234_63651d.json",
+   "me": 78388.0,
+   "opp": 142768.0,
+   "sold": {
+    "STRAWBERRY": 181,
+    "MILK": 128,
+    "WOOL": 155,
+    "EGG": 91,
+    "MELON": 65,
+    "TOMATO": 38,
+    "FERTILIZER": 158,
+    "WHEAT": 58,
+    "CARROT": 0
+   },
+   "sold_units": 874,
+   "rev": 107031.0,
+   "disc": 272,
+   "disc_by": {
+    "WHEAT": 155,
+    "TOMATO": 5,
+    "STRAWBERRY": 58,
+    "EGG": 20,
+    "WOOL": 5,
+    "FERTILIZER": 29
+   },
+   "sell_dead": 8,
+   "shed_disc": 272,
+   "spend": 31643.0,
+   "ps": {
+    "ask": 2093,
+    "got": 781,
+    "hours": 380,
+    "short_hours": 250,
+    "short_units": 1312,
+    "by_item": {
+     "MELON": [
+      358,
+      65,
+      220
+     ],
+     "STRAWBERRY": [
+      1200,
+      181,
+      30
+     ],
+     "FERTILIZER": [
+      148,
+      148,
+      0
+     ],
+     "WOOL": [
+      147,
+      147,
+      0
+     ],
+     "EGG": [
+      83,
+      83,
+      0
+     ],
+     "MILK": [
+      125,
+      125,
+      0
+     ],
+     "TOMATO": [
+      32,
+      32,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+[
+ {
+  "name": "D1_lat_all",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_full_n": 4,
+   "sell_ahead": 1
+  },
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "D2_lat_sa",
+  "agent": "vN21_drop.py",
+  "P": {
+   "sell_ahead": 1
+  },
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "D3_lat_evm",
+  "agent": "vN21_drop.py",
+  "P": {
+   "drop_full_n": 4,
+   "sell_ahead": 1,
+   "drop_eve_mode": 1
+  },
+  "V": {
+   "plant_wheat": 150.0
+  }
+ },
+ {
+  "name": "E7_dropfull4",
+  "P": {
+   "drop_full_n": 4
+  }
+ },
+ {
+  "name": "E5_dropevemode1",
+  "P": {
+   "drop_eve_mode": 1
+  }
+ },
+ {
+  "name": "A2_sellahead",
+  "agent": "vN21_drop.py",
+  "P": {
+   "sell_ahead": 1
+  }
+ }
+]

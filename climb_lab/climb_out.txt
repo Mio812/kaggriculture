@@ -1,0 +1,61 @@
+arm (paired vs base)     | A ourband  n=8         | B newpool  n=11        | C v48  n=12            | D mirror n=48 VETO  
+--------------------------------------------------------------------------------------------------------------------------
+tracking-P0   vs vN22a   |    +807+-3029   5/8    |    +356+-2869   7/11   |    -994+-2625   5/12   |   -1082+-737   21/48
+P0 pv_plant=2 vs P0      |   -1144+-2782   3/8    |    +365+-3681   5/11   |   -4512+-1574   0/12   |   -1198+-1002  20/48
+P0 pv_plant=4 vs P0      |   -4491+-1532   0/8    |   -9090+-2715   1/11   |   -6046+-1502   1/12   |   -6194+-1265  10/48
+P0 pv_plant=8 vs P0      |   -5840+-3462   3/8    |  -11047+-4119   1/11   |  -12468+-1833   0/12   |   -7078+-1134   5/48
+P0 prepass r=0 vs P0     |    -909+-2434   3/8    |   -3927+-4038   4/11   |   -1252+-1698   5/12   |    -887+-896   22/48
+P0 prepass r=1 vs P0     |   -5839+-2653   2/8    |   -1984+-2189   4/11   |  -10196+-3097   1/12   |   -6038+-693    6/48
+P0 prepass r=2 vs P0     |  -17433+-1692   0/8    |   -8549+-3869   2/11   |  -10362+-2360   0/12   |   -9621+-779    1/48
+P0 prepass r=99 vs P0    |  -24904+-3723   0/8    |  -19573+-2408   0/11   |  -26832+-2811   0/12   |  -21771+-1269   0/48
+1 wheat+2 d5-15          |   -1601+-2875   5/8    |    -350+-3306   5/11   |    -689+-3117   6/12   |    -157+-928   22/48
+2 wheat+2 d16-26         |    +816+-1514   3/8    |    -100+-860    2/11   |    -520+-1011   5/12   |    -670+-374   25/48
+3 straw+3 d6+            |   -2646+-3501   3/8    |   -5321+-4010   3/11   |    +752+-1926   6/12   |   -2253+-859   16/48
+4 cow+1 d8+              |   +4437+-3011   6/8    |   -5337+-4169   5/11   |   +2724+-1708   9/12   |   -3238+-1348  14/48
+5 sheep+1 d10+           |   -1108+-3307   5/8    |   +1034+-2264   4/11   |   -1038+-1331   6/12   |     +96+-899   26/48
+6 melon+3 d3+            |   -5649+-2133   2/8    |    -533+-2982   6/11   |   -2150+-2866   7/12   |   -2099+-793   18/48
+7 hands+1 d10+           |    -262+-2275   4/8    |   -2568+-3989   4/11   |    +773+-1536   7/12   |   +1840+-811   29/48
+8 land 1d earlier        |   +1767+-1258   4/8    |   -1062+-1188   2/11   |   +4036+-1352   8/12   |     +32+-481    9/48
+1 wheat+2 @pv4           |   +1808+-2470   6/8    |    +243+-2007   4/11   |   +2095+-1699   9/12   |   +1605+-1079  21/48
+3 straw+3 @pv4           |   +5035+-4198   5/8    |   +6422+-3639   8/11   |   +3430+-2344   8/12   |    -653+-1065  22/48
+6 melon+3 @pv4           |   -2558+-2901   2/8    |   +1786+-3113   7/11   |    -699+-3507   7/12   |    +623+-1447  21/48
+1 wheat+2 @prepass0      |   -1732+-2207   2/8    |   +3204+-3018   6/11   |   -3730+-2348   3/12   |   -1877+-894   14/48
+3 straw+3 @prepass0      |   -1345+-1878   4/8    |    +529+-4143   6/11   |   -2809+-1414   2/12   |   -3155+-1151  18/48
+6 melon+3 @prepass0      |   -2665+-3141   2/8    |   +5061+-4268   5/11   |   -3488+-2020   3/12   |   -3138+-1055  13/48
+
+rule: keep only if positive on A and B and not worse on D.
+   1 wheat+2 d5-15        A   -1601  B    -350  D    -157   -> drop
+   2 wheat+2 d16-26       A    +816  B    -100  D    -670   -> drop
+   3 straw+3 d6+          A   -2646  B   -5321  D   -2253   -> drop
+   4 cow+1 d8+            A   +4437  B   -5337  D   -3238   -> drop
+   5 sheep+1 d10+         A   -1108  B   +1034  D     +96   -> drop
+   6 melon+3 d3+          A   -5649  B    -533  D   -2099   -> drop
+   7 hands+1 d10+         A    -262  B   -2568  D   +1840   -> drop
+   8 land 1d earlier      A   +1767  B   -1062  D     +32   -> drop
+
+=== crop delivery (authority) ===
+p1_wheat_early   wheat tiles +2 on d5-15   (WHEAT, days 5-15, requested +2)
+   n=1001 game-days   cand=p1_wheat_early  base=P0
+   stock (tiles+seeds)  requested +2.00  delivered +0.96  (48% of ask)  |  base 14.40 -> cand 15.35
+   tiles only          requested +2.00  delivered +0.86  (43% of ask)  |  base 9.81 -> cand 10.68
+p2_wheat_late    wheat tiles +2 on d16-26   (WHEAT, days 16-26, requested +2)
+   n=1001 game-days   cand=p2_wheat_late  base=P0
+   stock (tiles+seeds)  requested +2.00  delivered +0.95  (47% of ask)  |  base 14.78 -> cand 15.72
+   tiles only          requested +2.00  delivered +0.63  (32% of ask)  |  base 12.94 -> cand 13.58
+p3_straw         strawberry tiles +3 from d6   (STRAWBERRY, days 6-29, requested +3)
+   n=2093 game-days   cand=p3_straw  base=P0
+   stock (tiles+seeds)  requested +3.00  delivered +1.87  (62% of ask)  |  base 26.61 -> cand 28.48
+   tiles only          requested +3.00  delivered +1.62  (54% of ask)  |  base 26.27 -> cand 27.89
+p4_cow           one extra cow from d8   (COW, days 8-29, requested +1)
+   n=1911 game-days   cand=p4_cow  base=P0
+   herd                 requested +1.00  delivered +1.00  (100% of ask)  |  base 6.18 -> cand 7.18
+p5_sheep         one extra sheep from d10   (SHEEP, days 10-29, requested +1)
+   n=1729 game-days   cand=p5_sheep  base=P0
+   herd                 requested +1.00  delivered +1.00  (100% of ask)  |  base 5.42 -> cand 6.42
+p6_melon         melon tiles +3 from d3   (MELON, days 3-29, requested +3)
+   n=2366 game-days   cand=p6_melon  base=P0
+   stock (tiles+seeds)  requested +3.00  delivered +1.45  (48% of ask)  |  base 5.08 -> cand 6.54
+   tiles only          requested +3.00  delivered +1.30  (43% of ask)  |  base 4.97 -> cand 6.28
+p7_hands         hands +1 from d10 (cap 12)   (hands, days 10-29, requested +1)
+   n=1729 game-days   cand=p7_hands  base=P0
+   hands  n=1729          requested +1.00  delivered +1.00  (100% of ask)  |  base 11.00 -> cand 12.00

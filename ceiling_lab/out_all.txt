@@ -1,0 +1,210 @@
+building revenue curves ...
+
+##############################################################################
+# (a) SINGLE FARM, opponent PASSes
+##############################################################################
+
+-- k sweep [solo FLOW] tiles=100 p=3 logi=4.0 mm=1.0 td_cap=None --
+  k= 8 H=  5151 wage=  1,620 money=$  226,228 labour 100% tile-d  66% animals  20 lam=$ 17.1/h  mu=$ 0.00/tile-d (marg wage $0.9/h)
+  k=10 H=  6289 wage=  4,290 money=$  242,022 labour 100% tile-d  79% animals  22 lam=$ 15.3/h  mu=$ 0.00/tile-d (marg wage $2.4/h)
+  k=11 H=  6858 wage=  6,960 money=$  247,490 labour 100% tile-d  86% animals  23 lam=$ 13.6/h  mu=$ 0.00/tile-d (marg wage $3.9/h)
+  k=12 H=  7427 wage= 11,280 money=$  250,703 labour 100% tile-d  92% animals  25 lam=$ 13.1/h  mu=$ 0.00/tile-d (marg wage $6.3/h)
+  k=13 H=  7996 wage= 18,270 money=$  250,898 labour 100% tile-d  98% animals  27 lam=$ 12.1/h  mu=$ 0.00/tile-d (marg wage $10.1/h)
+  k=14 H=  8565 wage= 29,580 money=$  244,654 labour 100% tile-d 100% animals  32 lam=$  1.8/h  mu=$32.48/tile-d (marg wage $16.4/h)
+  k=15 H=  9134 wage= 47,880 money=$  226,406 labour  94% tile-d 100% animals  32 lam=$  0.0/h  mu=$38.32/tile-d (marg wage $26.6/h)
+  k=16 H=  9703 wage= 77,490 money=$  196,796 labour  89% tile-d 100% animals  32 lam=$  0.0/h  mu=$38.32/tile-d (marg wage $43.0/h)
+  k=17 H= 10272 wage=125,400 money=$  148,886 labour  84% tile-d 100% animals  32 lam=$  0.0/h  mu=$38.32/tile-d (marg wage $69.5/h)
+
+=== (a) solo, flow selling, k=13 ===
+revenue-seeds-livestock $273,168 | wages $18,270 | land $7,000 | +3000 start  ->  END MONEY $250,898
+labour 7996/7996 (100%)  tile-days 2952/3000 (98%)  animals 27/100  |  shadow: labour $12.1/unit-h, tile $0.0/tile-day
+line                 n   unit-h  tile-d  output
+WHEAT_f          185.3     2084     741  WHEAT 1112
+CARROT            53.3      427     160  CARROT 160
+STRAW_f           47.5     1211     760  STRAWBERRY 380
+TOMATO_f          27.5      619     302  TOMATO 220
+MELON             26.7      480     267  MELON 160
+COW_care           9.7     1135     262  MILK 320, FERTILIZER 252
+GOOSE_care         9.0     1112     244  EGG 434, FERTILIZER 235
+SHEEP_care         8.0      928     216  WOOL 240, FERTILIZER 208
+item            made  traded    revenue    $/u   marg
+WHEAT            390     390     14,222   36.5   25.2
+CARROT           160     160      6,902   43.1   39.7
+TOMATO           220     220     13,721   62.4   52.9
+STRAWBERRY       380     380     67,691  178.1   76.5
+MELON            160     160     31,862  199.1   91.1
+EGG              434     434     19,341   44.6   37.6
+MILK             320     320     64,750  202.3   91.6
+WOOL             240     240     52,037  216.8  118.7
+FERTILIZER       360     360     24,412   67.8   28.7
+TOTAL                   2664    294,938   ($111/unit sold)
+peak shed throughput needed ~ 121 units/day (free path via end-of-day auto-drop caps at ~100/day)
+
+=== (a') solo, PERFECT-TIMING (dump-at-end) upper bound, k=13 ===
+revenue-seeds-livestock $345,152 | wages $18,270 | land $7,000 | +3000 start  ->  END MONEY $322,882
+labour 7996/7996 (100%)  tile-days 3000/3000 (100%)  animals 26/100  |  shadow: labour $11.5/unit-h, tile $13.7/tile-day
+line                 n   unit-h  tile-d  output
+WHEAT_f          200.6     2257     803  WHEAT 1204
+STRAW_f           55.0     1402     880  STRAWBERRY 440
+CARROT            40.0      320     120  CARROT 120
+MELON             26.7      480     267  MELON 160
+TOMATO_f          20.6      464     227  TOMATO 165
+COW_care          11.5     1347     311  MILK 380, FERTILIZER 299
+SHEEP_care         9.3     1083     252  WOOL 280, FERTILIZER 243
+GOOSE_care         5.2      642     141  EGG 251, FERTILIZER 136
+item            made  traded    revenue    $/u   marg
+WHEAT            500     500     20,988   42.0   30.9
+CARROT           120     120      6,695   55.8   51.9
+TOMATO           165     165     12,822   77.7   67.0
+STRAWBERRY       440     440    101,950  231.7  115.8
+MELON            160     160     33,451  209.1  106.9
+EGG              251     251     14,013   55.9   44.6
+MILK             380     380     92,251  242.8   70.8
+WOOL             280     280     62,099  221.8   98.2
+FERTILIZER       326     326     23,194   71.2   34.1
+TOTAL                   2622    367,462   ($140/unit sold)
+peak shed throughput needed ~ 119 units/day (free path via end-of-day auto-drop caps at ~100/day)
+
+-- (a) sensitivity (k re-optimised inside each row) --
+  baseline                             k*=13  money=$  250,898
+  logi=2 (tight clusters)              k*=12  money=$  260,371
+  logi=6                               k*=12  money=$  240,261
+  logi=8 (sloppy walking)              k*=13  money=$  228,453
+  move_mult=1.5                        k*=12  money=$  236,434
+  move_mult=2.0 (1 move per action)    k*=12  money=$  224,081
+  animals placed d6                    k*=13  money=$  247,126
+  animals placed d9                    k*=12  money=$  244,803
+  land ramp: 2550 tile-days            k*=11  money=$  247,265
+  NW only (25 tiles, no land)          k*= 8  money=$  150,565
+  50 tiles                             k*= 8  money=$  205,630
+  75 tiles                             k*=10  money=$  233,295
+  CONSERVATIVE stack                   k*=13  money=$  222,029
+
+##############################################################################
+# (b) TWO SYMMETRIC FARMS sharing the market
+##############################################################################
+
+-- k sweep [symmetric (both mirror)] tiles=100 p=3 logi=4.0 mm=1.0 td_cap=None --
+  k= 8 H=  5151 wage=  1,620 money=$  143,766 labour 100% tile-d  60% animals  18 lam=$  9.6/h  mu=$ 0.00/tile-d (marg wage $0.9/h)
+  k=10 H=  6289 wage=  4,290 money=$  151,160 labour 100% tile-d  71% animals  24 lam=$  8.5/h  mu=$ 0.00/tile-d (marg wage $2.4/h)
+  k=11 H=  6858 wage=  6,960 money=$  153,291 labour 100% tile-d  76% animals  27 lam=$  8.3/h  mu=$ 0.00/tile-d (marg wage $3.9/h)
+  k=12 H=  7427 wage= 11,280 money=$  153,702 labour 100% tile-d  82% animals  27 lam=$  8.3/h  mu=$ 0.00/tile-d (marg wage $6.3/h)
+  k=13 H=  7996 wage= 18,270 money=$  151,443 labour 100% tile-d  89% animals  27 lam=$  8.3/h  mu=$ 0.00/tile-d (marg wage $10.1/h)
+  k=14 H=  8565 wage= 29,580 money=$  144,864 labour 100% tile-d  96% animals  28 lam=$  8.3/h  mu=$ 0.00/tile-d (marg wage $16.4/h)
+  k=15 H=  9134 wage= 47,880 money=$  131,295 labour 100% tile-d 100% animals  32 lam=$  8.3/h  mu=$ 0.01/tile-d (marg wage $26.6/h)
+  k=16 H=  9703 wage= 77,490 money=$  106,124 labour 100% tile-d 100% animals  44 lam=$  2.8/h  mu=$20.48/tile-d (marg wage $43.0/h)
+  k=17 H= 10272 wage=125,400 money=$   58,504 labour  96% tile-d 100% animals  46 lam=$  0.0/h  mu=$31.10/tile-d (marg wage $69.5/h)
+
+=== (b) symmetric mirror solution, k=12 ===
+revenue-seeds-livestock $168,982 | wages $11,280 | land $7,000 | +3000 start  ->  END MONEY $153,702
+labour 7427/7427 (100%)  tile-days 2469/3000 (82%)  animals 27/100  |  shadow: labour $8.3/unit-h, tile $0.0/tile-day
+line                 n   unit-h  tile-d  output
+WHEAT_f          229.2     2579     917  WHEAT 1375
+CARROT_f          40.0      370     120  CARROT 160
+STRAW_f           25.0      638     400  STRAWBERRY 200
+GOOSE_care        18.3     2255     495  EGG 880, FERTILIZER 477
+TOMATO_f          15.0      338     165  TOMATO 120
+MELON_f           13.3      217     133  MELON 80
+COW_care           4.8      567     131  MILK 160, FERTILIZER 126
+SHEEP_care         4.0      464     108  WOOL 120, FERTILIZER 104
+item            made  traded    revenue    $/u   marg
+WHEAT            642     642     16,297   25.4   17.4
+CARROT           160     160      5,908   36.9   27.7
+TOMATO           120     120      7,280   60.7   48.7
+STRAWBERRY       200     200     34,486  172.4   65.1
+MELON             80      80     15,992  199.9  115.6
+EGG              880     880     34,560   39.3   37.1
+MILK             160     160     32,527  203.3  111.8
+WOOL             120     120     26,135  217.8  170.6
+FERTILIZER       344     344     12,645   36.7    1.0
+TOTAL                   2706    185,830   ($69/unit sold)
+peak shed throughput needed ~ 123 units/day (free path via end-of-day auto-drop caps at ~100/day)
+
+-- (b') Cournot fixed point: iterate best replies --
+   round 0: k*=12 money=$  156,091  WHEA100 CARR160 TOMA120 STRA220 MELO140 EGG1039 MILK180 WOOL140 FERT518
+   round 1: k*=12 money=$  146,211  WHEA400 CARR160 TOMA120 STRA200 MELO160 EGG945 MILK160 WOOL120 FERT400
+   round 2: k*=12 money=$  150,623  WHEA140 CARR160 TOMA120 STRA220 MELO160 EGG1004 MILK180 WOOL140 FERT492
+   round 3: k*=12 money=$  145,118  WHEA340 CARR160 TOMA120 STRA200 MELO160 EGG976 MILK160 WOOL120 FERT424
+   round 4: k*=12 money=$  150,937  WHEA200 CARR160 TOMA120 STRA220 MELO160 EGG973 MILK180 WOOL140 FERT468
+   round 5: k*=12 money=$  144,907  WHEA320 CARR160 TOMA120 STRA200 MELO160 EGG987 MILK160 WOOL120 FERT432
+
+=== (b') Cournot equilibrium (both farms identical), k=12 ===
+revenue-seeds-livestock $160,187 | wages $11,280 | land $7,000 | +3000 start  ->  END MONEY $144,907
+labour 7427/7427 (100%)  tile-days 2488/3000 (83%)  animals 29/100  |  shadow: labour $10.3/unit-h, tile $0.0/tile-day
+line                 n   unit-h  tile-d  output
+WHEAT_f          185.7     2089     743  WHEAT 1114
+CARROT_f          40.0      370     120  CARROT 160
+MELON_f           26.7      433     267  MELON 160
+STRAW_f           25.0      638     400  STRAWBERRY 200
+GOOSE_care        20.6     2529     555  EGG 987, FERTILIZER 535
+TOMATO_f          15.0      338     165  TOMATO 120
+COW_care           4.8      567     131  MILK 160, FERTILIZER 126
+SHEEP_care         4.0      464     108  WOOL 120, FERTILIZER 104
+item            made  traded    revenue    $/u   marg
+WHEAT            320     320     10,439   32.6   18.0
+CARROT           160     160      5,908   36.9   32.9
+TOMATO           120     120      7,280   60.7   54.2
+STRAWBERRY       200     200     33,099  165.5   95.2
+MELON            160     160     15,608   97.5   46.6
+EGG              987     987     38,498   39.0   37.8
+MILK             160     160     30,568  191.1  109.9
+WOOL             120     120     24,640  205.3  147.2
+FERTILIZER       432     432     12,294   28.4   15.2
+TOTAL                   2659    178,334   ($67/unit sold)
+peak shed throughput needed ~ 121 units/day (free path via end-of-day auto-drop caps at ~100/day)
+
+##############################################################################
+# (c) VS AN r5-TYPE ECONOMY
+##############################################################################
+
+-- k sweep [best reply to r5] tiles=100 p=3 logi=4.0 mm=1.0 td_cap=None --
+  k= 8 H=  5151 wage=  1,620 money=$  120,601 labour 100% tile-d  61% animals  19 lam=$ 11.2/h  mu=$ 0.00/tile-d (marg wage $0.9/h)
+  k=10 H=  6289 wage=  4,290 money=$  130,288 labour 100% tile-d  72% animals  24 lam=$ 10.6/h  mu=$ 0.00/tile-d (marg wage $2.4/h)
+  k=11 H=  6858 wage=  6,960 money=$  133,579 labour 100% tile-d  77% animals  27 lam=$ 10.3/h  mu=$ 0.00/tile-d (marg wage $3.9/h)
+  k=12 H=  7427 wage= 11,280 money=$  135,074 labour 100% tile-d  83% animals  30 lam=$ 10.0/h  mu=$ 0.00/tile-d (marg wage $6.3/h)
+  k=13 H=  7996 wage= 18,270 money=$  133,756 labour 100% tile-d  88% animals  33 lam=$  9.9/h  mu=$ 0.00/tile-d (marg wage $10.1/h)
+  k=14 H=  8565 wage= 29,580 money=$  128,024 labour 100% tile-d  93% animals  36 lam=$  9.7/h  mu=$ 0.00/tile-d (marg wage $16.4/h)
+  k=15 H=  9134 wage= 47,880 money=$  115,228 labour 100% tile-d  98% animals  38 lam=$  9.6/h  mu=$ 0.00/tile-d (marg wage $26.6/h)
+  k=16 H=  9703 wage= 77,490 money=$   89,704 labour 100% tile-d 100% animals  44 lam=$  1.6/h  mu=$28.90/tile-d (marg wage $43.0/h)
+  k=17 H= 10272 wage=125,400 money=$   42,005 labour  97% tile-d 100% animals  47 lam=$  0.0/h  mu=$34.61/tile-d (marg wage $69.5/h)
+
+=== (c) best reply to r5 supply, k=12 ===
+revenue-seeds-livestock $150,354 | wages $11,280 | land $7,000 | +3000 start  ->  END MONEY $135,074
+labour 7427/7427 (100%)  tile-days 2485/3000 (83%)  animals 30/100  |  shadow: labour $10.0/unit-h, tile $0.0/tile-day
+line                 n   unit-h  tile-d  output
+WHEAT_f          148.8     1674     595  WHEAT 893
+CARROT_f          55.0      509     165  CARROT 220
+TOMATO_f          30.0      675     330  TOMATO 240
+GOOSE_care        24.0     2952     648  EGG 1152, FERTILIZER 624
+MELON_f           23.3      379     233  MELON 140
+STRAW_f           22.5      574     360  STRAWBERRY 180
+COW_care           3.0      355      82  MILK 100, FERTILIZER 79
+SHEEP_care         2.7      309      72  WOOL 80, FERTILIZER 69
+item            made  traded    revenue    $/u   marg
+WHEAT             91      91      2,213   24.3   22.6
+CARROT           220     220      8,965   40.8   34.4
+TOMATO           240     240     14,499   60.4   38.9
+STRAWBERRY       180     180     27,944  155.2   72.7
+MELON            140     140     21,152  151.1   43.5
+EGG             1152    1152     46,340   40.2   37.6
+MILK             100     100     17,560  175.6   92.2
+WOOL              80      80     15,640  195.5  144.3
+FERTILIZER       440     440     13,991   31.8   15.0
+TOTAL                   2643    168,304   ($64/unit sold)
+peak shed throughput needed ~ 120 units/day (free path via end-of-day auto-drop caps at ~100/day)
+
+-- what r5 earns alone vs against our best reply --
+item          r5 qty  our qty   r5 alone   r5 vs us     delta  elasticity
+WHEAT            578       91     15,338     13,644    -1,694       -18.6
+CARROT             0      220          0          0         0         0.0
+TOMATO             0      240          0          0         0         0.0
+STRAWBERRY       262      180     53,806     39,270   -14,536       -80.8
+MELON             72      140     17,852     11,078    -6,774       -48.4
+EGG                0     1152          0          0         0         0.0
+MILK             261      100     57,964     43,161   -14,803      -148.0
+WOOL             195       80     44,589     36,261    -8,328      -104.1
+FERTILIZER       355      440     22,933     11,400   -11,533       -26.2
+TOTAL                            212,482    154,814   -57,668
+
+r5 revenue alone $212,482 -> $154,814 against us (-27%)
+our money in that game: $135,074

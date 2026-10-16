@@ -1,0 +1,134 @@
+candidate extra knobs: {'d0_cows': 4, 'd0_sheep': 1, 'd0_melons': 0, 'd0_wheat': 14, 'd0_straw': 0}
+
+== A  ourband (4 same-band tapes x 2 seats)  (n=8 paired games) ==
+                              our money  opp money money diff   wins
+  vN22a (parent)                 112510     128152     -15642   0/8
+  vN40a + plan v1                 66922      93236     -26313   0/8
+  paired  d(money diff)   -10671 +/-   6472   d(our money)   -45588   d(opp money)   -34917   positive 4/8
+    105820809_4b93   seat0  parent   141693|  152474   cand    59019|   81578   d    -11778
+    105820809_4b93   seat1  parent   138685|  138736   cand    64631|   83748   d    -19066
+    105827275_26f1   seat0  parent   124332|  127120   cand    91602|  133560   d    -39170
+    105827275_26f1   seat1  parent   130752|  139691   cand    82209|  124078   d    -32930
+    105828238_8515   seat0  parent    80815|  102024   cand    54875|   75505   d      +579
+    105828238_8515   seat1  parent    80815|  102024   cand    54875|   75505   d      +579
+    105870797_2547   seat0  parent   101495|  131574   cand    64084|   85955   d     +8208
+    105870797_2547   seat1  parent   101495|  131574   cand    64084|   85955   d     +8208
+
+== B  newpool (11 non-r5 tapes, seat 0)  (n=11 paired games) ==
+                              our money  opp money money diff   wins
+  vN22a (parent)                  94668     109633     -14965   1/11
+  vN40a + plan v1                 68956      95629     -26673   0/11
+  paired  d(money diff)   -11708 +/-   5900   d(our money)   -25712   d(opp money)   -14004   positive 3/11
+    105492826_69b1   seat0  parent    91105|   85891   cand    98857|  149547   d    -55904
+    105499002_b07e   seat0  parent   111571|  138183   cand    60626|   87259   d       -21
+    105499888_6cd0   seat0  parent    49047|   67034   cand    44254|   52340   d     +9901
+    105505373_2074   seat0  parent   136678|  142989   cand    73501|   86424   d     -6612
+    105507265_e674   seat0  parent    86636|  104832   cand    65544|   81485   d     +2255
+    105534108_a4c8   seat0  parent    85051|  104521   cand    67265|   96008   d     -9273
+    105541885_855a   seat0  parent   118913|  137622   cand    58516|   82734   d     -5509
+    105547994_8be2   seat0  parent    88405|   93623   cand    69685|   94645   d    -19742
+    105556982_ae74   seat0  parent    62580|  101693   cand    88821|  117967   d     +9967
+    105582897_aff8   seat0  parent   127117|  132529   cand    55267|   89795   d    -29116
+    105588839_d6a7   seat0  parent    84247|   97046   cand    76184|  113718   d    -24735
+
+== C  v48_agent (6 towns 1510000-1560000 x 2 seats)  (n=12 paired games) ==
+                              our money  opp money money diff   wins
+  vN22a (parent)                 103706     115484     -11778   0/12
+  vN40a + plan v1                 73423      92100     -18677   2/12
+  paired  d(money diff)    -6899 +/-   5471   d(our money)   -30283   d(opp money)   -23384   positive 4/12
+    1510000          seat0  parent   110631|  130785   cand    57294|   49775   d    +27673
+    1510000          seat1  parent   106230|  116928   cand    81449|   84645   d     +7502
+    1520000          seat0  parent    57745|   58776   cand    67436|   78608   d    -10141
+    1520000          seat1  parent   103571|  120005   cand    67436|   78608   d     +5262
+    1530000          seat0  parent   130103|  147354   cand    73632|  104079   d    -13196
+    1530000          seat1  parent   143320|  149745   cand    72303|   99864   d    -21136
+    1540000          seat0  parent    94298|  105692   cand    78867|   94236   d     -3975
+    1540000          seat1  parent    65128|   71139   cand    41741|   34627   d    +13125
+    1550000          seat0  parent   124533|  138557   cand    89079|  119325   d    -16222
+    1550000          seat1  parent   124533|  138557   cand    89079|  119325   d    -16222
+    1560000          seat0  parent    92399|  104232   cand    61262|   82155   d     -9060
+    1560000          seat1  parent    91978|  104037   cand   101496|  159951   d    -46396
+
+== D  mirror vs vN22a (24 towns x 2 seats) -- VETO ONLY  (n=48 paired games) ==
+                              our money  opp money money diff   wins
+  vN22a (parent)                  99895      99895         +0   20/48
+  vN40a + plan v1                 77047      96354     -19307   1/48
+  paired  d(money diff)   -19307 +/-   1958   d(our money)   -22847   d(opp money)    -3541   positive 1/48
+    1510000          seat0  parent   108660|  108037   cand    63450|   65957   d     -3130
+    1510000          seat1  parent   108037|  108660   cand    48959|   53126   d     -3544
+    1520000          seat0  parent    75539|   77386   cand    78645|   83033   d     -2541
+    1520000          seat1  parent    77386|   75539   cand    79806|   87699   d     -9740
+    1530000          seat0  parent    96589|   95170   cand    63279|   65817   d     -3957
+    1530000          seat1  parent    95170|   96589   cand    66020|   62502   d     +4937
+    1540000          seat0  parent    86183|   84468   cand    73030|   85857   d    -14542
+    1540000          seat1  parent    84468|   86183   cand    97235|  119229   d    -20279
+    1550000          seat0  parent   130591|  130591   cand    90817|  125981   d    -35164
+    1550000          seat1  parent   130591|  130591   cand    90817|  125981   d    -35164
+    1560000          seat0  parent   116048|  112390   cand    88921|  107704   d    -22441
+    1560000          seat1  parent   112390|  116048   cand    99656|  118382   d    -15068
+    1570000          seat0  parent    82954|   83290   cand    77919|   94372   d    -16117
+    1570000          seat1  parent    83290|   82954   cand    67900|   74005   d     -6441
+    1580000          seat0  parent    93334|   90324   cand    87130|  116326   d    -32206
+    1580000          seat1  parent    90324|   93334   cand    72337|  102850   d    -27503
+    1590000          seat0  parent    78036|   78656   cand    88475|  132971   d    -43876
+    1590000          seat1  parent    78656|   78036   cand    90898|  130683   d    -40405
+    1600000          seat0  parent   114171|  111632   cand    40348|   42724   d     -4915
+    1600000          seat1  parent   111632|  114171   cand    41349|   45155   d     -1267
+    1610000          seat0  parent    83063|   83558   cand   101236|  145090   d    -43359
+    1610000          seat1  parent    83558|   83063   cand   101274|  145187   d    -44408
+    1620000          seat0  parent   113928|  114466   cand    88479|  102217   d    -13200
+    1620000          seat1  parent   114466|  113928   cand    91578|  118345   d    -27305
+    1630000          seat0  parent   127928|  127928   cand    84261|   99786   d    -15525
+    1630000          seat1  parent   127928|  127928   cand    83171|   99436   d    -16265
+    1640000          seat0  parent   108875|  108875   cand    57900|   60966   d     -3066
+    1640000          seat1  parent   108875|  108875   cand    54831|   59239   d     -4408
+    1650000          seat0  parent   109445|  120133   cand    67929|   81781   d     -3164
+    1650000          seat1  parent   120133|  109445   cand    60474|   78254   d    -28468
+    1660000          seat0  parent    80810|   82827   cand    94322|  119843   d    -23504
+    1660000          seat1  parent    82827|   80810   cand    97469|  131205   d    -35753
+    1670000          seat0  parent    95973|   96615   cand    74683|   78148   d     -2823
+    1670000          seat1  parent    96615|   95973   cand    74639|   78592   d     -4595
+    1680000          seat0  parent   132521|  133713   cand    74141|   84540   d     -9207
+    1680000          seat1  parent   133713|  132521   cand    93049|  107886   d    -16029
+    1690000          seat0  parent    99356|  101670   cand    61103|   90935   d    -27518
+    1690000          seat1  parent   101670|   99356   cand    52905|   76198   d    -25607
+    1700000          seat0  parent   106631|  111424   cand    69601|   95126   d    -20732
+    1700000          seat1  parent   111424|  106631   cand    82727|  118161   d    -40227
+    1710000          seat0  parent    94035|   93083   cand   105194|  132214   d    -27972
+    1710000          seat1  parent    93083|   94035   cand    93666|  130750   d    -36132
+    1720000          seat0  parent    83755|   82314   cand    98514|  121798   d    -24725
+    1720000          seat1  parent    82314|   83755   cand    96784|  115667   d    -17442
+    1730000          seat0  parent    72359|   70353   cand    58265|   71656   d    -15397
+    1730000          seat1  parent    70353|   72359   cand    51110|   59582   d     -6466
+    1740000          seat0  parent   102629|  102629   cand    60987|   91015   d    -30028
+    1740000          seat1  parent   102629|  102629   cand    60987|   91015   d    -30028
+
+== per-day tracking fidelity (SIGNED plan - achieved; + = executor under-delivers; mean over 19 games) ==
+  day            0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20   21   22   23   24   25   26   27   28   29
+  plant STRAW   +0   +0   +0   +0   +0   +9   +8   +4   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   -2   -3   -3  -11   -9  -14   -4   -0   +0   +0   +0    .
+  plant MELON   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +5   +5   +6   +5   +5   +5   +5   +5   +5   +5   +0    .
+  plant WHEAT   +0   +3   +0  +10   -4   -3   +1   +6  +11   +9  +10  +10  +11   +5   +3   +2   -1   +0   +0   +1   +1   +7   +5   +2   +3   -1   -1   -2   -1    .
+  plant TOMAT   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   -4   -0   -3   -2   -3    .
+  +seed STRAW   +0   +0   +0   +0   +0   +7   +7   +3   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   -2   -3   -3  -11   -9  -14   -4   -0   +0   +0   +0    .
+  +seed MELON   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +5   +5   +6   +5   +5   +5   +5   +5   +5   +5   +0    .
+  +seed WHEAT   +0   +0   +0   +7   -4   -3   +1   +2   +2   +0   +0   +0   +5   +1   +0   +1   -2   -1   -0   +0   +0   +1   +1   +0   +1   -2   -1   -2   -1    .
+  +seed TOMAT   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   -4   -0   -3   -2   -3    .
+  herd COW      +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0    .
+  herd SHEEP    +0   +0   +0   +0   +0   +0   +0   +2   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0    .
+  herd GOOSE    +1   +0   +0   +0   +0   +0   +0   +0   +0   +1   +1   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0    .
+  hands         +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0   +0    .
+
+  season mean |plan-achieved|:  plant STRAW 2.32   plant MELON 1.76   plant WHEAT 4.19   plant TOMAT 0.43   +seed STRAW 2.19   +seed MELON 1.75   +seed WHEAT 1.40   +seed TOMAT 0.43   herd COW 0.00   herd SHEEP 0.07   herd GOOSE 0.10   hands 0.00
+
+  signed mean (plan - achieved); + = executor UNDER-delivers:
+    plant STRAW   -0.86   (worst day -14)
+    plant MELON   +1.76   (worst day +6)
+    plant WHEAT   +3.05   (worst day +16)
+    plant TOMAT   -0.41   (worst day -4)
+    herd COW      +0.00   (worst day +0)
+    herd SHEEP    +0.07   (worst day +2)
+    herd GOOSE    +0.10   (worst day +5)
+    hands         +0.00   (worst day +0)
+
+total 70s
+wrote /mnt/d/kaggle/kaggriculture/planv1_lab/ruler_out_d0.json

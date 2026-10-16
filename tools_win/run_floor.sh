@@ -1,0 +1,6 @@
+#!/bin/bash
+cd /home/mio/kaggriculture/tools
+R=/mnt/d/kaggle/data/reports; PY=/home/mio/lz/bin/python; RV=/mnt/d/kaggle/kaggriculture/tools_win/ruler_v2.py
+export RV2_PROCS=10 PYTHONIOENCODING=utf-8
+{ $PY $RV v_r5x_s4.py v_r5x_f20.py,v_r5x_q8.py,v_r5x_f20q8.py --block holdout --seeds 48 --pool public --tag floorq; echo DONE; } > $R/ruler_v2_floorq.log 2>&1
+echo ALLDONE > $R/floorq.done

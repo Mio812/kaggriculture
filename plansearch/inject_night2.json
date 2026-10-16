@@ -1,0 +1,144 @@
+{
+ "_about": "night-2 \u7684\u6ce8\u5165\u79cd\u5b50\u4e2a\u4f53(cma es.inject)\u3002\u6bcf\u4e2a knobs \u53ea\u5199\u975e\u51fa\u5382\u503c, \u5176\u4f59\u8d70 knobs.json \u7684 default\u3002",
+ "_generated": "0906, by /tmp/gen_inject.py; N1/N2 \u662f\u7a0b\u5e8f\u8bfb\u51fa\u6765\u7684\u4e0d\u662f\u624b\u6284\u7684",
+ "_n1_source": "log_night1.jsonl \u91cc F \u6700\u9ad8\u7684\u4e00\u884c, \u53d6\u503c\u65f6\u523b: gen 58 i 8, F=+2438 (R1=+3532 R2=+1344), \u5f53\u65f6\u65e5\u5fd7\u5171 959 \u884c cma \u5019\u9009, \u6700\u5927\u4ee3 59",
+ "_n2_source": "cand_g19i10.json == log_night1.jsonl \u7684 gen19.i10 \u884c(\u9010\u65cb\u94ae\u6838\u5bf9\u4e00\u81f4), F=-261",
+ "individuals": [
+  {
+   "name": "K1",
+   "note": "buy-feed combo: cheap-wheat stockpiling on, wheat area cut, melon wave2 up",
+   "knobs": {
+    "wheat_bulk_px": 40,
+    "wheat_bulk_days": 25,
+    "wheat_cap": 10,
+    "melon_wave2": 16
+   }
+  },
+  {
+   "name": "K2",
+   "note": "K1 + more hands and later land buys",
+   "knobs": {
+    "wheat_bulk_px": 40,
+    "wheat_bulk_days": 25,
+    "wheat_cap": 10,
+    "melon_wave2": 16,
+    "hands_late": 12,
+    "land_day1": 6,
+    "land_day2": 11
+   }
+  },
+  {
+   "name": "L1",
+   "note": "LP-diff-like: smaller herd, geese on, melon-heavy",
+   "knobs": {
+    "straw_cap": 30,
+    "cap_cow": 7,
+    "cap_sheep": 4,
+    "cap_goose": 4,
+    "melon_cap": 20,
+    "melon_wave2": 16
+   }
+  },
+  {
+   "name": "N1",
+   "note": "night-1 best-so-far",
+   "knobs": {
+    "cap_cow": 12,
+    "cap_sheep": 15,
+    "cows_first": 4,
+    "d0_cows": 2,
+    "d0_melons": 12,
+    "d0_sheep": 2,
+    "d0_wheat": 7,
+    "feed_buf_k": 0.8835780741871501,
+    "fert_keep_last": 26,
+    "hands_early": 7,
+    "hands_late": 12,
+    "hands_mid": 9,
+    "herd_end_day": 16,
+    "herd_shop_base": 4,
+    "herd_shop_k": 0.7801637634683924,
+    "land_day1": 5,
+    "land_day2": 9,
+    "melon_cap": 18,
+    "melon_wave2": 18,
+    "melon_wave2_day": 7,
+    "melon_wave3": 0,
+    "melon_wave3_day": 13,
+    "opp_herd_k": 1.0,
+    "sell_every": 1,
+    "straw_cap": 24,
+    "straw_end_day": 20,
+    "straw_full_day": 12,
+    "straw_start": 0,
+    "tomato_day": 17,
+    "tomato_n": 12,
+    "wheat_bulk_days": 0,
+    "wheat_bulk_px": 35.23090933696433,
+    "wheat_buy_last": 26,
+    "wheat_cap": 26,
+    "wheat_cap_early": 5,
+    "wheat_sell_every": 12
+   },
+   "_n1_source": "night1 final best g88.i0 F=+2479"
+  },
+  {
+   "name": "N2",
+   "note": "night-1 gen19.i10",
+   "knobs": {
+    "cap_cow": 10,
+    "cap_sheep": 14,
+    "hands_late": 12,
+    "herd_shop_k": 1.1981668492915605,
+    "melon_cap": 16,
+    "melon_wave2": 19,
+    "straw_cap": 24,
+    "straw_start": 1,
+    "wheat_bulk_px": 30.944933123979542,
+    "wheat_cap": 28
+   }
+  },
+  {
+   "name": "N3",
+   "knobs": {
+    "cap_cow": 12,
+    "cap_sheep": 16,
+    "cows_first": 4,
+    "d0_cows": 2,
+    "d0_melons": 12,
+    "d0_sheep": 2,
+    "d0_wheat": 7,
+    "feed_buf_k": 0.8835780741871501,
+    "fert_keep_last": 26,
+    "hands_early": 7,
+    "hands_late": 12,
+    "hands_mid": 9,
+    "herd_end_day": 16,
+    "herd_shop_base": 4,
+    "herd_shop_k": 0.6564026173821591,
+    "land_day1": 4,
+    "land_day2": 9,
+    "melon_cap": 10,
+    "melon_wave2": 19,
+    "melon_wave2_day": 7,
+    "melon_wave3": 0,
+    "melon_wave3_day": 13,
+    "opp_herd_k": 1.0,
+    "sell_every": 1,
+    "straw_cap": 26,
+    "straw_end_day": 20,
+    "straw_full_day": 12,
+    "straw_start": 3,
+    "tomato_day": 17,
+    "tomato_n": 12,
+    "wheat_bulk_days": 0,
+    "wheat_bulk_px": 29.44494845836584,
+    "wheat_buy_last": 26,
+    "wheat_cap": 26,
+    "wheat_cap_early": 5,
+    "wheat_sell_every": 12
+   },
+   "_src": "night1 g17.i12 (newpool +1373, both subgroups positive)"
+  }
+ ]
+}

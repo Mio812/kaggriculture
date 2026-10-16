@@ -1,0 +1,182 @@
+    # ==== 单位: 统一价值派工(vN10) ====
+    # 原则(USER 0902 夜):不再堆 if-链——代码位置即优先级, 34 条规则互斥 9 处且逐条消解在配对钱差上中性/为负。
+    # 现在: 每小时列出全部待办任务, 每项带 $ 估值(来自当前共享市场价与引擎机制), 每个单位对每项算 效用 = 估值 − 走路成本;
+    # 全局贪心拍卖: 反复取效用最高的 (单位,任务) 对, 直到无正效用. 旧规则里的知识全部变成估值参数(见 _V), 不再有分支次序.
+    units = [tuple(me['farmer'])] + [tuple(h) for h in me['hands']]
+    n_units = len(units)
+    if day == 0 and hour == 0: _LAST.clear()
+    px = lambda it, d: float(mkpx.get(it, d))
+    p_straw, p_melon, p_wheat = px('STRAWBERRY', 120), px('MELON', 250), px('WHEAT', 25)
+    p_prod = {'COW': px('MILK', 160), 'SHEEP': px('WOOL', 200), 'GOOSE': px('EGG', 50)}
+    p_fert = px('FERTILIZER', 100)
+    _MAXH = {'COW': 6, 'SHEEP': 6, 'GOOSE': 4}
+    shed_left = dict(shed)
+    n_struct = len(animals) + len(pastures_empty) + len(coops_empty)
+    R = max(0, max(_HERD_TOT.values()) - n_struct)
+    near_free = sorted([c for c in frees if c not in SHED], key=lambda c: (abs(c[0] - 4) + abs(c[1] - 4), c[1], c[0]))
+    crop_free = near_free[R:]
+    n_plots = n_straw + n_melon + n_wheat
+    labor_fac = 1.0 if n_plots < 5.5 * max(1, n_units - 1) * 0.6 else 0.35   # 作物数逼近浇水劳力上限时压低种植估值(vN9g 教训)
+
+    tasks = []   # dict: kind, tile, act, val, need(None/'WHEAT'/'FERT'/('CARRY',sp)), pool(None/名字)
+    def T(kind, tile, act, val, need=None, pool=None):
+        tasks.append({'kind': kind, 'tile': tile, 'act': act, 'val': float(val), 'need': need, 'pool': pool})
+    late = 2.0 if hour >= 18 else 1.0
+    for zx, zy in zones:
+        for dy in range(5):
+            for dx in range(5):
+                x, y = zx + dx, zy + dy
+                t = tiles[y][x]
+                if not isinstance(t, dict): continue
+                k = t.get('kind')
+                if k == 'PLANT':
+                    crop = t.get('crop', ''); age = day - t.get('planted_day', day)
+                    yu = t.get('yield_units', 0); cu = t.get('consecutive_unwatered', 0)
+                    pv = {'STRAWBERRY': p_straw, 'MELON': p_melon, 'WHEAT': p_wheat}.get(crop, 20)
+                    if not t.get('watered_today', False) and not (crop == 'MELON' and age >= 10) and not (crop == 'WHEAT' and age >= 4):
+                        # 浇水 = 保株(连续 2 个未浇日即死) + 当日施肥加成生效; 新种/已欠一日 ⇒ 今晚必死
+                        dying = (age <= 0) or (cu >= 1)
+                        T('WATER', (x, y), ['WATER'], (_V['water'] + 0.3 * pv) * (6.0 if dying else 1.0) * late)
+                    if crop == 'STRAWBERRY' and yu > 0:
+                        T('HARVEST', (x, y), ['HARVEST'], yu * p_straw * (0.9 if yu >= 4 else 0.5))
+                    elif crop == 'MELON' and age >= 10:
+                        T('HARVEST', (x, y), ['HARVEST'], max(1, yu) * p_melon * 0.9)
+                    elif crop == 'WHEAT' and age >= (3 if day < 8 else 4):
+                        T('HARVEST', (x, y), ['HARVEST'], max(1, yu) * p_wheat * 0.8)
+                    fu = t.get('fertilized_until_day', -1)
+                    if crop == 'STRAWBERRY' and 8 <= age <= 15 and fu < day:
+                        T('FERTILIZE', (x, y), ['FERTILIZE'], _V['fert_k'] * p_straw, need='FERT')
+                    elif crop == 'MELON' and 5 <= age <= 9 and fu < day and yu < 6:
+                        T('FERTILIZE', (x, y), ['FERTILIZE'], _V['fert_k'] * p_melon * 0.6, need='FERT')
+                elif k == 'WEED':
+                    T('DIG', (x, y), ['DIG'], _V['dig'])
+                elif k in ('PASTURE', 'COOP') and t.get('animal'):
+                    sp = t['animal']
+                    if day > 0 and not t.get('fed_today', False):
+                        # 喂 = 保畜(连续 2 个未喂日逃跑, 畜值 $300-500 + 余期产出) + 当日照料奖励条件
+                        T('FEED', (x, y), ['FEED'], (_V['feed'] + (450.0 if t.get('consecutive_unfed', 0) >= 1 else 0.0)) * late, need='WHEAT')
+                    if not t.get('cared_today', False):
+                        T('CARE', (x, y), ['CARE'], _V['care_k'] * p_prod[sp] * late)
+                    if t.get('fertilizer_available', False):
+                        T('COLLECT_FERTILIZER', (x, y), ['COLLECT_FERTILIZER'], max(p_fert, _V['collect_min']))
+                    yu = t.get('yield_units', 0)
+                    if yu > 0:
+                        T('HARVEST', (x, y), ['HARVEST'], yu * p_prod[sp] * (0.9 if yu >= _MAXH[sp] - 1 else 0.4))
+    # 物流/放置(仓位任务; tile 取最近仓格由单位决定)
+    unfed_total = sum(1 for a in animals if not a[3]) if day > 0 else 0
+    due_total = sum(1 for x in tasks if x['kind'] == 'FERTILIZE')
+    wait_p = shed.get('COW', 0) + shed.get('SHEEP', 0) + sum(iv.get('COW', 0) + iv.get('SHEEP', 0) for iv in invs)
+    wait_c = shed.get('GOOSE', 0) + sum(iv.get('GOOSE', 0) for iv in invs)
+    for _ in range(max(0, wait_p - len(pastures_empty))):
+        T('BUILD', None, ['BUILD_PASTURE'], _V['build'], pool='build_p')
+    for _ in range(max(0, wait_c - len(coops_empty))):
+        T('BUILD', None, ['BUILD_COOP'], _V['build'], pool='build_c')
+    pools = {'WHEAT': shed.get('WHEAT', 0), 'FERT': shed.get('FERTILIZER', 0), 'ANIMAL_P': shed.get('COW', 0) + shed.get('SHEEP', 0),
+             'ANIMAL_C': shed.get('GOOSE', 0), 'PLANT_STRAWBERRY': seeds.get('STRAWBERRY', 0) if day <= 13 else 0,
+             'PLANT_MELON': seeds.get('MELON', 0) if day <= 17 else 0, 'PLANT_WHEAT': seeds.get('WHEAT', 0) if day <= 24 else 0}
+    free_slots = {'build_p': sorted(frees, key=lambda c: (abs(c[0] - 4) + abs(c[1] - 4), c[1], c[0])),
+                  'build_c': sorted(frees, key=lambda c: (abs(c[0] - 4) + abs(c[1] - 4), c[1], c[0]))}
+
+    def dist(a, b): return abs(a[0] - b[0]) + abs(a[1] - b[1])
+    def shed_near(u): return min(SHED, key=lambda c: dist(u, c))
+    def carried_value(inv_):
+        return sum(inv_.get(k, 0) * {'MILK': p_prod['COW'], 'WOOL': p_prod['SHEEP'], 'EGG': p_prod['GOOSE'],
+                                     'STRAWBERRY': p_straw, 'MELON': p_melon, 'WHEAT': p_wheat, 'FERTILIZER': p_fert}.get(k, 0) for k in _PRODUCTS)
+
+    def unit_options(ui, inv_):
+        u = units[ui]; opts = []
+        cw = _V['walk']
+        for ti, x in enumerate(tasks):
+            if x.get('taken'): continue
+            if x['need'] == 'WHEAT' and inv_.get('WHEAT', 0) <= 0: continue
+            if x['need'] == 'FERT' and inv_.get('FERTILIZER', 0) <= 0: continue
+            if x['kind'] == 'BUILD':
+                cands = [c for c in free_slots[x['pool']] if c not in claimed]
+                if not cands: continue
+                tile = cands[0]
+            else:
+                tile = x['tile']
+            d = dist(u, tile)
+            bonus = _V['stick'] if _LAST.get(ui) == (x['kind'], tile) else 0.0
+            opts.append((x['val'] - cw * d + bonus, d, ('task', ti, tile)))
+        sh = shed_near(u); ds = dist(u, sh)
+        # 仓位任务(单位专属)
+        for sp, kd, emp in (('COW', 'PASTURE', pastures_empty), ('SHEEP', 'PASTURE', pastures_empty), ('GOOSE', 'COOP', coops_empty)):
+            if inv_.get(sp, 0) > 0:
+                targs = [c for c in emp if c not in claimed]
+                if targs:
+                    tt = min(targs, key=lambda c: dist(u, c))
+                    opts.append((_V['place'] - cw * dist(u, tt), dist(u, tt), ('place', sp, tt)))
+        if pools['ANIMAL_P'] > 0 and len([c for c in pastures_empty if c not in claimed]) > 0 and not any(inv_.get(s, 0) for s in ('COW', 'SHEEP', 'GOOSE')):
+            opts.append((_V['fetch'] - cw * ds, ds, ('pickup_animal', 'P', sh)))
+        if pools['ANIMAL_C'] > 0 and len([c for c in coops_empty if c not in claimed]) > 0 and not any(inv_.get(s, 0) for s in ('COW', 'SHEEP', 'GOOSE')):
+            opts.append((_V['fetch'] - cw * ds, ds, ('pickup_animal', 'C', sh)))
+        if day > 0 and pools['WHEAT'] > 0 and unfed_total > 0 and inv_.get('WHEAT', 0) == 0:
+            k = min(_V['wheat_k'], unfed_total, pools['WHEAT'])
+            opts.append((_V['feed'] * k * 0.9 - cw * ds, ds, ('pickup', 'WHEAT', k, sh)))
+        if pools['FERT'] > 0 and due_total > 0 and inv_.get('FERTILIZER', 0) == 0:
+            k = min(_V['fert_take'], due_total, pools['FERT'])
+            opts.append((_V['fert_k'] * p_straw * k * 0.7 - cw * ds, ds, ('pickup', 'FERTILIZER', k, sh)))
+        cv = carried_value(inv_)
+        if cv > 0:
+            liq = _V['drop_k'] * (6.0 if (day >= 29 and hour >= 15) else 1.0)
+            opts.append((cv * liq - cw * ds, ds, ('drop', sh)))
+        for crop, base in (('STRAWBERRY', _V['plant_straw']), ('MELON', _V['plant_melon']), ('WHEAT', _V['plant_wheat'])):
+            if hour <= 20 and pools['PLANT_' + crop] > 0:
+                cf = [c for c in crop_free if c not in claimed]
+                if cf:
+                    tt = min(cf, key=lambda c: dist(u, c))
+                    opts.append((base * labor_fac - cw * dist(u, tt), dist(u, tt), ('plant', crop, tt)))
+        return opts
+
+    claimed = set()
+    ops = [None] * n_units
+    inv_of = [dict(invs[ui]) if ui < len(invs) else {} for ui in range(n_units)]
+    free_units = set(range(n_units))
+    for _round in range(n_units):
+        best = None
+        for ui in free_units:
+            for o in unit_options(ui, inv_of[ui]):
+                if o[0] <= 0: continue
+                if best is None or o[0] > best[0]: best = (o[0], ui, o[2])
+        if best is None: break
+        _, ui, sel = best
+        u = units[ui]
+        kind = sel[0]
+        if kind == 'task':
+            ti, tile = sel[1], sel[2]; x = tasks[ti]; x['taken'] = True; claimed.add(tile)
+            m = _mv(u[0], u[1], tile[0], tile[1])
+            ops[ui] = [m] if m else x['act']
+            _LAST[ui] = (x['kind'], tile)
+        elif kind == 'place':
+            sp, tt = sel[1], sel[2]; claimed.add(tt)
+            m = _mv(u[0], u[1], tt[0], tt[1]); ops[ui] = [m] if m else ['PLACE', sp]
+        elif kind == 'pickup_animal':
+            grp, sh = sel[1], sel[2]
+            m = _mv(u[0], u[1], sh[0], sh[1])
+            if m: ops[ui] = [m]
+            else:
+                if grp == 'P':
+                    sp = 'COW' if shed_left.get('COW', 0) > 0 else 'SHEEP'
+                else: sp = 'GOOSE'
+                shed_left[sp] = shed_left.get(sp, 0) - 1
+                pools['ANIMAL_' + grp] -= 1
+                ops[ui] = ['PICKUP', sp, 1]
+            if grp == 'P': pools['ANIMAL_P'] -= 0   # 走路中的不扣池, 到仓才扣
+        elif kind == 'pickup':
+            item, k, sh = sel[1], sel[2], sel[3]
+            m = _mv(u[0], u[1], sh[0], sh[1])
+            if m: ops[ui] = [m]
+            else:
+                pools['WHEAT' if item == 'WHEAT' else 'FERT'] -= k
+                ops[ui] = ['PICKUP', item, k]
+        elif kind == 'drop':
+            sh = sel[1]; m = _mv(u[0], u[1], sh[0], sh[1]); ops[ui] = [m] if m else ['DROP']
+        elif kind == 'plant':
+            crop, tt = sel[1], sel[2]; claimed.add(tt); pools['PLANT_' + crop] -= 1
+            m = _mv(u[0], u[1], tt[0], tt[1]); ops[ui] = [m] if m else ['PLANT', crop]
+        free_units.discard(ui)
+    for ui in range(n_units):
+        if ops[ui] is None: ops[ui] = ['PASS']
+
+    return {'farmer': ops[0], 'hands': ops[1:], 'market': market}

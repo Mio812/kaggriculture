@@ -1,0 +1,153 @@
+log log_night1.jsonl: 327 cma rows, gens 0..20, last 20 gens -> pool 311; selected 6 (top-5 by F + top-3 by R1, de-duplicated)
+   g20.i1     topF+topR1   F=     +447  R1=    +3610  R2=    -2715
+   g9.i1      topF         F=     +386  R1=     +679  R2=      +92
+   g17.i10    topF         F=       -9  R1=     -302  R2=     +283
+   g17.i12    topF+topR1   F=      -50  R1=    +2457  R2=    -2557
+   g19.i10    topF         F=     -261  R1=    -1931  R2=    +1410
+   g17.i11    topR1        F=     -453  R1=    +2418  R2=    -3323
+
+================================================================================================================
+CANDIDATE g20.i1   parent vN22a.py md5 a7356c543a72   840 games in 1011s (366 parent-cache misses, procs 4)
+search layer: F=+447  F_R1(tapes)=+3610  F_R2(publics)=-2715  [from log log_night1.jsonl]
+----------------------------------------------------------------------------------------------------------------
+ruler                                  n      mean d        SE      pos/n    cand $me     par $me     d $me   d wins
+PRIMARY tapes x2 seats                24       +3787      3323      14/24       99355       81608    +17746     +2.0
+SECONDARY publics (val block)        402       +1013       680    215/402       85299       84201     +1098     +4.0
+MIRROR vs parent                      48        +987       533      30/48      100093       99106      +987    +12.0
+----------------------------------------------------------------------------------------------------------------
+[unit-level panel] two seats of the same town/tape averaged into ONE observation first:
+  PRIMARY per tape                    12       +3787      4803       7/12       99355       81608    +17746     +1.0
+                                   seat-swap identical in 9/12 units -> 15 distinct games of 24
+  SECONDARY per (opp,town)           201       +1013       920    106/201       85299       84201     +1098     +2.0
+                                   seat-swap identical in 85/201 units -> 317 distinct games of 402
+  MIRROR per town                     24        +987       655      17/24      100093       99106      +987    +10.0
+                                   seat-swap identical in 6/24 units -> 42 distinct games of 48
+----------------------------------------------------------------------------------------------------------------
+PRE-REGISTERED RULE (judged per-game, exactly as written):
+   (1) tapes mean d >= +2000                      +3787                  pass
+   (2) tapes paired-positive >= 60% (15/24)       14/24                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +1013 +- 680           pass
+   (4) mirror mean >= -SE                         +987 vs -533           pass
+VERDICT: FAIL  (failing: (2) tapes paired-positive >= 60% (15/24))
+================================================================================================================
+================================================================================================================
+CANDIDATE g9.i1   parent vN22a.py md5 a7356c543a72   474 games in 819s (0 parent-cache misses, procs 4)
+search layer: F=+386  F_R1(tapes)=+679  F_R2(publics)=+92  [from log log_night1.jsonl]
+----------------------------------------------------------------------------------------------------------------
+ruler                                  n      mean d        SE      pos/n    cand $me     par $me     d $me   d wins
+PRIMARY tapes x2 seats                24        +496      3737      14/24       85715       81608     +4106     +2.0
+SECONDARY publics (val block)        402       +1315       715    230/402       81703       84201     -2498     +9.0
+MIRROR vs parent                      48       +1273       561      29/48       93776       92502     +1273    +10.0
+----------------------------------------------------------------------------------------------------------------
+[unit-level panel] two seats of the same town/tape averaged into ONE observation first:
+  PRIMARY per tape                    12        +496      5401       7/12       85715       81608     +4106     +1.0
+                                   seat-swap identical in 9/12 units -> 15 distinct games of 24
+  SECONDARY per (opp,town)           201       +1315       975    116/201       81703       84201     -2498     +6.0
+                                   seat-swap identical in 90/201 units -> 312 distinct games of 402
+  MIRROR per town                     24       +1273       695      15/24       93776       92502     +1273     +6.0
+                                   seat-swap identical in 5/24 units -> 43 distinct games of 48
+----------------------------------------------------------------------------------------------------------------
+PRE-REGISTERED RULE (judged per-game, exactly as written):
+   (1) tapes mean d >= +2000                      +496                   FAIL
+   (2) tapes paired-positive >= 60% (15/24)       14/24                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +1315 +- 715           pass
+   (4) mirror mean >= -SE                         +1273 vs -561          pass
+VERDICT: FAIL  (failing: (1) tapes mean d >= +2000; (2) tapes paired-positive >= 60% (15/24))
+================================================================================================================
+================================================================================================================
+CANDIDATE g17.i10   parent vN22a.py md5 a7356c543a72   474 games in 687s (0 parent-cache misses, procs 4)
+search layer: F=-9  F_R1(tapes)=-302  F_R2(publics)=+283  [from log log_night1.jsonl]
+----------------------------------------------------------------------------------------------------------------
+ruler                                  n      mean d        SE      pos/n    cand $me     par $me     d $me   d wins
+PRIMARY tapes x2 seats                24        -466      1858       8/24       90653       81608     +9045     +2.0
+SECONDARY publics (val block)        402        -885       476    180/402       85211       84201     +1010     +2.0
+MIRROR vs parent                      48       -2437       814      21/48       95502       97938     -2437     -6.0
+----------------------------------------------------------------------------------------------------------------
+[unit-level panel] two seats of the same town/tape averaged into ONE observation first:
+  PRIMARY per tape                    12        -466      2684       4/12       90653       81608     +9045     +1.0
+                                   seat-swap identical in 9/12 units -> 15 distinct games of 24
+  SECONDARY per (opp,town)           201        -885       624     98/201       85211       84201     +1010     -1.0
+                                   seat-swap identical in 94/201 units -> 308 distinct games of 402
+  MIRROR per town                     24       -2437      1088      10/24       95502       97938     -2437     -4.0
+                                   seat-swap identical in 7/24 units -> 41 distinct games of 48
+----------------------------------------------------------------------------------------------------------------
+PRE-REGISTERED RULE (judged per-game, exactly as written):
+   (1) tapes mean d >= +2000                      -466                   FAIL
+   (2) tapes paired-positive >= 60% (15/24)       8/24                   FAIL
+   (3) publics mean d >= 0 and SE < 1000          -885 +- 476            FAIL
+   (4) mirror mean >= -SE                         -2437 vs -814          FAIL
+VERDICT: FAIL  (failing: (1) tapes mean d >= +2000; (2) tapes paired-positive >= 60% (15/24); (3) publics mean d >= 0 and SE < 1000; (4) mirror mean >= -SE)
+================================================================================================================
+================================================================================================================
+CANDIDATE g17.i12   parent vN22a.py md5 a7356c543a72   474 games in 588s (0 parent-cache misses, procs 4)
+search layer: F=-50  F_R1(tapes)=+2457  F_R2(publics)=-2557  [from log log_night1.jsonl]
+----------------------------------------------------------------------------------------------------------------
+ruler                                  n      mean d        SE      pos/n    cand $me     par $me     d $me   d wins
+PRIMARY tapes x2 seats                24       +3023      2125      10/24       88657       81608     +7048     +2.0
+SECONDARY publics (val block)        402        +610       513    216/402       84648       84201      +447     +0.0
+MIRROR vs parent                      48        +975       689      28/48       92716       91741      +975     +8.0
+----------------------------------------------------------------------------------------------------------------
+[unit-level panel] two seats of the same town/tape averaged into ONE observation first:
+  PRIMARY per tape                    12       +3023      3030       5/12       88657       81608     +7048     +1.0
+                                   seat-swap identical in 8/12 units -> 16 distinct games of 24
+  SECONDARY per (opp,town)           201        +610       685    115/201       84648       84201      +447     +0.0
+                                   seat-swap identical in 95/201 units -> 307 distinct games of 402
+  MIRROR per town                     24        +975       885      13/24       92716       91741      +975     +2.0
+                                   seat-swap identical in 6/24 units -> 42 distinct games of 48
+----------------------------------------------------------------------------------------------------------------
+PRE-REGISTERED RULE (judged per-game, exactly as written):
+   (1) tapes mean d >= +2000                      +3023                  pass
+   (2) tapes paired-positive >= 60% (15/24)       10/24                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +610 +- 513            pass
+   (4) mirror mean >= -SE                         +975 vs -689           pass
+VERDICT: FAIL  (failing: (2) tapes paired-positive >= 60% (15/24))
+================================================================================================================
+================================================================================================================
+CANDIDATE g19.i10   parent vN22a.py md5 a7356c543a72   474 games in 628s (0 parent-cache misses, procs 4)
+search layer: F=-261  F_R1(tapes)=-1931  F_R2(publics)=+1410  [from log log_night1.jsonl]
+----------------------------------------------------------------------------------------------------------------
+ruler                                  n      mean d        SE      pos/n    cand $me     par $me     d $me   d wins
+PRIMARY tapes x2 seats                24       -2377      2142      11/24       87845       81608     +6236     +0.0
+SECONDARY publics (val block)        402       +1858       672    226/402       85794       84201     +1593    +16.0
+MIRROR vs parent                      48       +2357       526      35/48       99193       96836     +2357    +22.0
+----------------------------------------------------------------------------------------------------------------
+[unit-level panel] two seats of the same town/tape averaged into ONE observation first:
+  PRIMARY per tape                    12       -2377      3052       5/12       87845       81608     +6236     +0.0
+                                   seat-swap identical in 9/12 units -> 15 distinct games of 24
+  SECONDARY per (opp,town)           201       +1858       906    117/201       85794       84201     +1593     +6.0
+                                   seat-swap identical in 89/201 units -> 313 distinct games of 402
+  MIRROR per town                     24       +2357       667      18/24       99193       96836     +2357    +12.0
+                                   seat-swap identical in 5/24 units -> 43 distinct games of 48
+----------------------------------------------------------------------------------------------------------------
+PRE-REGISTERED RULE (judged per-game, exactly as written):
+   (1) tapes mean d >= +2000                      -2377                  FAIL
+   (2) tapes paired-positive >= 60% (15/24)       11/24                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +1858 +- 672           pass
+   (4) mirror mean >= -SE                         +2357 vs -526          pass
+VERDICT: FAIL  (failing: (1) tapes mean d >= +2000; (2) tapes paired-positive >= 60% (15/24))
+================================================================================================================
+================================================================================================================
+CANDIDATE g17.i11   parent vN22a.py md5 a7356c543a72   474 games in 581s (0 parent-cache misses, procs 4)
+search layer: F=-453  F_R1(tapes)=+2418  F_R2(publics)=-3323  [from log log_night1.jsonl]
+----------------------------------------------------------------------------------------------------------------
+ruler                                  n      mean d        SE      pos/n    cand $me     par $me     d $me   d wins
+PRIMARY tapes x2 seats                24       +2244      2343      14/24      100096       81608    +18488     +4.0
+SECONDARY publics (val block)        402        +674       527    213/402       85119       84201      +918    +13.0
+MIRROR vs parent                      48        -359       519      27/48       91670       92029      -359     +6.0
+----------------------------------------------------------------------------------------------------------------
+[unit-level panel] two seats of the same town/tape averaged into ONE observation first:
+  PRIMARY per tape                    12       +2244      3376       7/12      100096       81608    +18488     +2.0
+                                   seat-swap identical in 10/12 units -> 14 distinct games of 24
+  SECONDARY per (opp,town)           201        +674       705    112/201       85119       84201      +918     +3.0
+                                   seat-swap identical in 96/201 units -> 306 distinct games of 402
+  MIRROR per town                     24        -359       640      14/24       91670       92029      -359     +4.0
+                                   seat-swap identical in 8/24 units -> 40 distinct games of 48
+----------------------------------------------------------------------------------------------------------------
+PRE-REGISTERED RULE (judged per-game, exactly as written):
+   (1) tapes mean d >= +2000                      +2244                  pass
+   (2) tapes paired-positive >= 60% (15/24)       14/24                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +674 +- 527            pass
+   (4) mirror mean >= -SE                         -359 vs -519           pass
+VERDICT: FAIL  (failing: (2) tapes paired-positive >= 60% (15/24))
+================================================================================================================
+appended 6 result(s) to /mnt/d/kaggle/kaggriculture/plansearch/confirm_results.jsonl

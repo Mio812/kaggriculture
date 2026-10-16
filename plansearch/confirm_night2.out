@@ -1,0 +1,39 @@
+===== cand_n2_g79
+CANDIDATE n2_cand_n2_g79   parent vN22a.py md5 a7356c543a72   518 games in 137s (0 parent-cache misses, procs 10)
+PRIMARY new tapes (pooled)            44       -1114      2349      17/44       77815       85377     -7562     +2.0
+   sub: r5-mirror lineage             22       -6179      2478       4/22       65617       75529     -9912     +0.0
+   sub: other lineages                22       +3951      3744      13/22       90013       95225     -5212     +2.0
+CONTINUITY old 12 tapes*              24       -1431      2797       7/24       76627       81608     -4981     +0.0
+SECONDARY publics (val block)        402        +389       748    200/402       79570       84201     -4631    +10.0
+MIRROR vs parent                      48       +4354      1648      32/48      100854       96500     +4354    +16.0
+   (1) primary tapes mean d >= +2000              -1114                  FAIL
+   (2) primary tapes paired-pos >= 60% (27/44)    17/44                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +389 +- 748            pass
+   (4) mirror mean >= -SE                         +4354 vs -1648         pass
+VERDICT: FAIL  (failing: (1) primary tapes mean d >= +2000; (2) primary tapes paired-pos >= 60% (27/44))
+===== cand_n2_g21
+CANDIDATE n2_cand_n2_g21   parent vN22a.py md5 a7356c543a72   518 games in 135s (0 parent-cache misses, procs 10)
+PRIMARY new tapes (pooled)            44       -7568      1748      15/44       80137       85377     -5240     -1.0
+   sub: r5-mirror lineage             22      -13509      2304       2/22       76196       75529      +667     +0.0
+   sub: other lineages                22       -1627      1959      13/22       84077       95225    -11147     -1.0
+CONTINUITY old 12 tapes*              24       +6534      3308      14/24       94367       81608    +12759     +5.0
+SECONDARY publics (val block)        402         +83       718    197/402       82508       84201     -1692     +5.0
+MIRROR vs parent                      48       -1101      1018      18/48       95524       96625     -1101    -12.0
+   (1) primary tapes mean d >= +2000              -7568                  FAIL
+   (2) primary tapes paired-pos >= 60% (27/44)    15/44                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +83 +- 718             pass
+   (4) mirror mean >= -SE                         -1101 vs -1018         FAIL
+VERDICT: FAIL  (failing: (1) primary tapes mean d >= +2000; (2) primary tapes paired-pos >= 60% (27/44); (4) mirror mean >= -SE)
+===== cand_n2_g91
+CANDIDATE n2_cand_n2_g91   parent vN22a.py md5 a7356c543a72   518 games in 140s (0 parent-cache misses, procs 10)
+PRIMARY new tapes (pooled)            44        -648      1970      18/44       78377       85377     -7000     +3.0
+   sub: r5-mirror lineage             22       -8047      2259       4/22       66778       75529     -8751     +0.0
+   sub: other lineages                22       +6750      2363      14/22       89977       95225     -5248     +3.0
+CONTINUITY old 12 tapes*              24       +2080      3876      15/24       71398       81608    -10210     +2.0
+SECONDARY publics (val block)        402       +1051       824    200/402       81837       84201     -2364    +35.0
+MIRROR vs parent                      48       +3904      1563      30/48       97006       93102     +3904    +12.0
+   (1) primary tapes mean d >= +2000              -648                   FAIL
+   (2) primary tapes paired-pos >= 60% (27/44)    18/44                  FAIL
+   (3) publics mean d >= 0 and SE < 1000          +1051 +- 824           pass
+   (4) mirror mean >= -SE                         +3904 vs -1563         pass
+VERDICT: FAIL  (failing: (1) primary tapes mean d >= +2000; (2) primary tapes paired-pos >= 60% (27/44))

@@ -1,0 +1,566 @@
+*I stepped away from this competition for four days. When I came back,
+[the number one I had been dissecting](https://www.kaggle.com/code/destbreso/dissecting-the-top-two)
+sat at rank 13, a submission that has not changed a byte since I left was the
+new number one, and six of the top fifteen were gone from the top thirty
+entirely. Four days. So instead of catching up quietly, I caught up with
+instruments: a full look at how the leaders actually play right now, in week
+four, using the tools this series has been building since the start.*
+
+**The findings, up front.** Each one links to its section:
+
+1. [Half the top-15 was replaced in four days, and the new number one did
+   not change a byte](#s1). Six of the twelve current top submissions
+   played their first game on Aug 22 or 23, eight within three days; rank 3
+   is a one-day-old submission.
+2. [The entire top five plays live](#s2): plan agreement collapses after
+   day 3, and number two varies even its opening. Two weeks ago plan
+   mobility was one agent's trademark; now it is the entry fee.
+3. [The X-ray shows three textures](#s3): the live five go navy, the clade
+   of ranks 6-12 switches whole routes per episode (portfolio behaviour),
+   and ranks 8-9 run a live tail on a fixed opening.
+4. [One unpublished plan holds five seats](#s4), and it matches nothing
+   public. [The genealogy tree](#s5) shows the most-followed public series
+   trailing its own author's fielded agent by a generation.
+5. [Rank 8 is a public plan re-laid on different tiles](#s4), caught only
+   by the position-blind test (0.67 to 0.93).
+6. [Half of everyone's labor is walking](#s7); watering is delegated, the
+   board opens NW, NE, SW in one universal order, and only three agents
+   ever buy the fourth quadrant.
+7. [No rock-paper-scissors in 80 internal duels](#s8), and an inversion:
+   the clone clade wins the internal war 10-4 while ranking below the live
+   five, consistent with one-day-old ratings still climbing. Watch the
+   animated tournament there.
+8. [The rebalance window is a standing regime, not a spike](#s9): tomato
+   beyond its knee 8 to 15 percent of turns every day this week, peaks
+   paying 13x base, harvested by the live five.
+9. [The same instruments turned on myself](#s10): my farm logistics sit at
+   or above the top's bands, my plan is frozen where theirs is live, and my
+   sells barely touch the week's price window.
+10. [The whole ladder, banded by texture](#s11): the derivation finds ONE
+    border near score 950 (an unstable floor below, a scripted continent
+    above), the intuitive elite cut at 2,700 does not exist in texture, and
+    the live tip is a minority no variance criterion can see, led in the
+    corpus by five submissions of the then number one. A worked example of measuring your
+   own gap, with the recipe to do it to your own agent.
+
+**What is in here.** The board, four days apart, with the fallen half drawn
+in. A radiography of the top twelve from 144 fresh episodes, with the same
+X-ray view that started the DNA chapter, one panel per seat. The lineage
+test, everyone against everyone, plus a dated family tree of every named base
+schedule I hold. Per-agent profiles: specialisations and measured
+adaptations. How they work the board. The top-12 against itself, animated.
+And the price window the August 15 rebalance opened, measured in the top's
+own games this week, with its day-by-day trend.
+
+**The instruments, from earlier chapters:** the 30-locus day barcode and the
+X-ray from
+[A DNA Test for Agents](https://www.kaggle.com/code/destbreso/a-dna-test-for-agents),
+the plan-fixity split from
+[Mutants at the top](https://www.kaggle.com/code/destbreso/mutants-at-the-top-genetic-potential-of-a-replay),
+the sweep dynamics from
+[The leaderboard has a fossil record](https://www.kaggle.com/code/destbreso/the-leaderboard-has-a-fossil-record),
+and the rebalance measurement from
+[What 1.32.7 changed, and what it did not](https://www.kaggle.com/code/destbreso/what-1-32-7-changed-and-what-it-did-not).
+Raw episodes come from the ladder API; the wider archive context is
+[georgymamarin's episodes dataset](https://www.kaggle.com/datasets/georgymamarin/kaggriculture-episodes).
+
+Everything below runs from a frozen measurement payload captured 2026-08-23
+on engine 1.32.7 (the freshest episodes reach into Aug 24 UTC), embedded in
+this notebook so the numbers cannot drift from the prose.
+
+<a id="s1"></a>
+
+## 1. The board, four days apart, with the missing half drawn in
+
+[The fossil record chapter](https://www.kaggle.com/code/destbreso/the-leaderboard-has-a-fossil-record)
+measured the field turning over by sweeps, with a half life of about a week.
+Week four obliges. Blue, orange and purple are the three populations the DNA
+test finds below; gray on the right side is everyone else, and gray fading
+out on the left is the part a "current top-15" chart usually hides: the
+former top-15 teams that are no longer there. Rank movements read as FIELD
+turnover, never as one agent beating another across time.
+
+The former number one fell to 20, the king I dissected sits at 13, and six of
+the old top-15 are out of the top thirty entirely. The new number one,
+Ryo Hasegawa, holds the SAME submission he held four days ago: he reached the
+top without changing anything, the field moved around him. He also wrote the
+most useful community post of the week,
+[a measured account of how the rating works](https://www.kaggle.com/competitions/kaggriculture/discussion/736219):
+the final leaderboard is a fresh Bradley-Terry fit over the two weeks of
+games played after the deadline, wins and losses only, which makes every
+picture here a picture of a moving target. Dating it is the point.
+
+And the arrivals are even younger than the slope suggests. Below, the day
+each CURRENT top-12 submission played its first ladder game.
+
+Three of the top five (ranks 1, 2, 5) have been live since before Aug 19, on
+the same submissions. Six of the twelve played their first game on Aug 22
+or 23, eight within the last three days. A board where rank 3 is a one-day-old submission is a board where the
+convergence mechanics from Ryo's post matter more than any historical rating.
+
+*Full disclosure of my own row while I was away building instruments: rank
+606. The band my submissions live in tells the same story from below: of the
+239 opponents the matchmaker gave my pair this window, 63 percent now open
+with literally one identical behaviour, against 46 distinct behaviours five
+days earlier ([how many opponents is a pool of forty?](https://www.kaggle.com/code/destbreso/how-many-opponents-is-a-pool-of-forty)
+asked exactly this question). The monoculture is not just at the top.*
+
+<a id="s2"></a>
+
+## 2. The radiography: who plays live, who plays a script
+
+For each current top-12 submission, twelve recent episodes and three
+measurements: agreement of its 30 day-anchor barcode loci across its own
+episodes (the lineage instrument from
+[A DNA Test for Agents](https://www.kaggle.com/code/destbreso/a-dna-test-for-agents)),
+plan-channel agreement by day window (does it farm the same way twice?), and
+its economy. Sells are excluded from identity on purpose: selling is where
+adaptation lives, so a barcode containing it would measure the weather rather
+than the ancestry.
+
+When [Mutants at the top](https://www.kaggle.com/code/destbreso/mutants-at-the-top-genetic-potential-of-a-replay)
+measured plan fixity two weeks ago, ONE agent on the board was strongly
+plan-mobile, the then number one, and it was the exception. Week four:
+**the entire top five is in that regime**, band agreement 0.18 to 0.34, plan
+agreement after day 3 collapsing toward 0.10. Number two varies even its
+days 0-3 opening, the stretch that
+[nearly the whole field once played identically](https://www.kaggle.com/code/destbreso/everyone-is-playing-the-same-opening).
+The top of this game no longer plays scripts.
+
+<a id="s3"></a>
+
+## 3. The X-ray, one panel per seat
+
+The view that started the DNA chapter, now for every current top seat. One
+row per real episode, one column per turn: green where the episode matches
+its submission's modal action at that turn, amber where only the market
+channel differs, navy where the plan itself (farmer or hands) differs. A
+script with repairs is a green panel with amber columns; a live policy is a
+panel that goes navy as the season ages.
+
+The three populations are three different textures, visible before any
+number:
+
+* **Ranks 1-5 go navy.** The plan itself diverges and stays diverged: by
+  mid-season most of each panel is dark. The onset varies by seat, around
+  day 5 to 9 for ranks 1, 3, 4 and 5, and rank 2's panel breaks up almost
+  from turn 0: it does not even share an opening with itself.
+* **The clade (6, 7, 10, 11, 12) is green with a few solid navy ROWS.**
+  Not noise: in each seat, two or three whole episodes leave the plan
+  entirely from about day 7 and never come back, while the rest repeat one
+  plan with amber sell touches. That is episode-level ROUTE SWITCHING, a
+  portfolio picking a different schedule in some games, which is precisely
+  the architecture the public
+  [V21-R1 portfolio notebook](https://www.kaggle.com/code/boatlee/v21-r1-public-state-route-portfolio)
+  describes: several complete schedules, selected by the episode's public
+  state. The clade is not that notebook's plan, but it is that notebook's
+  ARCHITECTURE.
+* **Ranks 8-9 are a fixed opening with a live tail**: green for the first
+  ten days, then a dense mixed texture where plan and market both vary,
+  the trading layer visibly driving the late game.
+
+<a id="s4"></a>
+
+## 4. The lineage test, everyone against everyone
+
+Fraction of the 30 day-anchor consensus loci two submissions share. One
+matrix is enough here; the position-blind variant (same operations and
+items, coordinates ignored) looks nearly identical on this board, and where
+it does NOT is the interesting part, so it gets its own chart below.
+
+**What the position-blind test adds, and why it exists.** Positional identity
+asks "same actions, same tiles". The blind variant asks "same operations and
+items, wherever they happen on the farm", which is exactly the signature of a
+copied plan re-laid on a different board layout. On this top-12 it changes
+one verdict, and that one is worth the instrument: rank 8's best public
+parent jumps from 0.67 (as an 8C6S variant) to **0.93 against the public
+6C12S_4Q FIRST_YARN route**: the same plan, moved tiles, forking at day 1.
+Everyone else stays where the positional test put them.
+
+<a id="s5"></a>
+
+## 5. The named base schedules: a dated family tree
+
+Every named base schedule I hold, on one tree: the public build's route sets
+as I decoded them earlier, kawashigi and tschinkel consensus, two donor
+streams, the route inside
+[Kaito Fukami's public v25 notebook](https://www.kaggle.com/code/kaitofukami/15-16-strict-future-v25-meta-reset),
+the live 08-23 clade as a new named entry, and the five top singletons. The
+join height is the number of loci shared at the split; the amber tag is the
+in-game day the lineages fork. The ten routes shipped inside the current
+[V21 guard notebook](https://www.kaggle.com/code/mugundhjb/v21-multi-route-agent-sell-divergence-guarder)
+are omitted as leaves because they are byte-identical (1.00) to the
+references already on the tree: the public base has not moved, what evolved
+is the layer above it, and
+[V21-R1](https://www.kaggle.com/code/boatlee/v21-r1-public-state-route-portfolio)
+is worth reading for that layer.
+
+The tree says in one picture what the crawl took a day to establish: the
+public family is one tight clan; kawashigi and tschinkel hang off it where
+their history forks; and then there is a whole right-hand side of leaves
+joining at zero: the five live singletons, the 08-23 clade, and, most
+strikingly, the route inside the newest PUBLIC notebook of the most-followed
+series, which shares no locus with any live top-12 consensus INCLUDING its
+own author's submission. The public trail runs at least one generation
+behind the fielded frontier. How one unpublished plan reaches five seats,
+forks of one artifact, parallel distillation of the same source games, or
+something else, is not a question a barcode can answer, so I will not guess
+here.
+
+<a id="s6"></a>
+
+## 6. How each of them actually plays: specialisations and adaptations
+
+Beyond ancestry: what does each seat DO? Two profile charts, then a card per
+agent. Plants per game by crop, and sell volume by ten-day window.
+
+**The cards.** Specialisation from the streams; adaptations only where the
+measurement supports them.
+
+* **#1 Ryo Hasegawa** (live, unchanged since before Aug 19). The
+  diversified one: wheat backbone, strawberry, milk, wool, melon, and a
+  steady tomato trickle. Opening fixed (plan d0-3 at 1.00), then the plan
+  goes mobile from day 3 on. Adaptation: mid and endgame replanning, the
+  navy half of his X-ray.
+* **#2 Subramanya N** (live, unchanged). The egg specialist: 990 egg units
+  across the crawl and about two geese a game (engine fact: a goose lays
+  daily from day 4, the fastest yield in the game). Adaptation: the only
+  agent whose OPENING varies per episode (0.57 at days 0-3): layouts
+  conditioned on the board from turn 0.
+* **#3 Crop Dusta** (live, current sub one day old). The supply shocker:
+  about 1,900 wheat units a game with the peak in days 10-19, the only
+  mid-game flood on the board, and the biggest hinge harvester (1,316
+  tomato, 2,316 carrot, 853 egg units across its games). Adaptation:
+  scarcity harvesting; the flood is a strategy, who it hurts is a question
+  for another notebook.
+* **#4 MiMi** (live). The expansionist: the only agent buying a third land,
+  wheat-heavy selling, and the highest median bank of the crawl (101.6k).
+* **#5 Arman Tuganbaev** (live, unchanged). The premium-goods lean: most
+  melon planted (25 a game), wool and melon sales above the board's norm,
+  smallest herd of the five.
+* **#6, #7, #10, #11, #12** (the clade). One economy five times: strawberry
+  plus fertilizer plus milk plus wool, no tomato at all, a carrot trickle.
+  Adaptation: episode-level route switching (two or three games per seat
+  run an alternative plan from about day 7, the navy rows in their X-rays)
+  plus timed market touches on the repeating games. Kaito Fukami's copy
+  varies the most (0.68 against 0.80 band agreement), fitting its position
+  as the family's origin.
+* **#8 Izzoudine Mohamed KANTA and #9 Kobe BRYANT** (public family,
+  re-laid-out). The fertilizer industrialists: around 2,700 fertilizer and
+  1,100 wheat units a game, sold in a days 10-29 mountain, herds kept for
+  the fertilizer as much as the produce. Adaptation: a fixed first ten
+  days, then plan AND market vary through the late game, the busiest
+  late-season texture on the board after the top five.
+
+The public chassis documents its own adaptations in code, and it is worth
+reading them there: weed repair, feed guards, mirror detection with
+preemptive selling, and per-family counters, all visible in the
+[V21 notebooks](https://www.kaggle.com/code/boatlee/v21-r1-public-state-route-portfolio).
+What this section measures from streams and what those notebooks say in code
+agree: the layer is where the field is investing.
+
+<a id="s7"></a>
+
+## 7. How they work the board: movement, water, hires, quadrants
+
+Same streams, different questions: where does a unit-turn actually go, who
+does the watering, when do they hire, and in what order does the 10x10 board
+open. The quadrants are an engine concept (`unlocked_quadrants` in the
+observation), so the opening order is read, not inferred.
+
+Reading the board work:
+
+* **Half of everyone's labor is walking.** Work is 40 to 46 percent of
+  unit-turns across the entire top; movement is 46 to 55. The spread is
+  small and nobody escapes it: the clade is the most efficient walker (46
+  percent work), Crop Dusta walks the most (55 percent) and MiMi idles the
+  most (13 percent PASS). At the top of this game, logistics is the tax
+  everyone pays.
+* **Watering is a hands job.** Nine hundred to twelve hundred WATER actions
+  a game, 88 to 100 percent of them by hired hands. Ryo waters the most
+  (1,242 a game); the clade the least (about 950). The farmer's own turns
+  are spent elsewhere.
+* **The board opens in one order: NW, NE around day 6, SW around day 10.**
+  Everyone. The fourth quadrant is the real choice: only MiMi and the
+  fertilizer pair ever buy SE (median day 12), and MiMi is the agent with
+  the highest median bank in the crawl. Three quadrants is the consensus;
+  the fourth is a conviction.
+* **Crop placement is layered, not quadrant-specialised.** Wheat dominates
+  every quadrant's tile-days; strawberry and melon concentrate in the NW
+  home quadrant (planted day 0, before anything unlocks), and the later
+  quadrants fill with wheat plus carrot. The preference is temporal more
+  than spatial: what a quadrant grows is mostly a function of WHEN it
+  opened.
+* **The working day has one pulse.** Hands dissolve every night, so the
+  whole top rehires all season, ramping to eleven or twelve hands a day
+  from day 10; harvest
+  rises through the season as land compounds; and sells stay low until the
+  final third, population after population. The fertilizer pair's spiky
+  sell line and the mid-season mountain are the silhouettes that break the
+  pattern.
+
+<a id="s8"></a>
+
+## 8. Rock, paper, scissors? The top-12 against itself
+
+The crawl caught 80 games where BOTH seats are current top-12 teams, 30 of
+the 66 possible pairs. That is enough to ask the duel question: is there a
+dominance order, an equilibrium, or a cycle (A beats B beats C beats A)?
+Counts are small per pair, so the matrix carries its n and the verdict
+leans on the decisive records only.
+
+**The inversion, drawn.** The one result in this section that deserves its
+own picture: the ladder's order and the internal duels' order disagree, and
+they disagree cleanly. Left, where the three populations sit on the
+leaderboard. Right, who actually beats whom when they meet, with the exact
+binomial p of each aggregate. The clade sits BELOW the live five on the
+board and ABOVE them in the duels, 10-4, including both of its meetings
+with the number one.
+
+Two readings survive that picture, and they make opposite predictions:
+
+* **Noise.** Fourteen clade-live games; a 10-4 has p = 0.18 against a fair
+  coin. If this is the explanation, week five's duels regress to even and
+  the ladder order stands.
+* **A wave still arriving.** The clade's five submissions are one to two
+  days old, ratings start at 600 and converge over days, and the live
+  five's seats were earned against LAST week's field. If this is the
+  explanation, the clade's ratings keep climbing and the board's 6-12 block
+  moves up. The go-live chart in section 1 and the convergence mechanics in
+  [the number one's own write-up](https://www.kaggle.com/competitions/kaggriculture/discussion/736219)
+  make this the reading I lean toward, and it is falsifiable in days.
+
+**The four days replayed in twenty seconds.** The same eighty games as an
+animated tournament: each vertex is a contender (colored by population), and
+every game draws itself in the order it was played, an arc from the winner
+curving into the loser. Vertices grow as they collect wins. Watching it, the
+structure assembles live: Crop Dusta inflating early, the clade arcs arriving
+in the last two days, and the summit trading blows at the top of the circle.
+(If the player does not load, the finished graph is below it.)
+
+The duel structure, with the small-n caveat attached:
+
+* **No cycles of ANY length once evidence is required, and that claim is
+  tested properly.** In a complete tournament, no triangles would imply no
+  cycles at all; this digraph is incomplete (30 of 66 pairs observed), and
+  an incomplete digraph can hide long cycles without a single triangle. So
+  the test is the general one: strongly connected components plus a full
+  simple-cycle census. Under the exact-binomial gate this series used for
+  the openings tournament in
+  [Everyone is playing the same opening](https://www.kaggle.com/code/destbreso/everyone-is-playing-the-same-opening),
+  only the two crushings orient (7-0, 6-0) and the graph is trivially
+  acyclic; requiring merely that a pair met TWICE, eleven edges orient and
+  the graph is still acyclic, at every length.
+* **Taken at face value, the board is one big tangle, and that is what
+  noise looks like.** Count single-game pairs as edges and ten of the
+  twelve fuse into ONE strongly connected component carrying fifteen
+  simple cycles, of lengths three through nine. Every one of those cycles
+  crosses at least one single-game edge (it must: the met-twice graph is
+  acyclic), and the permutation null in the cell above says coin-flipping
+  those single games manufactures about as many. The tangle is the
+  signature of unresolved pairs, not of rock-paper-scissors; the
+  acyclicity is what survives evidence. Week five can promote or demote
+  the claim: the same census on more games is one cell.
+* **Within the live five, the summit is earned.** Ryo edges Subramanya 5-3
+  and Crop Dusta 4-2; Crop Dusta crushes the rest of his schedule (7-0
+  against Arman, 6-0 against Izzoudine, 3-0 against Subramanya). At these
+  counts a 5-3 is a lean, not a law; a 7-0 is a law.
+* **The inversion has its own chart above**: the clade wins both of its
+  population matchups while ranking below the live five, and the two
+  candidate explanations (noise against a wave still converging) are
+  spelled out there with what would falsify each.
+* **No oscillation within the window, one wobble worth watching.** The
+  time-ordered strips show mostly stable verdicts (Arman never takes a
+  game off Crop Dusta in seven tries; Izzoudine never in six). The two
+  summit pairs do move: Ryo took the first three from Subramanya and then
+  they alternated, and Crop Dusta lost three straight to Ryo, won the next
+  two, and dropped the last. That is not an equilibrium cycle, but it is
+  the only place in eighty games where a matchup's answer changed inside
+  the window. Margins run 1k to 36k, so most duels are decided by real
+  distance, not coin flips.
+
+<a id="s9"></a>
+
+## 9. The rebalance window, measured in this week's top games
+
+[What 1.32.7 changed](https://www.kaggle.com/code/destbreso/what-1-32-7-changed-and-what-it-did-not)
+measured the August 15 hinge on carrot, tomato and egg in replayed games and
+found it real but thin. That was my band, ten days ago. Here is the same
+question asked of the top's OWN games: the share of turns the market spends
+beyond each knee, with the highest price the engine actually paid. Melon is
+the control: its curve did not change, and it behaves.
+
+A tomato price of 786 against a base of 60 is the convex branch earning real
+money in real top games, and the teams collecting are precisely the live
+five, with the one-day-old rank 3 collecting most. Melon meanwhile stays a
+fixed 30-unit town appetite;
+[georgymamarin's crop measurements](https://www.kaggle.com/code/georgymamarin/kaggriculture-visualized-what-every-crop-pays)
+make a fair case that smallest market and worst crop are not the same thing,
+which I read as complementary to the control result here.
+
+**And the trend, because a total hides it.** Below left, the same beyond-knee
+share measured day by day across the whole week in MY OWN band's games (414
+full episodes, the population I can sample deepest); below right, the
+monoculture share among my opponents. The window is not a spike that opened
+this week: it is a standing regime, tomato between 8 and 15 percent every
+single day, and the top's level matches it. The partial Aug 24 sample in the
+top's games hints at an egg jump (8.9 percent) that is worth re-measuring
+when the day completes: geese are multiplying.
+
+<a id="s10"></a>
+
+## 10. Measuring your own gap, with me as the worked example
+
+Everything above measured THEM. The same instruments turned on my own two
+live submissions (239 fresh episodes of the same window; a licensed public
+route with my sell layer, base authors credited in the submission messages)
+close the loop, because a radiography of the top is only useful if it tells
+you where YOUR structure differs. Method, reproducible by anyone: crawl
+your own recent episodes, run these same cells over your streams, and read
+your marks against the top's bands. The
+[companion dataset](https://www.kaggle.com/datasets/destbreso/kaggriculture-replay-genomes)
+carries the raw streams and barcodes to compare against.
+
+My own texture, next to theirs. Sub A is the extreme case of the right side
+of the board: not one plan cell differs across twelve games (zero of 8,616),
+and even the market channel barely moves (39 amber cells, all late season),
+because a deterministic sell layer on a fixed route repeats its own
+deviations, so they become the mode. Sub B is a script with repairs, and the
+panel shows what a repair costs: two of the twelve episodes leave the plan
+around day 8 and never come back (once a guard re-times one thing, everything
+after it differs from the mode), the rest carry scattered navy and amber.
+Put beside section 3: my panels belong with the clade's side of the gallery,
+and nothing in them resembles the summit's dark half. That is the gap,
+drawn.
+
+The gap, quantified, and it is not where a week of farming intuition would
+put it:
+
+* **Not the farm.** My sub A holds the highest work share on the whole
+  board (52.6 percent of unit-turns working against the top's 40 to 46),
+  watering, hiring and quadrant order sit inside the top's bands, and both
+  banks (81k, 89k) sit inside the top-12's 74-102k range. The logistics
+  are competitive.
+* **The plan is frozen.** Band agreement 1.00 and 0.80 against the summit's
+  0.18-0.34: my pair sits at the far right of the live-against-script map,
+  in the corner the board's ranks 6-12 occupy, while every seat above them
+  plays live. That is the entry fee the top five paid and I have not.
+* **The window goes uncollected.** Across 239 games one of my submissions
+  sold zero units of carrot, tomato and egg combined, and the other under
+  nine a game, against the three goods whose convex price branch pays
+  up to 13x base in this week's top games, harvested by the live five. A
+  schedule written before the price existed cannot collect it; section 9
+  is the price list of exactly this gap.
+* **How to do this to yourself:** pull your own last dozen episodes per
+  submission, run this notebook's cells over your streams (the payload
+  schema is inside; the dataset carries the comparison rows), and read
+  your stars against the bands. The three questions that locate a gap:
+  does your plan vary when the board does, do your sells touch what the
+  week's market pays, and where do your unit-turns actually go.
+
+<a id="s11"></a>
+
+## 11. The texture down the whole ladder, and where the bands really are
+
+Section 3 X-rayed twelve agents. This section asks the same question of the
+ENTIRE ladder: does the green/amber/navy texture change as you descend, and
+where are the real boundaries? The intuitive zoning (novice, middle,
+elite) is exactly the kind of thing that should be derived rather than
+assumed, so here the bands come from the data: a changepoint search on
+ladder score minimising the within-band variance of the navy share, with
+the number of bands chosen by the elbow of the explained-variance curve.
+
+The data is
+[georgymamarin's episodes dataset](https://www.kaggle.com/datasets/georgymamarin/kaggriculture-episodes)
+(local copy of 2026-08-14, so this describes the ladder's standing
+structure, not this week's board): 3,055 submissions carry four or more
+episodes and a score; 2,089 of them have enough stored replays for the
+X-ray, five episodes each at most. Coverage is priority-based in that
+crawl, so read this as the measurable slice of the ladder, not a census.
+
+The search was free to place cuts anywhere, including at the intuitive 1,500
+and 2,700. It declined both: one boundary near **950** explains 17 percent
+of the texture variance, and every further cut adds two points or less. The
+texture of this ladder has exactly one hard border, and it is near the
+bottom.
+
+Two mechanisms are visible before any reading: the floor band's divergence
+grows through the season with a daily SAWTOOTH, dipping at every day
+boundary: that is the hour-1 resynchronisation anchor the DNA chapter
+measured on individuals, here at population scale. And the floor's exemplar
+says what its navy IS: green until turn ~410, then chaos that never
+recovers.
+
+Reading the three zones, one derived and one the derivation cannot see:
+
+* **Below ~950: the unstable floor.** A third of these panels is navy, and
+  honesty requires saying what that navy IS: an agent that crashes, times
+  out, or acts randomly also differs from its own mode. Dying is a way of
+  being non-deterministic. This band's aliveness is instability, not
+  adaptation, and the score says so: it loses.
+* **Above ~950: a single scripted continent.** The MEDIAN navy share is
+  0.002 at every altitude: from 1,000 to 3,000, the typical agent repeats
+  its plan essentially perfectly, and sell-only variation (amber) stays
+  near 2 percent everywhere. The intuitive elite boundary at 2,700 does not
+  exist in texture: a median top submission plays exactly as scripted as a
+  median 1,500 one.
+* **The tip is a minority the variance cannot see.** The p90 bottoms out
+  at the 2,400 threshold (the most scripted belt on the whole ladder) and
+  then climbs to 0.50 by 2,900 while the mean doubles and the median never
+  moves: a minority of top agents chooses to be alive among a
+  majority of scripts. In this 08-14 corpus that minority is led by five
+  submissions of the then number one (navy 0.32 to 0.45): the same
+  plan-mobility that
+  [Mutants at the top](https://www.kaggle.com/code/destbreso/mutants-at-the-top-genetic-potential-of-a-replay)
+  measured on him directly, reproduced here from a corpus that shares
+  nothing with that measurement. A changepoint criterion over two thousand
+  submissions cannot devote a band to a few dozen agents, which is exactly
+  why section 2's direct crawl of the current twelve was necessary: by week
+  four, that minority had become the entire top five.
+
+## What I take from week four
+
+* **The top no longer plays scripts.** Five private live policies hold the
+  first five seats, their X-rays go navy by mid-season, and the one that
+  varies its own opening holds seat two. Two weeks ago plan mobility was one
+  agent's trademark; it is now the entry fee.
+* **The current top is days old.** Six of the twelve submissions played
+  their first game on Aug 22 or 23, eight within three days. Rank 3 is a
+  one-day-old submission. Reading this board without dating it is how you
+  end up studying ghosts.
+* **The public frontier trails the fielded one.** The most-followed public
+  series' newest route matches nothing on the live board, its author's seat
+  included, while one unpublished plan sits on five seats at once. If you
+  build from public notebooks, you build from the previous generation, which
+  is worth knowing before you copy one.
+* **The layer became the product.** The clade adapts only its market channel
+  at repeated moments; ranks 8-9 run industrial trading over fixed farms;
+  the V21 notebooks ship mirror preemption and per-family counters in the
+  open. Exactly what the execution literature says should happen.
+* **The ladder's texture has exactly one border, and it is not where
+  intuition puts it.** One derived cut near 950 separates broken from
+  scripted; above it the median agent plays identically from 1,000 to
+  3,000, and being alive is a choice a minority makes at the very top.
+* **The rebalance window is a regime, not a spike.** Tomato spends 8 to 15
+  percent of turns beyond its knee every day of the week, in my band and at
+  the top alike, with peaks paying 13x base. A fixed schedule written before
+  the price existed cannot collect it, which is the cleanest one-line
+  argument for why the top looks like it does.
+* **And all of it is dated.** The half life of this field is a week, and the
+  final evaluation is a fresh Bradley-Terry over the two post-deadline weeks
+  (per the current number one's own write-up). Week four's picture will not
+  be week five's; that is not a caveat, it is the finding.
+
+*Method notes: 12 recent episodes per submission, 110 distinct top episodes
+plus 414 of my own band's for the trend, engine 1.32.7, capture 2026-08-23
+reaching into Aug 24 UTC. Plan-channel identity only, sells excluded from
+ancestry by construction. Turn-level knee shares are not comparable to my
+earlier episode-level crossing rates; both are true on their own
+populations. The frozen payload is inside this notebook, so every figure
+reproduces from a fork with no inputs attached; the attached
+[replay-genomes dataset](https://www.kaggle.com/datasets/destbreso/kaggriculture-replay-genomes)
+carries the 08-23 capture's raw both-seat streams and barcodes (v7), so
+the measurements themselves recompute from public rows. If you run this radiography
+on week five, or catch a number that does not survive contact with your own
+measurements, I would genuinely like to see it.*
+

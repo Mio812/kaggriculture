@@ -1,0 +1,18 @@
+R2  候选 = vN30a {'fert_val_cap': 30, 'fert_val_cap_crops': 'MELON,TOMATO'}
+对手            变体                                  我方均钱      对手均钱       Δ钱差 |        Δ差vs父     配对正      胜
+v_pk58.py     parent vN22a                       86240    100741    -14501 |      +0±0       0/36   3/36
+v48_agent.py  parent vN22a                       96611    106194     -9583 |      +0±0       0/36   4/36
+v_ik.py       parent vN22a                       90483    106681    -16199 |      +0±0       0/36   3/36
+  合计          parent vN22a                                                                               +0±0       0/108
+v_pk58.py     {"fert_val_cap": 30, "fert_val     83361     99525    -16165 |   -1664±1002   13/36   2/36
+v48_agent.py  {"fert_val_cap": 30, "fert_val     92865    103738    -10874 |   -1291±1117   10/36   2/36
+v_ik.py       {"fert_val_cap": 30, "fert_val     86020    103171    -17150 |    -952±995    14/36   1/36
+  合计          {"fert_val_cap": 30, "fert_val                                                          -1302±595    37/108
+v_pk58.py     {"fert_val_cap": 15, "fert_val     86303    100323    -14020 |    +481±1365   14/36   5/36
+v48_agent.py  {"fert_val_cap": 15, "fert_val     94630    105192    -10563 |    -980±1131   13/36   5/36
+v_ik.py       {"fert_val_cap": 15, "fert_val     88370    103515    -15145 |   +1054±930    23/36   3/36
+  合计          {"fert_val_cap": 15, "fert_val                                                           +185±666    50/108
+v_pk58.py     {"fert_val_cap": 30, "fert_val     83352     99522    -16171 |   -1670±1001   13/36   2/36
+v48_agent.py  {"fert_val_cap": 30, "fert_val     92889    103765    -10876 |   -1293±1117    6/36   2/36
+v_ik.py       {"fert_val_cap": 30, "fert_val     85982    103169    -17187 |    -988±993     8/36   1/36
+  合计          {"fert_val_cap": 30, "fert_val                                                          -1317±595    27/108

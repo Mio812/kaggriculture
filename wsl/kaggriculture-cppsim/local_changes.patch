@@ -1,0 +1,205 @@
+diff --git a/python/kagsim.cpp b/python/kagsim.cpp
+index 6b61e6b..4bf0bdc 100644
+--- a/python/kagsim.cpp
++++ b/python/kagsim.cpp
+@@ -40,6 +40,12 @@ static const std::unordered_map<std::string, uint8_t> MOPI = {
+     {"HIRE", 1}, {"BUY_LAND", 2}, {"BUY_SEED", 3}, {"BUY_PRODUCT", 4},
+     {"BUY_ANIMAL", 5}, {"SELL", 6}};
+ 
++// 0903: 真引擎接受字符串数量(如 ['PICKUP','WHEAT','4']); kagsim 原来 cast<long> 失败回落 1/0 ⇒ 3/19 天梯回放不能逐位重放
++static long to_long_arg(const py::handle& x) {
++    try { return x.cast<long>(); } catch (...) {}
++    try { std::string t = py::str(x).cast<std::string>(); size_t a = t.find_first_not_of(" 	"); if (a == std::string::npos) throw 0; return static_cast<long>(std::stod(t.substr(a))); } catch (...) {}
++    throw std::runtime_error("bad numeric arg");
++}
+ static UnitAction conv_unit(const py::handle& h) {
+     UnitAction u;                       // defaults to PASS
+     if (!py::isinstance<py::list>(h)) return u;
+@@ -52,7 +58,7 @@ static UnitAction conv_unit(const py::handle& h) {
+         u.arg = (ii == ITI.end()) ? 255 : ii->second;
+     }
+     if (v.size() >= 3) {
+-        try { u.n = static_cast<int16_t>(v[2].cast<long>()); }
++        try { u.n = static_cast<int16_t>(to_long_arg(v[2])); }
+         catch (...) { u.n = 1; }
+     }
+     return u;
+@@ -73,7 +79,7 @@ static Order conv_order(const py::handle& h) {
+     o.op = it->second;
+     auto ii = ITI.find(py::str(v[1]).cast<std::string>());
+     o.item = (ii == ITI.end()) ? 255 : ii->second;
+-    try { o.n = static_cast<int32_t>(v[2].cast<long>()); }
++    try { o.n = static_cast<int32_t>(to_long_arg(v[2])); }
+     catch (...) { o.n = 0; if (o.n == 0) o.op = 0; }
+     return o;
+ }
+@@ -223,6 +229,10 @@ struct Game {
+         for (int i = 0; i < N_ITEMS; ++i) { disc += f.discarded[i]; sold += f.sold_units[i]; }
+         t["shed_discarded_units"] = disc;
+         t["sold_units"] = sold;
++        static const char* NM[] = {"WHEAT","CARROT","TOMATO","STRAWBERRY","MELON","EGG","MILK","WOOL","FERTILIZER"};
++        py::dict ps, pp, pd;
++        for (int i = 0; i < N_ITEMS && i < 9; ++i) { ps[NM[i]] = f.sold_units[i]; pp[NM[i]] = f.produced[i]; pd[NM[i]] = f.discarded[i]; }
++        t["sold_by_item"] = ps; t["produced_by_item"] = pp; t["discarded_by_item"] = pd;
+         return t;
+     }
+     explicit Game(uint64_t seed, int steps = 720) {
+@@ -284,6 +294,96 @@ struct Game {
+     void step(const py::handle& a, const py::handle& b) {
+         sim.step(conv_action(a), conv_action(b));
+     }
++
++    // ---- set_state: observe() 的逆 --------------------------------------------
++    static int item_id(const std::string& n) {
++        for (int i = 0; i < 12; ++i) if (n == ITEM_NAMES[i]) return i;
++        return -1;
++    }
++    static int shop_id(const std::string& n) {
++        for (int i = 0; i < 8; ++i) if (n == SHOP_NAMES[i]) return i;
++        return -1;
++    }
++    void deser_tile(Tile& t, const py::handle& h) {
++        t = Tile{};
++        if (h.is_none()) { t.kind = T_EMPTY; return; }
++        if (py::isinstance<py::str>(h)) {
++            std::string k = h.cast<std::string>();
++            t.kind = (k == "LOCKED") ? T_LOCKED : (k == "WEED" ? T_WEED : T_EMPTY);
++            return;
++        }
++        py::dict d = h.cast<py::dict>();
++        std::string k = d.contains("kind") ? d["kind"].cast<std::string>() : std::string("EMPTY");
++        if (k == "PLANT") {
++            t.kind = T_PLANT;
++            int id = item_id(d["crop"].cast<std::string>()); t.what = (uint8_t)(id < 0 ? 0 : id);
++            t.planted_day = (int16_t)d["planted_day"].cast<int>();
++            t.watered_today = d["watered_today"].cast<bool>();
++            t.consecutive_dry = (int8_t)d["consecutive_unwatered"].cast<int>();
++            t.yield_units = (int8_t)d["yield_units"].cast<int>();
++            t.max_lifespan_step = d["max_lifespan_step"].cast<int>();
++            t.fertilized_until_day = (int16_t)d["fertilized_until_day"].cast<int>();
++        } else if (k == "COOP" || k == "PASTURE") {
++            t.kind = (k == "COOP") ? T_COOP : T_PASTURE;
++            if (d.contains("animal")) {
++                t.has_animal = true;
++                int id = item_id(d["animal"].cast<std::string>()); t.what = (uint8_t)(id < 0 ? 0 : id);
++                t.planted_day = (int16_t)d["placed_day"].cast<int>();
++                t.yield_units = (int8_t)d["yield_units"].cast<int>();
++                t.consecutive_dry = (int8_t)d["consecutive_unfed"].cast<int>();
++                t.fed_today = d["fed_today"].cast<bool>();
++                t.cared_today = d["cared_today"].cast<bool>();
++                t.fertilizer_available = d["fertilizer_available"].cast<bool>();
++                t.pending_care_bonus = (int8_t)d["pending_care_bonus"].cast<int>();
++            }
++        } else if (k == "WEED") { t.kind = T_WEED; }
++        else if (k == "LOCKED") { t.kind = T_LOCKED; }
++        else { t.kind = T_EMPTY; }
++    }
++    void deser_farm(Farm& f, const py::dict& d, int bs) {
++        f.money = d["money"].cast<double>();
++        f.hires_today = d.contains("hires_today") ? d["hires_today"].cast<int>() : 0;
++        py::list tiles = d["tiles"];
++        for (int y = 0; y < bs; ++y) { py::list row = tiles[y]; for (int x = 0; x < bs; ++x) deser_tile(f.tiles[y][x], row[x]); }
++        if (d.contains("unlocked_quadrants")) f.n_quadrants = (int)py::len(d["unlocked_quadrants"]);
++        py::list fm = d["farmer"]; f.pos_x[0] = (int8_t)fm[0].cast<int>(); f.pos_y[0] = (int8_t)fm[1].cast<int>();
++        py::list hands = d["hands"]; int n = (int)py::len(hands);
++        for (int i = 0; i < n && i + 1 < MAX_UNITS; ++i) { py::list h = hands[i]; f.pos_x[i + 1] = (int8_t)h[0].cast<int>(); f.pos_y[i + 1] = (int8_t)h[1].cast<int>(); }
++        f.n_units = 1 + n;
++        for (int u = 0; u < MAX_UNITS; ++u) f.inv_clear(u);
++        for (int i = 0; i < N_ITEMS; ++i) { f.shed[i] = 0; }
++        f.shed_total = 0;
++        for (int i = 0; i < N_CROPS; ++i) f.seeds[i] = 0;
++    }
++    void deser_private(Farm& f, const py::dict& priv) {
++        py::dict shed = priv["shed"]; f.shed_total = 0;
++        for (auto kv : shed) { int id = item_id(kv.first.cast<std::string>()); if (id >= 0) { f.shed[id] = (int16_t)kv.second.cast<int>(); f.shed_total += f.shed[id]; } }
++        py::dict seeds = priv["seeds"];
++        for (auto kv : seeds) { int id = item_id(kv.first.cast<std::string>()); if (id >= 0 && id < N_CROPS) f.seeds[id] = (int16_t)kv.second.cast<int>(); }
++        py::list invs = priv["inventories"]; int n = (int)py::len(invs);
++        for (int u = 0; u < n && u < MAX_UNITS; ++u) {
++            f.inv_clear(u); py::dict inv = invs[u];
++            for (auto kv : inv) { int id = item_id(kv.first.cast<std::string>()); int q = kv.second.cast<int>(); if (id >= 0 && q > 0) f.inv_add(u, id, q); }   // dict 顺序 = 插入顺序 => inv_keys 复原
++        }
++    }
++    void set_state(const py::dict& o, int player, uint64_t seed_hint, const py::object& opp_private) {
++        sim.cfg.seed = seed_hint;
++        State& st = sim.st;
++        st.step = o["step"].cast<int>(); st.day = o["day"].cast<int>(); st.hour = o["hour"].cast<int>(); st.done = false;
++        py::dict mk = o["market"]; py::dict inv = mk["inventory"];
++        py::dict prc = mk["prices"];
++        for (int i = 0; i < N_PRODUCTS; ++i) {
++            if (inv.contains(ITEM_NAMES[i])) st.market.inventory[i] = inv[ITEM_NAMES[i]].cast<int>();
++            if (prc.contains(ITEM_NAMES[i])) st.market.prices[i] = prc[ITEM_NAMES[i]].cast<int>();   // 直接复制观测价, 不调私有 refresh_prices()
++        }
++        py::list shops = o["town"]["unlocked_shops"]; st.n_shops = 0;
++        for (size_t i = 0; i < py::len(shops) && st.n_shops < MAX_SHOP_INSTANCES; ++i) { int id = shop_id(shops[i].cast<std::string>()); if (id >= 0) st.shops[st.n_shops++] = (uint8_t)id; }
++        py::list farms = o["farms"];
++        for (int p = 0; p < 2; ++p) deser_farm(st.farms[p], farms[p].cast<py::dict>(), sim.cfg.board_size);
++        deser_private(st.farms[player], o["private"].cast<py::dict>());
++        if (!opp_private.is_none()) deser_private(st.farms[1 - player], opp_private.cast<py::dict>());
++    }
++
+     bool done() const { return sim.st.done; }
+     double reward(int p) const { return sim.reward(p); }
+     int step_count() const { return sim.st.step; }
+@@ -364,12 +464,21 @@ PYBIND11_MODULE(kagsim, m) {
+           py::arg("jobs"), py::arg("steps") = 720, py::arg("threads") = 0,
+           "Play many episodes. threads=0 uses every core; 1 forces the "
+           "sequential path. Results are identical either way.");
++    m.def("set_fixed_shops", [](bool on) { g_fixed_shops = on; }, py::arg("on"), "A/B measurement: draw shops from an independent RNG stream (default off = bit-exact).");
++    m.def("get_fixed_shops", []() { return g_fixed_shops; });
++    m.def("set_shop_schedule", [](const std::vector<std::string>& names) {
++        static const char* NM[] = {"BAKERY", "BRUNCH_SPOT", "FARMERS_MARKET", "ICE_CREAM_SHOP", "PET_CAFE", "PIZZA_SHOP", "SMOOTHIE_SHOP", "YARN_STORE"};
++        g_shop_schedule.clear();
++        for (const auto& n : names) { int id = -1; for (int i = 0; i < 8; ++i) if (n == NM[i]) id = i; if (id < 0) throw std::runtime_error("bad shop " + n); g_shop_schedule.push_back(static_cast<uint8_t>(id)); }
++    }, py::arg("names"), "Fix the town shop unlock sequence (list of shop names); RNG draws still consumed. Empty list clears.");
+     py::class_<Game>(m, "Game")
+         .def(py::init<uint64_t, int>(), py::arg("seed"),
+              py::arg("steps") = 720)
+         .def("observe", &Game::observe, py::arg("player"),
+              "The observation dict the real interpreter hands this seat "
+              "at the current step.")
++        .def("set_state", &Game::set_state, py::arg("obs"), py::arg("player"), py::arg("seed_hint") = 0, py::arg("opp_private") = py::none(),
++             "observe() 的逆: 从观测重建局面(我方精确; 对手 shed/seeds/背包不可见, 可用 opp_private 覆盖)")
+         .def("step", &Game::step, py::arg("action_a"), py::arg("action_b"),
+              "Advance one turn with raw action dicts "
+              "({farmer, hands, market}).")
+diff --git a/sim/sim.hpp b/sim/sim.hpp
+index 8bce2a4..a1b0012 100644
+--- a/sim/sim.hpp
++++ b/sim/sim.hpp
+@@ -6,6 +6,7 @@
+ #pragma once
+ #include <cmath>
+ #include <cstdint>
++#include <vector>
+ #include <cstring>
+ #include <algorithm>
+ #include <array>
+@@ -118,6 +119,10 @@ inline int market_price(int item, int inv) {
+ }
+ 
+ // ---------------------------------------------------------------- shops / town
++// A/B 测量用: 店抽签改用独立 RNG 流(默认关, 关时与真引擎逐位一致). 开时同 seed 的店序列与农场动作无关.
++inline bool g_fixed_shops = false;
++// 0904: 按给定商店序列固定(两侧公平对照同一座城; 仍消耗与真引擎相同的 RNG 抽签, 只覆盖结果)
++inline std::vector<uint8_t> g_shop_schedule;
+ enum ShopId : uint8_t {
+     SHOP_BAKERY = 0, SHOP_BRUNCH_SPOT, SHOP_FARMERS_MARKET, SHOP_ICE_CREAM_SHOP,
+     SHOP_PET_CAFE, SHOP_PIZZA_SHOP, SHOP_SMOOTHIE_SHOP, SHOP_YARN_STORE, N_SHOPS
+@@ -730,7 +735,15 @@ private:
+         }
+         int next_day = day + 1;
+         if (next_day > 0 && next_day % cfg.shop_unlock_interval == 0 && st.n_shops < MAX_SHOP_INSTANCES)
+-            st.shops[st.n_shops++] = static_cast<uint8_t>(rng.choice_index(N_SHOPS));
++        {
++            if (g_fixed_shops) {
++                PyRandom r2(((cfg.seed * 1000003ull) ^ static_cast<uint64_t>(day)) + 0x9E3779B97F4A7C15ull);
++                st.shops[st.n_shops++] = static_cast<uint8_t>(r2.choice_index(N_SHOPS));
++            } else {
++                st.shops[st.n_shops++] = static_cast<uint8_t>(rng.choice_index(N_SHOPS));
++            }
++            if (!g_shop_schedule.empty() && st.n_shops - 1 < static_cast<int>(g_shop_schedule.size())) st.shops[st.n_shops - 1] = g_shop_schedule[st.n_shops - 1];
++        }
+     }
+ 
+     void daily_refresh_plants(Farm& f, int day) {

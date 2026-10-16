@@ -1,0 +1,5 @@
+[
+ {"name": "H0_vN22a_base", "agent": "vN22a.py", "P": {}},
+ {"name": "H1_vN22a_harv065", "agent": "vN22a.py", "P": {"harv_part_k": 0.65}},
+ {"name": "H2_vN22a_harv080", "agent": "vN22a.py", "P": {"harv_part_k": 0.8}}
+]

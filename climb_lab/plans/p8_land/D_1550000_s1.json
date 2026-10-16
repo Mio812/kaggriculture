@@ -1,0 +1,1972 @@
+{
+ "schema": "mpc_plan_v1",
+ "meta": {
+  "source": "self-run P0",
+  "agent": "vN22a.py",
+  "key": "D_1550000_s1",
+  "seed": 1550000,
+  "player": 1,
+  "granularity": "day",
+  "basis": "issued",
+  "plant_basis": "stock",
+  "snapshot_at": "plant/herd/seeds@next-day-h0, hands@h23-pre",
+  "final_money": 130591.0,
+  "opp_money": 130591.0
+ },
+ "days": [
+  {
+   "day": 0,
+   "sell": {},
+   "sell_cap": {},
+   "plant": {
+    "STRAWBERRY": 0,
+    "MELON": 12,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 0,
+    "MELON": 12,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 2,
+    "SHEEP": 2,
+    "GOOSE": 0
+   },
+   "hands": 7,
+   "buy": {
+    "WHEAT": 3
+   },
+   "land": null
+  },
+  {
+   "day": 1,
+   "sell": {
+    "FERTILIZER": [
+     [
+      6,
+      9,
+      4
+     ]
+    ]
+   },
+   "sell_cap": {
+    "FERTILIZER": 4
+   },
+   "plant": {
+    "STRAWBERRY": 0,
+    "MELON": 12,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 0,
+    "MELON": 12,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 2,
+    "SHEEP": 2,
+    "GOOSE": 0
+   },
+   "hands": 7,
+   "buy": {
+    "WHEAT": 2
+   },
+   "land": null
+  },
+  {
+   "day": 2,
+   "sell": {
+    "FERTILIZER": [
+     [
+      17,
+      20,
+      4
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      18,
+      1
+     ]
+    ]
+   },
+   "sell_cap": {
+    "FERTILIZER": 4,
+    "WHEAT": 1
+   },
+   "plant": {
+    "STRAWBERRY": 0,
+    "MELON": 12,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 0,
+    "MELON": 12,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 2,
+    "SHEEP": 2,
+    "GOOSE": 0
+   },
+   "hands": 7,
+   "buy": {
+    "WHEAT": 10
+   },
+   "land": null
+  },
+  {
+   "day": 3,
+   "sell": {
+    "FERTILIZER": [
+     [
+      16,
+      19,
+      3
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      18,
+      12
+     ]
+    ]
+   },
+   "sell_cap": {
+    "FERTILIZER": 3,
+    "WHEAT": 12
+   },
+   "plant": {
+    "STRAWBERRY": 2,
+    "MELON": 12,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 1,
+    "MELON": 12,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 3,
+    "SHEEP": 2,
+    "GOOSE": 1
+   },
+   "hands": 7,
+   "buy": {
+    "WHEAT": 2
+   },
+   "land": null
+  },
+  {
+   "day": 4,
+   "sell": {
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      6
+     ]
+    ]
+   },
+   "sell_cap": {
+    "FERTILIZER": 6
+   },
+   "plant": {
+    "STRAWBERRY": 5,
+    "MELON": 12,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 5,
+    "MELON": 12,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 3,
+    "SHEEP": 2,
+    "GOOSE": 1
+   },
+   "hands": 7,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 5,
+   "sell": {
+    "FERTILIZER": [
+     [
+      6,
+      18,
+      5
+     ]
+    ]
+   },
+   "sell_cap": {
+    "FERTILIZER": 5
+   },
+   "plant": {
+    "STRAWBERRY": 5,
+    "MELON": 12,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 5,
+    "MELON": 12,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 4,
+    "SHEEP": 2,
+    "GOOSE": 1
+   },
+   "hands": 9,
+   "buy": {
+    "WHEAT": 5
+   },
+   "land": "NE"
+  },
+  {
+   "day": 6,
+   "sell": {
+    "WOOL": [
+     [
+      5,
+      9,
+      10
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      6
+     ]
+    ]
+   },
+   "sell_cap": {
+    "WOOL": 10,
+    "FERTILIZER": 6
+   },
+   "plant": {
+    "STRAWBERRY": 14,
+    "MELON": 15,
+    "WHEAT": 5,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 14,
+    "MELON": 13,
+    "WHEAT": 3,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 2,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 4,
+    "SHEEP": 2,
+    "GOOSE": 1
+   },
+   "hands": 9,
+   "buy": {
+    "WHEAT": 6
+   },
+   "land": null
+  },
+  {
+   "day": 7,
+   "sell": {
+    "EGG": [
+     [
+      21,
+      21,
+      4
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      20,
+      7
+     ]
+    ]
+   },
+   "sell_cap": {
+    "EGG": 4,
+    "FERTILIZER": 7
+   },
+   "plant": {
+    "STRAWBERRY": 17,
+    "MELON": 18,
+    "WHEAT": 5,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 15,
+    "MELON": 16,
+    "WHEAT": 5,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 2,
+    "MELON": 2,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 4,
+    "SHEEP": 2,
+    "GOOSE": 1
+   },
+   "hands": 9,
+   "buy": {
+    "WHEAT": 7
+   },
+   "land": null
+  },
+  {
+   "day": 8,
+   "sell": {
+    "MILK": [
+     [
+      3,
+      5,
+      12
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      17,
+      23,
+      10
+     ]
+    ]
+   },
+   "sell_cap": {
+    "MILK": 12,
+    "EGG": 2,
+    "FERTILIZER": 10
+   },
+   "plant": {
+    "STRAWBERRY": 17,
+    "MELON": 18,
+    "WHEAT": 5,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 17,
+    "MELON": 18,
+    "WHEAT": 5,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 4,
+    "SHEEP": 3,
+    "GOOSE": 1
+   },
+   "hands": 9,
+   "buy": {
+    "WHEAT": 9
+   },
+   "land": "SW"
+  },
+  {
+   "day": 9,
+   "sell": {
+    "WOOL": [
+     [
+      7,
+      22,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      20,
+      20,
+      2
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      20,
+      23,
+      5
+     ]
+    ]
+   },
+   "sell_cap": {
+    "WOOL": 8,
+    "EGG": 2,
+    "FERTILIZER": 5
+   },
+   "plant": {
+    "STRAWBERRY": 28,
+    "MELON": 18,
+    "WHEAT": 16,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 24,
+    "MELON": 18,
+    "WHEAT": 8,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 4,
+    "MELON": 0,
+    "WHEAT": 8,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 4,
+    "SHEEP": 3,
+    "GOOSE": 1
+   },
+   "hands": 9,
+   "buy": {
+    "WHEAT": 15
+   },
+   "land": null
+  },
+  {
+   "day": 10,
+   "sell": {
+    "MILK": [
+     [
+      7,
+      21,
+      6
+     ]
+    ],
+    "MELON": [
+     [
+      10,
+      23,
+      55
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      21,
+      4
+     ]
+    ]
+   },
+   "sell_cap": {
+    "MILK": 6,
+    "MELON": 55,
+    "FERTILIZER": 4
+   },
+   "plant": {
+    "STRAWBERRY": 32,
+    "MELON": 6,
+    "WHEAT": 23,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 32,
+    "MELON": 6,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 16,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 8,
+    "SHEEP": 3,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 7
+   },
+   "land": null
+  },
+  {
+   "day": 11,
+   "sell": {
+    "EGG": [
+     [
+      21,
+      21,
+      4
+     ]
+    ],
+    "MELON": [
+     [
+      0,
+      0,
+      5
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      21,
+      11
+     ]
+    ]
+   },
+   "sell_cap": {
+    "EGG": 4,
+    "MELON": 5,
+    "FERTILIZER": 11
+   },
+   "plant": {
+    "STRAWBERRY": 32,
+    "MELON": 6,
+    "WHEAT": 22,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 32,
+    "MELON": 6,
+    "WHEAT": 20,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 3,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 11
+   },
+   "land": null
+  },
+  {
+   "day": 12,
+   "sell": {
+    "MILK": [
+     [
+      4,
+      19,
+      11
+     ]
+    ],
+    "WOOL": [
+     [
+      11,
+      13,
+      8
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      19,
+      5
+     ]
+    ]
+   },
+   "sell_cap": {
+    "MILK": 11,
+    "WOOL": 8,
+    "FERTILIZER": 5
+   },
+   "plant": {
+    "STRAWBERRY": 34,
+    "MELON": 6,
+    "WHEAT": 19,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 32,
+    "MELON": 6,
+    "WHEAT": 18,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 2,
+    "MELON": 0,
+    "WHEAT": 1,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 13
+   },
+   "land": null
+  },
+  {
+   "day": 13,
+   "sell": {
+    "EGG": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "sell_cap": {
+    "EGG": 1,
+    "FERTILIZER": 1
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 6,
+    "WHEAT": 14,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 38,
+    "MELON": 6,
+    "WHEAT": 14,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 2,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 15
+   },
+   "land": null
+  },
+  {
+   "day": 14,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      21,
+      4
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      21,
+      10
+     ]
+    ],
+    "WOOL": [
+     [
+      3,
+      3,
+      6
+     ]
+    ],
+    "EGG": [
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      17
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      13
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 4,
+    "MILK": 10,
+    "WOOL": 6,
+    "EGG": 2,
+    "FERTILIZER": 17,
+    "WHEAT": 13
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 6,
+    "WHEAT": 12,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 40,
+    "MELON": 6,
+    "WHEAT": 9,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 3,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 15,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      0,
+      6
+     ]
+    ],
+    "WOOL": [
+     [
+      8,
+      15,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      4
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 6,
+    "WOOL": 8,
+    "EGG": 2,
+    "FERTILIZER": 4
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 6,
+    "WHEAT": 13,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 40,
+    "MELON": 6,
+    "WHEAT": 11,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 5
+   },
+   "land": null
+  },
+  {
+   "day": 16,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      23,
+      15
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      23,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "MELON": [
+     [
+      19,
+      19,
+      5
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      21
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      11
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 15,
+    "MILK": 8,
+    "EGG": 2,
+    "MELON": 5,
+    "FERTILIZER": 21,
+    "WHEAT": 11
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 5,
+    "WHEAT": 15,
+    "TOMATO": 0
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 40,
+    "MELON": 5,
+    "WHEAT": 13,
+    "TOMATO": 0
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {},
+   "land": null
+  },
+  {
+   "day": 17,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      0,
+      12
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "WOOL": [
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "EGG": [
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "MELON": [
+     [
+      15,
+      15,
+      8
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      0,
+      11
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      18,
+      6
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 12,
+    "MILK": 3,
+    "WOOL": 3,
+    "EGG": 2,
+    "MELON": 8,
+    "FERTILIZER": 11,
+    "WHEAT": 6
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 2,
+    "WHEAT": 13,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 40,
+    "MELON": 2,
+    "WHEAT": 13,
+    "TOMATO": 3
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 0,
+    "TOMATO": 2
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 1
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  },
+  {
+   "day": 18,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      18,
+      10
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      12,
+      24
+     ]
+    ],
+    "WOOL": [
+     [
+      6,
+      8,
+      9
+     ]
+    ],
+    "MELON": [
+     [
+      0,
+      0,
+      5
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      22,
+      10
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      12
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 10,
+    "MILK": 24,
+    "WOOL": 9,
+    "MELON": 5,
+    "FERTILIZER": 10,
+    "WHEAT": 12
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 1,
+    "WHEAT": 12,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 40,
+    "MELON": 1,
+    "WHEAT": 8,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 4,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 11
+   },
+   "land": null
+  },
+  {
+   "day": 19,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      22,
+      30
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      6,
+      12
+     ]
+    ],
+    "WOOL": [
+     [
+      0,
+      0,
+      5
+     ]
+    ],
+    "EGG": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "MELON": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      12
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 30,
+    "MILK": 12,
+    "WOOL": 5,
+    "EGG": 3,
+    "MELON": 3,
+    "WHEAT": 12
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 0,
+    "WHEAT": 15,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 40,
+    "MELON": 0,
+    "WHEAT": 8,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "WHEAT": 7,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "FERTILIZER": 6
+   },
+   "land": null
+  },
+  {
+   "day": 20,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      23,
+      19
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      23,
+      20
+     ]
+    ],
+    "WOOL": [
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "MELON": [
+     [
+      0,
+      0,
+      4
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      12
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      12
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 19,
+    "MILK": 20,
+    "WOOL": 3,
+    "MELON": 4,
+    "FERTILIZER": 12,
+    "WHEAT": 12
+   },
+   "plant": {
+    "STRAWBERRY": 40,
+    "MELON": 0,
+    "WHEAT": 14,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 39,
+    "MELON": 0,
+    "WHEAT": 8,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 6,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 8
+   },
+   "land": null
+  },
+  {
+   "day": 21,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      16,
+      29
+     ]
+    ],
+    "MILK": [
+     [
+      16,
+      16,
+      3
+     ]
+    ],
+    "WOOL": [
+     [
+      7,
+      22,
+      7
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      10
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 29,
+    "MILK": 3,
+    "WOOL": 7,
+    "FERTILIZER": 10
+   },
+   "plant": {
+    "STRAWBERRY": 36,
+    "MELON": 0,
+    "WHEAT": 14,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 35,
+    "MELON": 0,
+    "WHEAT": 10,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 4,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  },
+  {
+   "day": 22,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      22,
+      34
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      20,
+      19
+     ]
+    ],
+    "WOOL": [
+     [
+      0,
+      0,
+      6
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      4
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      18,
+      6
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 34,
+    "MILK": 19,
+    "WOOL": 6,
+    "FERTILIZER": 4,
+    "WHEAT": 6
+   },
+   "plant": {
+    "STRAWBERRY": 36,
+    "MELON": 0,
+    "WHEAT": 14,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 35,
+    "MELON": 0,
+    "WHEAT": 11,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 3,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 9
+   },
+   "land": null
+  },
+  {
+   "day": 23,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      23,
+      26
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      23,
+      6
+     ]
+    ],
+    "WOOL": [
+     [
+      4,
+      4,
+      4
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      23,
+      2
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 26,
+    "MILK": 6,
+    "WOOL": 4,
+    "FERTILIZER": 2
+   },
+   "plant": {
+    "STRAWBERRY": 27,
+    "MELON": 0,
+    "WHEAT": 14,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 26,
+    "MELON": 0,
+    "WHEAT": 10,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 4,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 13
+   },
+   "land": null
+  },
+  {
+   "day": 24,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      19,
+      15
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      17,
+      14
+     ]
+    ],
+    "WOOL": [
+     [
+      6,
+      16,
+      16
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      17,
+      29
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      16
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 15,
+    "MILK": 14,
+    "WOOL": 16,
+    "FERTILIZER": 29,
+    "WHEAT": 16
+   },
+   "plant": {
+    "STRAWBERRY": 26,
+    "MELON": 0,
+    "WHEAT": 14,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 25,
+    "MELON": 0,
+    "WHEAT": 10,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 4,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  },
+  {
+   "day": 25,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      23,
+      37
+     ]
+    ],
+    "MILK": [
+     [
+      0,
+      22,
+      14
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      22,
+      23
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      18,
+      7
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 37,
+    "MILK": 14,
+    "FERTILIZER": 23,
+    "WHEAT": 7
+   },
+   "plant": {
+    "STRAWBERRY": 24,
+    "MELON": 0,
+    "WHEAT": 15,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 23,
+    "MELON": 0,
+    "WHEAT": 12,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 3,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  },
+  {
+   "day": 26,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      22,
+      16
+     ]
+    ],
+    "MILK": [
+     [
+      5,
+      23,
+      18
+     ]
+    ],
+    "WOOL": [
+     [
+      4,
+      4,
+      4
+     ]
+    ],
+    "TOMATO": [
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      22,
+      12
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      14
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 16,
+    "MILK": 18,
+    "WOOL": 4,
+    "TOMATO": 2,
+    "FERTILIZER": 12,
+    "WHEAT": 14
+   },
+   "plant": {
+    "STRAWBERRY": 17,
+    "MELON": 0,
+    "WHEAT": 16,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 16,
+    "MELON": 0,
+    "WHEAT": 14,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  },
+  {
+   "day": 27,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      22,
+      15
+     ]
+    ],
+    "MILK": [
+     [
+      8,
+      21,
+      9
+     ]
+    ],
+    "WOOL": [
+     [
+      7,
+      14,
+      16
+     ]
+    ],
+    "TOMATO": [
+     [
+      0,
+      22,
+      10
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      22,
+      22
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      18,
+      16
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 15,
+    "MILK": 9,
+    "WOOL": 16,
+    "TOMATO": 10,
+    "FERTILIZER": 22,
+    "WHEAT": 16
+   },
+   "plant": {
+    "STRAWBERRY": 9,
+    "MELON": 0,
+    "WHEAT": 12,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 8,
+    "MELON": 0,
+    "WHEAT": 10,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 12
+   },
+   "land": null
+  },
+  {
+   "day": 28,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "MILK": [
+     [
+      4,
+      21,
+      18
+     ]
+    ],
+    "TOMATO": [
+     [
+      0,
+      21,
+      10
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      21,
+      9
+     ]
+    ],
+    "WHEAT": [
+     [
+      6,
+      18,
+      15
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 3,
+    "MILK": 18,
+    "TOMATO": 10,
+    "FERTILIZER": 9,
+    "WHEAT": 15
+   },
+   "plant": {
+    "STRAWBERRY": 9,
+    "MELON": 0,
+    "WHEAT": 7,
+    "TOMATO": 5
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 8,
+    "MELON": 0,
+    "WHEAT": 5,
+    "TOMATO": 5
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  },
+  {
+   "day": 29,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      18,
+      22,
+      14
+     ]
+    ],
+    "MILK": [
+     [
+      8,
+      20,
+      9
+     ]
+    ],
+    "WOOL": [
+     [
+      4,
+      4,
+      4
+     ]
+    ],
+    "TOMATO": [
+     [
+      0,
+      21,
+      6
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      0,
+      22,
+      19
+     ]
+    ],
+    "WHEAT": [
+     [
+      18,
+      22,
+      51
+     ]
+    ]
+   },
+   "sell_cap": {
+    "STRAWBERRY": 14,
+    "MILK": 9,
+    "WOOL": 4,
+    "TOMATO": 6,
+    "FERTILIZER": 19,
+    "WHEAT": 51
+   },
+   "plant": {
+    "STRAWBERRY": 9,
+    "MELON": 0,
+    "WHEAT": 5,
+    "TOMATO": 2
+   },
+   "plant_tiles": {
+    "STRAWBERRY": 8,
+    "MELON": 0,
+    "WHEAT": 3,
+    "TOMATO": 2
+   },
+   "plant_seeds": {
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "WHEAT": 2,
+    "TOMATO": 0
+   },
+   "herd": {
+    "COW": 9,
+    "SHEEP": 5,
+    "GOOSE": 0
+   },
+   "hands": 11,
+   "buy": {
+    "WHEAT": 14
+   },
+   "land": null
+  }
+ ]
+}

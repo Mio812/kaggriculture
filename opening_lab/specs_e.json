@@ -1,0 +1,44 @@
+[
+ {
+  "name": "E1_dropeve12",
+  "P": {
+   "drop_eve_h": 12
+  }
+ },
+ {
+  "name": "E2_dropeve15",
+  "P": {
+   "drop_eve_h": 15
+  }
+ },
+ {
+  "name": "E3_dropeve18",
+  "P": {
+   "drop_eve_h": 18
+  }
+ },
+ {
+  "name": "E4_dropeve21",
+  "P": {
+   "drop_eve_h": 21
+  }
+ },
+ {
+  "name": "E5_dropevemode1",
+  "P": {
+   "drop_eve_mode": 1
+  }
+ },
+ {
+  "name": "E6_dropprodonly",
+  "P": {
+   "drop_prod_only": 1
+  }
+ },
+ {
+  "name": "E7_dropfull4",
+  "P": {
+   "drop_full_n": 4
+  }
+ }
+]

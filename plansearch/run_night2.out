@@ -1,0 +1,118 @@
+inject: 6 seed individual(s), encoded into the 24 searched dims
+  K1    4 non-default knob(s): {"melon_wave2": 16, "wheat_bulk_days": 25, "wheat_bulk_px": 40.0, "wheat_cap": 10}
+       note: buy-feed combo: cheap-wheat stockpiling on, wheat area cut, melon wave2 up
+  K2    7 non-default knob(s): {"hands_late": 12, "land_day1": 6, "land_day2": 11, "melon_wave2": 16, "wheat_bulk_days": 25, "wheat_bulk_px": 40.0, "wheat_cap": 10}
+       note: K1 + more hands and later land buys
+  L1    6 non-default knob(s): {"cap_cow": 7, "cap_goose": 4, "cap_sheep": 4, "melon_cap": 20, "melon_wave2": 16, "straw_cap": 30}
+       note: LP-diff-like: smaller herd, geese on, melon-heavy
+  N1    9 non-default knob(s): {"cap_cow": 12, "cap_sheep": 15, "hands_late": 12, "herd_shop_k": 0.7801637634683924, "melon_cap": 18, "melon_wave2": 18, "straw_cap": 24, "straw_start": 0, "wh
+       note: night-1 best-so-far
+       NOT IN --dims, ignored (stays default): cows_first, d0_cows, d0_melons, d0_sheep, d0_wheat, fert_keep_last, hands_mid, herd_end_day, herd_shop_base, melon_wave3_day, straw_end_day, tomato_day, wheat_buy_last, wheat_cap_early, wheat_sell_every
+  N2   10 non-default knob(s): {"cap_cow": 10, "cap_sheep": 14, "hands_late": 12, "herd_shop_k": 1.1981668492915605, "melon_cap": 16, "melon_wave2": 19, "straw_cap": 24, "straw_start": 1, "wh
+       note: night-1 gen19.i10
+  N3    9 non-default knob(s): {"cap_cow": 12, "cap_sheep": 16, "hands_late": 12, "herd_shop_k": 0.6564026173821591, "land_day1": 4, "melon_cap": 10, "melon_wave2": 19, "straw_cap": 26, "whea
+       NOT IN --dims, ignored (stays default): cows_first, d0_cows, d0_melons, d0_sheep, d0_wheat, fert_keep_last, hands_mid, herd_end_day, herd_shop_base, melon_wave3_day, straw_end_day, tomato_day, wheat_buy_last, wheat_cap_early, wheat_sell_every
+inject check: all individuals inside bounds, nothing clipped
+injected 6 seed individual(s) into generation 0
+gen  0  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-184
+gen  1  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-2581
+gen  2  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-3678
+gen  3  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-3526
+gen  4  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-1254
+gen  5  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-4212
+gen  6  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-2053
+gen  7  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=-184  gen-best F=-1107
+gen  8  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=+1017
+gen  9  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=-1788
+gen 10  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=-1917
+gen 11  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=-12
+gen 12  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=-1110
+gen 13  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=-154
+gen 14  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1017  gen-best F=+347
+gen 15  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+1897  gen-best F=+1897
+gen 16  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+3704  gen-best F=+3704
+gen 17  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+3704  gen-best F=+999
+gen 18  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+3704  gen-best F=+1012
+gen 19  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+3704  gen-best F=+2384
+gen 20  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+3704  gen-best F=+376
+gen 21  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+6331
+gen 22  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1612
+gen 23  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+144
+gen 24  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1247
+gen 25  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2316
+gen 26  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+535
+gen 27  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2391
+gen 28  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+520
+gen 29  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+912
+gen 30  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4519
+gen 31  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2204
+gen 32  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4308
+gen 33  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1455
+gen 34  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1454
+gen 35  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2314
+gen 36  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1388
+gen 37  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1798
+gen 38  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2592
+gen 39  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1644
+gen 40  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+985
+gen 41  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1723
+gen 42  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+1301
+gen 43  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2851
+gen 44  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4564
+gen 45  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3144
+gen 46  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5361
+gen 47  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3166
+gen 48  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3503
+gen 49  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2264
+gen 50  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5222
+gen 51  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2260
+gen 52  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3319
+gen 53  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3536
+gen 54  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3873
+gen 55  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3208
+gen 56  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2276
+gen 57  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2395
+gen 58  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2377
+gen 59  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3749
+gen 60  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4276
+gen 61  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3330
+gen 62  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2502
+gen 63  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3857
+gen 64  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4392
+gen 65  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5593
+gen 66  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4662
+gen 67  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+6196
+gen 68  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4076
+gen 69  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+2000
+gen 70  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3426
+gen 71  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5973
+gen 72  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5015
+gen 73  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5414
+gen 74  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+3454
+gen 75  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4871
+gen 76  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+5624
+gen 77  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+4920
+gen 78  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+6331  gen-best F=+6000
+gen 79  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+8772
+gen 80  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4296
+gen 81  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+5168
+gen 82  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+3169
+gen 83  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+3533
+gen 84  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4066
+gen 85  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4118
+gen 86  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+3817
+gen 87  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+2493
+gen 88  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4689
+gen 89  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4050
+gen 90  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4966
+gen 91  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+6343
+gen 92  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+5037
+gen 93  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4955
+gen 94  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+6323
+gen 95  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+4121
+gen 96  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+5565
+gen 97  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+2229
+gen 98  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+6578
+gen 99  towns 1510000,1520000,1530000,1540000,1550000,1560000  best-so-far F=+8772  gen-best F=+5038
+
+incumbent F=+8772  {"cap_cow": 12, "cap_goose": 0, "cap_sheep": 15, "cows_first": 4, "d0_cows": 2, "d0_melons": 12, "d0_sheep": 2, "d0_wheat": 7, "feed_buf_k": 0.5142437060925045, "fert_keep_last": 26, "goose_base": 1, "goose_shop_mode": 0, "hands_early": 10, "hands_late": 12, "hands_mid": 9, "herd_end_day": 16, "herd_scale": 1.181110592532768, "herd_shop_base": 4, "herd_shop_k": 2.4330427702125528, "land_day1": 5, "land_day2": 9, "melon_cap": 2, "melon_wave2": 3, "melon_wave2_day": 9, "melon_wave3": 1, "melon_wave3_day": 13, "opp_herd_k": 0.5698232187394525, "sell_every": 1, "sell_hold_cap": 60, "sell_hold_mode": 0, "sell_hold_ratio": 0.8, "straw_cap": 20, "straw_end_day": 20, "straw_full_day": 9, "straw_start": 0, "tomato_day": 17, "tomato_n": 14, "wheat_bulk_days": 2, "wheat_bulk_px": 0.4012679996345248, "wheat_buy_last": 26, "wheat_cap": 44, "wheat_cap_early": 5, "wheat_sell_every": 12}

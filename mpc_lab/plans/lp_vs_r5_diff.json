@@ -1,0 +1,1917 @@
+{
+ "schema": "mpc_plan_v1",
+ "meta": {
+  "objective": "diff",
+  "opponent": "default",
+  "start_day": 0,
+  "eff": 1.0,
+  "yield_mult": 1.0,
+  "generator": "ceiling_lab/plan_from_lp.py",
+  "generated": "2026-09-06T04:16:50",
+  "granularity": "day",
+  "lp_money": 98844,
+  "lp_revenue": 120329,
+  "lp_costs": 24485,
+  "lp_damage_to_opponent": 106655,
+  "solve_seconds": 1.926
+ },
+ "days": [
+  {
+   "day": 0,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 20,
+    "CARROT": 10,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 2,
+    "SHEEP": 2
+   },
+   "hands": 5,
+   "buy": {
+    "WHEAT": 9
+   },
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 4.59,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.0,
+    "sell_price": {}
+   }
+  },
+  {
+   "day": 1,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 23,
+    "CARROT": 10,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 2,
+    "SHEEP": 2
+   },
+   "hands": 0,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 0.57,
+    "tile_shadow_per_day": 120.54,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 3.0134,
+    "sell_price": {}
+   }
+  },
+  {
+   "day": 2,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      4
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 27,
+    "CARROT": 10,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 2,
+    "SHEEP": 2
+   },
+   "hands": 4,
+   "buy": {
+    "WHEAT": 5
+   },
+   "land": "NE",
+   "weights": {
+    "labour_shadow_per_hour": 1.24,
+    "tile_shadow_per_day": 71.15,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 1.433,
+    "sell_price": {
+     "FERTILIZER": 99.6
+    }
+   }
+  },
+  {
+   "day": 3,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      4
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 36,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 2,
+    "SHEEP": 2
+   },
+   "hands": 6,
+   "buy": {
+    "WHEAT": 5
+   },
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.71,
+    "tile_shadow_per_day": 75.14,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 1.335,
+    "sell_price": {
+     "FERTILIZER": 98.6
+    }
+   }
+  },
+  {
+   "day": 4,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      5
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 23,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 5,
+    "MELON": 6
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 2,
+    "SHEEP": 2
+   },
+   "hands": 7,
+   "buy": {
+    "WHEAT": 5
+   },
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 4.95,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.8892,
+    "sell_price": {
+     "FERTILIZER": 97.1
+    }
+   }
+  },
+  {
+   "day": 5,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      3
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      5
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      71
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 21,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 5,
+    "MELON": 6
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 6,
+    "SHEEP": 4
+   },
+   "hands": 4,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 0.67,
+    "tile_shadow_per_day": 34.39,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.8597,
+    "sell_price": {
+     "EGG": 50.6,
+     "FERTILIZER": 97.1,
+     "WHEAT": 21.0
+    }
+   }
+  },
+  {
+   "day": 6,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      5
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 21,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 8,
+    "MELON": 7
+   },
+   "herd": {
+    "GOOSE": 1,
+    "COW": 6,
+    "SHEEP": 4
+   },
+   "hands": 6,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 1.42,
+    "tile_shadow_per_day": 40.22,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 1.0055,
+    "sell_price": {
+     "EGG": 51.0,
+     "FERTILIZER": 95.1
+    }
+   }
+  },
+  {
+   "day": 7,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      11
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 15,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 11,
+    "MELON": 13
+   },
+   "herd": {
+    "GOOSE": 3,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 7,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 1.61,
+    "tile_shadow_per_day": 38.52,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.4815,
+    "sell_price": {
+     "WOOL": 172.4,
+     "EGG": 51.0,
+     "FERTILIZER": 92.1
+    }
+   }
+  },
+  {
+   "day": 8,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [
+     [
+      21,
+      21,
+      1
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      11
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      24
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 14,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 15,
+    "MELON": 18
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 8,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.07,
+    "tile_shadow_per_day": 28.91,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.3614,
+    "sell_price": {
+     "WOOL": 11.6,
+     "EGG": 51.0,
+     "FERTILIZER": 92.1,
+     "WHEAT": 26.2
+    }
+   }
+  },
+  {
+   "day": 9,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      12
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      1
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      14
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 23,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 18,
+    "MELON": 23
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 6,
+   "buy": {},
+   "land": "SW",
+   "weights": {
+    "labour_shadow_per_hour": 1.04,
+    "tile_shadow_per_day": 24.64,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.154,
+    "sell_price": {
+     "MILK": 102.8,
+     "WOOL": 14.9,
+     "EGG": 51.0,
+     "FERTILIZER": 84.9
+    }
+   }
+  },
+  {
+   "day": 10,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 20,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 24,
+    "MELON": 25
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 8,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 1.5,
+    "tile_shadow_per_day": 18.07,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.1129,
+    "sell_price": {
+     "WOOL": 15.7,
+     "EGG": 51.8,
+     "FERTILIZER": 75.7
+    }
+   }
+  },
+  {
+   "day": 11,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      6
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 22,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 29,
+    "MELON": 25
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 8,
+   "buy": {},
+   "land": "SE",
+   "weights": {
+    "labour_shadow_per_hour": 2.23,
+    "tile_shadow_per_day": 19.45,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.1216,
+    "sell_price": {
+     "MILK": 107.4,
+     "EGG": 51.0,
+     "FERTILIZER": 72.5
+    }
+   }
+  },
+  {
+   "day": 12,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [],
+    "WOOL": [
+     [
+      21,
+      21,
+      11
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      12
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 20,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 36,
+    "MELON": 25
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 9,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 3.25,
+    "tile_shadow_per_day": 32.91,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.1243,
+    "sell_price": {
+     "WOOL": 20.7,
+     "EGG": 51.2,
+     "FERTILIZER": 69.1
+    }
+   }
+  },
+  {
+   "day": 13,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      10
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      11
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 15,
+    "CARROT": 5,
+    "TOMATO": 0,
+    "STRAWBERRY": 36,
+    "MELON": 25
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 9,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.89,
+    "tile_shadow_per_day": 26.14,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "MILK": 1.8,
+     "WOOL": 21.8,
+     "FERTILIZER": 57.9,
+     "WHEAT": 21.9
+    }
+   }
+  },
+  {
+   "day": 14,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      21
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      6
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      8
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 20,
+    "CARROT": 7,
+    "TOMATO": 0,
+    "STRAWBERRY": 36,
+    "MELON": 19
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 9,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.0,
+    "tile_shadow_per_day": 16.64,
+    "shed_shadow_per_unit": 1.0,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "MILK": 2.2,
+     "EGG": 41.8,
+     "FERTILIZER": 54.7,
+     "WHEAT": 21.8
+    }
+   }
+  },
+  {
+   "day": 15,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [],
+    "MELON": [
+     [
+      21,
+      21,
+      39
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      12
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 20,
+    "CARROT": 7,
+    "TOMATO": 0,
+    "STRAWBERRY": 36,
+    "MELON": 19
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 9,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.89,
+    "tile_shadow_per_day": 7.0,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "MILK": 3.9,
+     "WOOL": 28.2,
+     "MELON": 62.5,
+     "FERTILIZER": 51.5
+    }
+   }
+  },
+  {
+   "day": 16,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      19
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      13
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      12
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      9
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 16,
+    "CARROT": 2,
+    "TOMATO": 8,
+    "STRAWBERRY": 36,
+    "MELON": 18
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 11,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 5.69,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 0.45,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "MILK": 4.8,
+     "WOOL": 193.6,
+     "EGG": 51.1,
+     "FERTILIZER": 38.3,
+     "WHEAT": 21.8
+    }
+   }
+  },
+  {
+   "day": 17,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      20
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      19
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      21,
+      5
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      6
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      4
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 15,
+    "CARROT": 0,
+    "TOMATO": 18,
+    "STRAWBERRY": 36,
+    "MELON": 12
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 11,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 7.37,
+    "tile_shadow_per_day": 35.02,
+    "shed_shadow_per_unit": 7.64,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 1.0,
+     "MILK": 72.1,
+     "EGG": 51.5,
+     "MELON": 50.5,
+     "FERTILIZER": 45.1,
+     "WHEAT": 21.6
+    }
+   }
+  },
+  {
+   "day": 18,
+   "sell": {
+    "STRAWBERRY": [],
+    "MILK": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      21,
+      36
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      10
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 12,
+    "CARROT": 8,
+    "TOMATO": 18,
+    "STRAWBERRY": 36,
+    "MELON": 7
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 10,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 4.68,
+    "tile_shadow_per_day": 22.94,
+    "shed_shadow_per_unit": 4.28,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "MILK": 80.4,
+     "WOOL": 37.5,
+     "EGG": 53.4,
+     "MELON": 142.1,
+     "FERTILIZER": 31.9
+    }
+   }
+  },
+  {
+   "day": 19,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      12
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      21,
+      28
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      4
+     ]
+    ],
+    "WHEAT": [
+     [
+      21,
+      21,
+      8
+     ]
+    ]
+   },
+   "plant": {
+    "WHEAT": 10,
+    "CARROT": 15,
+    "TOMATO": 18,
+    "STRAWBERRY": 36,
+    "MELON": 2
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 10,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 4.68,
+    "tile_shadow_per_day": 36.18,
+    "shed_shadow_per_unit": 3.72,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 2.4,
+     "MILK": 84.6,
+     "WOOL": 159.8,
+     "EGG": 50.8,
+     "MELON": 192.7,
+     "FERTILIZER": 28.6,
+     "WHEAT": 21.6
+    }
+   }
+  },
+  {
+   "day": 20,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      10
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      21,
+      29
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      5
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 12,
+    "CARROT": 19,
+    "TOMATO": 18,
+    "STRAWBERRY": 31,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 10,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.89,
+    "tile_shadow_per_day": 3.07,
+    "shed_shadow_per_unit": 1.1,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 4.9,
+     "MILK": 208.4,
+     "EGG": 51.6,
+     "MELON": 216.3,
+     "FERTILIZER": 25.3
+    }
+   }
+  },
+  {
+   "day": 21,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      37
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      21,
+      10
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      3
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 14,
+    "CARROT": 11,
+    "TOMATO": 18,
+    "STRAWBERRY": 31,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 10,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 4.68,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 1.5,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 11.0,
+     "MILK": 1.0,
+     "WOOL": 168.0,
+     "EGG": 52.2,
+     "MELON": 229.5,
+     "FERTILIZER": 22.1
+    }
+   }
+  },
+  {
+   "day": 22,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [
+     [
+      21,
+      21,
+      2
+     ]
+    ],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      11
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 11,
+    "CARROT": 4,
+    "TOMATO": 18,
+    "STRAWBERRY": 28,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 8,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 1.11,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 12.84,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 195.3,
+     "MILK": 201.1,
+     "WOOL": 169.9,
+     "EGG": 53.0,
+     "MELON": 241.2,
+     "FERTILIZER": 18.9
+    }
+   }
+  },
+  {
+   "day": 23,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      34
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      1
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 7,
+    "CARROT": 0,
+    "TOMATO": 18,
+    "STRAWBERRY": 26,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 10,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 2.89,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 28.81,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 1.0,
+     "MILK": 203.1,
+     "EGG": 51.2,
+     "FERTILIZER": 15.7
+    }
+   }
+  },
+  {
+   "day": 24,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      28
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 4,
+    "CARROT": 1,
+    "TOMATO": 18,
+    "STRAWBERRY": 21,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 8,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 1.79,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 31.47,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 1.0,
+     "MILK": 1.0,
+     "WOOL": 224.3,
+     "EGG": 52.0
+    }
+   }
+  },
+  {
+   "day": 25,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      48
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 0,
+    "CARROT": 1,
+    "TOMATO": 18,
+    "STRAWBERRY": 18,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 7,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 1.11,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 36.89,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 1.0,
+     "MILK": 1.0,
+     "WOOL": 224.7,
+     "EGG": 52.8,
+     "FERTILIZER": 9.3
+    }
+   }
+  },
+  {
+   "day": 26,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [
+     [
+      21,
+      21,
+      34
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      6
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 0,
+    "CARROT": 1,
+    "TOMATO": 18,
+    "STRAWBERRY": 12,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 6,
+   "buy": {},
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 0.68,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 36.44,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 216.0,
+     "MILK": 1.0,
+     "EGG": 53.6,
+     "TOMATO": 72.0,
+     "FERTILIZER": 6.1
+    }
+   }
+  },
+  {
+   "day": 27,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      22
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [
+     [
+      21,
+      21,
+      40
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      5
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 0,
+    "CARROT": 0,
+    "TOMATO": 10,
+    "STRAWBERRY": 8,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 6,
+   "buy": {
+    "WHEAT": 15
+   },
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 0.68,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 39.38,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 192.0,
+     "MILK": 1.2,
+     "WOOL": 1.0,
+     "EGG": 56.8,
+     "TOMATO": 68.7,
+     "FERTILIZER": 3.5
+    }
+   }
+  },
+  {
+   "day": 28,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      18
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WOOL": [
+     [
+      21,
+      21,
+      8
+     ]
+    ],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [
+     [
+      21,
+      21,
+      34
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 0,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 4,
+   "buy": {
+    "WHEAT": 15
+   },
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 0.16,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 47.24,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 196.1,
+     "MILK": 1.6,
+     "WOOL": 1.0,
+     "EGG": 52.1,
+     "TOMATO": 70.2,
+     "FERTILIZER": 1.0
+    }
+   }
+  },
+  {
+   "day": 29,
+   "sell": {
+    "STRAWBERRY": [
+     [
+      21,
+      21,
+      31
+     ]
+    ],
+    "MILK": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "WOOL": [],
+    "EGG": [
+     [
+      21,
+      21,
+      7
+     ]
+    ],
+    "MELON": [],
+    "TOMATO": [
+     [
+      21,
+      21,
+      40
+     ]
+    ],
+    "FERTILIZER": [
+     [
+      21,
+      21,
+      15
+     ]
+    ],
+    "WHEAT": []
+   },
+   "plant": {
+    "WHEAT": 0,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "herd": {
+    "GOOSE": 4,
+    "COW": 7,
+    "SHEEP": 4
+   },
+   "hands": 2,
+   "buy": {
+    "WHEAT": 15
+   },
+   "land": null,
+   "weights": {
+    "labour_shadow_per_hour": 0.11,
+    "tile_shadow_per_day": 0.0,
+    "shed_shadow_per_unit": 0.0,
+    "cash_shadow": 0.0,
+    "sell_price": {
+     "STRAWBERRY": 179.6,
+     "MILK": 216.8,
+     "EGG": 56.0,
+     "TOMATO": 82.7,
+     "FERTILIZER": 1.0
+    }
+   }
+  }
+ ]
+}
